@@ -6,9 +6,9 @@ humanoid-character-profile-summary =
         [male] Ему
         [female] Ей
         [epicene] Им
-       *[neuter] Ему
+        *[neuter] Ему
     } { $age } { $age ->
         [one] год
         [few] года
-       *[other] лет
+        *[other] лет
     }.

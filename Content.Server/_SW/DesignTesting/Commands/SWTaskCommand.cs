@@ -12,11 +12,11 @@ namespace Content.Server._SW.DesignTesting.Commands;
 /// Gives a faction a task or completes one, so task rewards and scoring can be tested without waiting.
 /// </summary>
 [AdminCommand(AdminFlags.Round)]
-public sealed class SWTaskCommand : LocalizedEntityCommands
+public sealed partial class SWTaskCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SWTasksGameRuleSystem _tasks = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factions = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SWTasksGameRuleSystem _tasks = default!;
+    [Dependency] private SWFactionGameruleSystem _factions = default!;
 
     public override string Command => "swtask";
 

@@ -10,7 +10,7 @@ namespace Content.Shared._SW.Species;
 public sealed partial class SWColorLimitsPrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     [DataField]
     public SWNumberIntervalSet HueLimit = new SWNumberIntervalSet(0, 1);
@@ -21,4 +21,3 @@ public sealed partial class SWColorLimitsPrototype : IPrototype
     [DataField]
     public SWNumberIntervalSet ValueLimit = new SWNumberIntervalSet(0, 1);
 }
-

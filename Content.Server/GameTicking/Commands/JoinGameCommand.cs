@@ -1,5 +1,5 @@
 using Content.Server.Administration.Managers;
-using Content.Server._SW.GlobalWar; //SW
+using Content.Server._SW.GlobalWar;
 using Content.Server.Station.Systems;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
@@ -12,12 +12,15 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.GameTicking.Commands
 {
     [AnyCommand]
-    sealed class JoinGameCommand : IConsoleCommand
+    sealed partial class JoinGameCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] private IEntityManager _entManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IAdminManager _adminManager = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
+        [Dependency] private ILogManager _logManager = default!;
+
+        private readonly ISawmill _sawmill;
 
         public string Command => "joingame";
         public string Description => "";
@@ -26,7 +29,10 @@ namespace Content.Server.GameTicking.Commands
         public JoinGameCommand()
         {
             IoCManager.InjectDependencies(this);
+
+            _sawmill = _logManager.GetSawmill("security");
         }
+
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
             if (args.Length != 2)
@@ -42,13 +48,13 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
-            var ticker = _entManager.System<GameTicker>();
-            var stationJobs = _entManager.System<StationJobsSystem>();
+            var ticker = _entManager.System<ServerGameTicker>();
+            var stationJobs = _entManager.System<ServerStationJobsSystem>();
 
             if (ticker.PlayerGameStatuses.TryGetValue(player.UserId, out var status) && status == PlayerGameStatus.JoinedGame)
             {
-                Logger.InfoS("security", $"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
-                shell.WriteError($"{player.Name} is not in the lobby.   This incident will be reported.");
+                _sawmill.Info($"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
+                shell.WriteError($"{player.Name} is not in the lobby. This incident will be reported.");
                 return;
             }
 
@@ -57,37 +63,29 @@ namespace Content.Server.GameTicking.Commands
                 shell.WriteLine("Round has not started.");
                 return;
             }
-            else if (ticker.RunLevel == GameRunLevel.InRound)
+
+            var id = args[0];
+            if (!int.TryParse(args[1], out var sid))
             {
-                string id = args[0];
+                shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
+            }
 
-                if (!int.TryParse(args[1], out var sid))
-                {
-                    shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
-                }
-
-                var station = _entManager.GetEntity(new NetEntity(sid));
-                var jobPrototype = _prototypeManager.Index<JobPrototype>(id);
-                //SW start
-                // Campaign admission may select a consented civilian fallback before validating its actual slot.
-                var campaign = _entManager.System<SWGlobalWarGameruleSystem>().TryGetGlobalWarGamerule(out _);
-                if (!campaign && (!stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) || slots == 0))
-                //SW end
-                {
-                    shell.WriteLine($"{jobPrototype.LocalizedName} has no available slots.");
-                    return;
-                }
-
-                if (_adminManager.IsAdmin(player) && _cfg.GetCVar(CCVars.AdminDeadminOnJoin))
-                {
-                    _adminManager.DeAdmin(player);
-                }
-
-                ticker.MakeJoinGame(player, station, id);
+            var station = _entManager.GetEntity(new NetEntity(sid));
+            var jobPrototype = _prototypeManager.Index<JobPrototype>(id);
+            // The campaign selects its consented fallback before checking the actual job slot.
+            var campaign = _entManager.System<SWGlobalWarGameruleSystem>().TryGetGlobalWarGamerule(out _);
+            if (!campaign && (!stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) || slots == 0))
+            {
+                shell.WriteLine($"{jobPrototype.LocalizedName} has no available slots.");
                 return;
             }
 
-            ticker.MakeJoinGame(player, EntityUid.Invalid);
+            if (_adminManager.IsAdmin(player) && _cfg.GetCVar(CCVars.AdminDeadminOnJoin))
+            {
+                _adminManager.DeAdmin(player);
+            }
+
+            ticker.MakeJoinGame(player, station, id);
         }
     }
 }

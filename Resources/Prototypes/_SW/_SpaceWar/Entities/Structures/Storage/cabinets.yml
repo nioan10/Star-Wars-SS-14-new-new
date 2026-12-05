@@ -1,5 +1,5 @@
 - type: entity
-  parent: filingCabinet
+  parent: FilingCabinet
   id: EchoCombineCabinet
   name: шкафчик
   description: Для удовлетворения всех ваших бюрократических причуд.

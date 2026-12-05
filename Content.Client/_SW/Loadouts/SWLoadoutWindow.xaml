@@ -1,5 +1,6 @@
 <ui:SWTerminalWindow xmlns="https://spacestation14.io"
                      xmlns:ui="clr-namespace:Content.Client._SW.UserInterface"
+                     xmlns:preview="clr-namespace:Content.Client.Lobby.UI.ProfileEditorControls"
                      MinSize="680 420"
                      SetSize="720 500"
                      Resizable="True">
@@ -27,7 +28,7 @@
             <BoxContainer Orientation="Vertical" SeparationOverride="6" SetWidth="180">
                 <Label Name="PointsLabel" StyleClasses="SWTermCellWord" FontColorOverride="#D9A441" Align="Center" Visible="False" />
                 <PanelContainer StyleClasses="SWTermCard" VerticalExpand="True">
-                    <SpriteView Name="Preview" Scale="5 5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <preview:ProfilePreviewSpriteView Name="Preview" Scale="5 5" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     <Label Name="TryOnLabel" StyleClasses="SWTermValue" Text="{Loc 'sw-loadout-try-on'}" Align="Center"
                            VerticalAlignment="Top" Margin="0 6" Visible="False" />
                 </PanelContainer>

@@ -27,19 +27,19 @@ namespace Content.Server._SW.Economy;
 /// Capture gate is card-only (PresetIdCard job); faction entity lookup uses the
 /// faction gamerule system (lead review), not a local enumerator.
 /// </summary>
-public sealed class SWFactionSpireSystem : EntitySystem
+public sealed partial class SWFactionSpireSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SWBankSystem _bank = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factionRule = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SWBankSystem _bank = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private SWFactionGameruleSystem _factionRule = default!;
 
     private const float PushInterval = 0.5f;
 

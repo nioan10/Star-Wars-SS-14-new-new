@@ -15,7 +15,7 @@ namespace Content.Client._SW.Vehicle.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWVehicleMenu : DefaultWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public Action<string> OnTake = default!;
 

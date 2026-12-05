@@ -1,5 +1,6 @@
 using Content.Server.Actions;
 using Content.Server.Popups;
+using Content.Server.Power.EntitySystems;
 using Content.Shared.Actions;
 using Content.Shared.Interaction;
 using Content.Shared.Light;
@@ -16,16 +17,16 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Light.EntitySystems
 {
-    public sealed class HandheldLightSystem : SharedHandheldLightSystem
+    public sealed partial class HandheldLightSystem : SharedHandheldLightSystem
     {
-        [Dependency] private readonly ActionsSystem _actions = default!;
-        [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-        [Dependency] private readonly PopupSystem _popup = default!;
-        [Dependency] private readonly PowerCellSystem _powerCell = default!;
-        [Dependency] private readonly PredictedBatterySystem _battery = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedPointLightSystem _lights = default!;
+        [Dependency] private ActionsSystem _actions = default!;
+        [Dependency] private ActionContainerSystem _actionContainer = default!;
+        [Dependency] private PopupSystem _popup = default!;
+        [Dependency] private PowerCellSystem _powerCell = default!;
+        [Dependency] private BatterySystem _battery = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedPointLightSystem _lights = default!;
 
         // TODO: Ideally you'd be able to subscribe to power stuff to get events at certain percentages.. or something?
         // But for now this will be better anyway.
@@ -93,7 +94,7 @@ namespace Content.Server.Light.EntitySystems
             _actions.AddAction(ent, ref component.SelfToggleActionEntity, component.ToggleAction);
         }
 
-        private void OnShutdown(EntityUid uid, HandheldLightComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, HandheldLightComponent component, ref ComponentShutdown args)
         {
             _actions.RemoveAction(uid, component.ToggleActionEntity);
             _actions.RemoveAction(uid, component.SelfToggleActionEntity);
@@ -107,7 +108,7 @@ namespace Content.Server.Light.EntitySystems
             if (!_powerCell.TryGetBatteryFromSlotOrEntity(ent.Owner, out var battery))
                 return null;
 
-            var currentCharge = _battery.GetCharge(battery.Value.AsNullable());
+            var currentCharge = _battery.GetCharge(battery.Value.Owner).Charge;
 
             if (MathHelper.CloseToPercent(currentCharge, 0) || ent.Comp.Wattage > currentCharge)
                 return 0;
@@ -145,7 +146,7 @@ namespace Content.Server.Light.EntitySystems
         }
 
         // TODO: Very important: Make this charge rate based instead of instantly removing charge each update step.
-        // See PredictedBatteryComponent
+        // See BatteryComponent
         public override void Update(float frameTime)
         {
             var toRemove = new RemQueue<Entity<HandheldLightComponent>>();
@@ -178,7 +179,6 @@ namespace Content.Server.Light.EntitySystems
             }
             _lights.SetEnabled(ent, false, pointLightComponent);
             SetActivated(ent, false, ent, makeNoise);
-            ent.Comp.Level = null;
             _activeLights.Remove(ent);
             return true;
         }
@@ -190,7 +190,7 @@ namespace Content.Server.Light.EntitySystems
             {
                 return false;
             }
-            Entity<PredictedBatteryComponent>? battery = null; //SW
+            Entity<BatteryComponent>? battery = null; //SW
             if (component.NeedsBattery && !_powerCell.TryGetBatteryFromSlot(uid.Owner, out battery)) //SW
             {
                 _audio.PlayPvs(_audio.ResolveSound(component.TurnOnFailSound), uid);
@@ -200,8 +200,7 @@ namespace Content.Server.Light.EntitySystems
             // To prevent having to worry about frame time in here.
             // Let's just say you need a whole second of charge before you can turn it on.
             // Simple enough.
-            if (battery != null && TryComp<BatteryComponent>(battery, out var batComp)
-                && component.Wattage > batComp.CurrentCharge) //SW
+            if (battery != null && component.Wattage > _battery.GetCharge(battery.Value.Owner).Charge) //SW
             {
                 _audio.PlayPvs(_audio.ResolveSound(component.TurnOnFailSound), uid);
                 _popup.PopupEntity(Loc.GetString("handheld-light-component-cell-dead-message"), uid, user);

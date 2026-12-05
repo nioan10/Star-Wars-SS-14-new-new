@@ -1,3 +1,4 @@
+#nullable enable annotations
 using System.Collections.Generic;
 using System.Linq;
 using Content.Shared.Armor;
@@ -42,7 +43,7 @@ internal static class SWCostumeRule
         {
             armour = string.Join(",", armorComp.Modifiers.Coefficients.OrderBy(c => c.Key).Select(c => $"{c.Key}{c.Value}"))
                 + "|"
-                + string.Join(",", armorComp.Modifiers.FlatReduction.OrderBy(c => c.Key).Select(c => $"{c.Key}{c.Value}"));
+                + string.Join(",", armorComp.Modifiers.FlatReductions.OrderBy(c => c.Key).Select(c => $"{c.Key}{c.Value}"));
         }
 
         string? speed = null;

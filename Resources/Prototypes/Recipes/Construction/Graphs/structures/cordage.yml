@@ -1,4 +1,4 @@
-﻿- type: constructionGraph
+- type: constructionGraph
   id: DetCable
   start: start
   graph:
@@ -9,7 +9,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: Bananium 
+      - material: Bananium
         amount: 1
         doAfter: 0
 

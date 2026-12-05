@@ -39,8 +39,8 @@
       - CMSynthGraft
       - CMRollerBed
       - BodyBag
-      components:
       - Hypospray
+      - SWFirstAidLegacyInjector
   - type: Item
     size: Normal
     sprite: _RMC14/Objects/Medical/first_aid_kits.rsi

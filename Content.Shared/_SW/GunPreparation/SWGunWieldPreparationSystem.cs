@@ -20,12 +20,9 @@ using System.Threading.Tasks;
 
 namespace Content.Server._SW.GunPreparation;
 
-public sealed class SWGunWieldPreparationSystem : EntitySystem
+public sealed partial class SWGunWieldPreparationSystem : EntitySystem
 {
-    [Dependency] ActionContainerSystem _action = default!;
-    [Dependency] SharedActionsSystem _actions = default!;
     [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] SharedHandsSystem _handsSystem = default!;
     [Dependency] SharedPopupSystem _popupSystem = default!;
     [Dependency] SharedWieldableSystem _wieldableSystem = default!;
     public override void Initialize()
@@ -59,7 +56,7 @@ public sealed class SWGunWieldPreparationSystem : EntitySystem
     private void OnFinish(Entity<SWGunWieldPreparationComponent> ent, ref SWPreparationFinishedDoAfterEvent args)
     {
         ent.Comp.Prepared = true;
-        _wieldableSystem.TryWield(ent.Owner, Comp<WieldableComponent>(ent), args.User);
+        _wieldableSystem.TryWield((ent.Owner, Comp<WieldableComponent>(ent)), args.User);
     }
 
     private void DisablePreparation(Entity<SWGunWieldPreparationComponent> ent)
@@ -123,7 +120,7 @@ public sealed class SWGunWieldPreparationSystem : EntitySystem
     private void DisablePreparation(EntityUid user, Entity<SWGunWieldPreparationComponent> ent)
     {
         ent.Comp.Prepared = false;
-        _wieldableSystem.TryUnwield(ent.Owner, Comp<WieldableComponent>(ent), user);
+        _wieldableSystem.TryUnwield((ent.Owner, Comp<WieldableComponent>(ent)), user);
         _popupSystem.PopupEntity(Loc.GetString("sw-preparation-break"), ent.Owner, ent.Owner);
     }
 }

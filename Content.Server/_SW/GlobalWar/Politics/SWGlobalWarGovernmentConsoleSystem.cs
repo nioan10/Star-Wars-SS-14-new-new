@@ -7,13 +7,13 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Politics;
 
 /// <summary>Only addressed BUI messages carry government data; there is no shared private BUI state.</summary>
-public sealed class SWGlobalWarGovernmentConsoleSystem : EntitySystem
+public sealed partial class SWGlobalWarGovernmentConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarLedgerSystem _ledger = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarLedgerSystem _ledger = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private TimeSpan _nextUpdate;
 
     public override void Initialize()

@@ -19,11 +19,14 @@ using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-[TestFixture]
+[TestFixture]
+
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
 public sealed class GlobalWarLandingTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoLandingTestRule => "LandingTestRule";
+
     [TestPrototypes]
     private const string Prototypes = """
 - type: swGlobalWarPlanet
@@ -89,10 +92,10 @@ public sealed class GlobalWarLandingTest
         await server.WaitAssertion(() =>
         {
             var entities = server.EntMan;
-            var ticker = server.System<GameTicker>();
+            var ticker = server.System<ServerGameTicker>();
             var planets = server.System<SWGlobalWarPlanetSystem>();
             var anchors = server.System<SWGlobalWarMapAnchorSystem>();
-            var manager = server.ResolveDependency<IMapManager>();
+            var manager = server.System<SharedMapSystem>();
             var maps = server.System<MapSystem>();
             var reference = new SWGlobalWarAnchorRef
             {
@@ -103,7 +106,7 @@ public sealed class GlobalWarLandingTest
             EntityUid? oldRule = null;
             for (var round = 0; round < 2; round++)
             {
-                Assert.That(ticker.StartGameRule("LandingTestRule", out var rule), Is.True);
+                Assert.That(ticker.StartGameRule(TestProtoLandingTestRule, out var rule), Is.True);
                 Assert.That(planets.TryGetPlanet("LandingTestHome", out var planet), Is.True);
                 Assert.That(planets.TryEnsureLocation(planet!.Value, SWGlobalWarPlanetLocation.Surface, out var surface, out _), Is.True);
                 Assert.That(planets.TryEnsureLocation(planet.Value, SWGlobalWarPlanetLocation.Orbit, out var orbit, out _), Is.True);
@@ -123,15 +126,15 @@ public sealed class GlobalWarLandingTest
                 var mind = server.System<SharedMindSystem>().CreateMind(server.PlayerMan.Sessions.Single().UserId);
                 server.System<SharedMindSystem>().TransferTo(mind, user);
                 Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic,
-                    entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation), Is.True);
+                    entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation), Is.True);
                 Assert.That(server.System<SWGlobalWarPlanetTeleporterSystem>().TryTeleport(source, user, out var reason), Is.True, reason);
                 Assert.That(server.Transform(user).MapUid, Is.EqualTo(orbit));
                 if (round == 0)
                 {
                     oldMap = orbit;
                     oldReceiver = receiver;
-                    oldRule = rule;
-                    Assert.That(ticker.EndGameRule(rule), Is.True);
+                    oldRule = rule!.Value.Owner;
+                    Assert.That(ticker.EndGameRule(rule!.Value.AsNullable()), Is.True);
                     Assert.That(anchors.TryResolveAnchor(reference, out _), Is.False);
                 }
                 else
@@ -163,13 +166,13 @@ public sealed class GlobalWarLandingTest
         {
             var entities = server.EntMan;
             var maps = server.System<MapSystem>();
-            var manager = server.ResolveDependency<IMapManager>();
+            var manager = server.System<SharedMapSystem>();
             var planets = server.System<SWGlobalWarPlanetSystem>();
             var teleporters = server.System<SWGlobalWarPlanetTeleporterSystem>();
             var pulling = server.System<PullingSystem>();
             var crates = server.System<SharedEntityStorageSystem>();
             var transforms = server.System<SharedTransformSystem>();
-            server.System<GameTicker>().StartGameRule("LandingTestRule", out var rule);
+            server.System<ServerGameTicker>().StartGameRule(TestProtoLandingTestRule, out var rule);
             Assert.That(planets.TryGetPlanet("LandingTestHome", out var planet), Is.True);
             Assert.That(planets.TryEnsureLocation(planet!.Value, SWGlobalWarPlanetLocation.Surface, out surface, out _), Is.True);
             Assert.That(planets.TryEnsureLocation(planet.Value, SWGlobalWarPlanetLocation.Orbit, out var orbit, out _), Is.True);
@@ -188,7 +191,7 @@ public sealed class GlobalWarLandingTest
             var mind = server.System<SharedMindSystem>().CreateMind(server.PlayerMan.Sessions.Single().UserId);
             server.System<SharedMindSystem>().TransferTo(mind, user);
             Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic,
-                entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation), Is.True);
+                entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation), Is.True);
 
             crate = entities.SpawnEntity("SWCrateWood", new EntityCoordinates(ground, 1.5f, 1.5f));
             var cargo = entities.SpawnEntity("SWKoltoMedipen", new EntityCoordinates(ground, 1.5f, 1.5f));
@@ -240,12 +243,12 @@ public sealed class GlobalWarLandingTest
         {
             var entities = server.EntMan;
             var maps = server.System<MapSystem>();
-            var manager = server.ResolveDependency<IMapManager>();
+            var manager = server.System<SharedMapSystem>();
             var transforms = server.System<SharedTransformSystem>();
             var planets = server.System<SWGlobalWarPlanetSystem>();
             var teleporters = server.System<SWGlobalWarPlanetTeleporterSystem>();
             var anchors = server.System<SWGlobalWarMapAnchorSystem>();
-            server.System<GameTicker>().StartGameRule("LandingTestRule", out var rule);
+            server.System<ServerGameTicker>().StartGameRule(TestProtoLandingTestRule, out var rule);
             Assert.That(planets.TryGetPlanet("LandingTestHome", out var planet), Is.True);
             Assert.That(planets.TryEnsureLocation(planet!.Value, SWGlobalWarPlanetLocation.Surface, out var surface, out _), Is.True);
             Assert.That(planets.TryEnsureLocation(planet.Value, SWGlobalWarPlanetLocation.Orbit, out var orbit, out _), Is.True);
@@ -265,7 +268,7 @@ public sealed class GlobalWarLandingTest
             var mind = server.System<SharedMindSystem>().CreateMind(server.PlayerMan.Sessions.Single().UserId);
             server.System<SharedMindSystem>().TransferTo(mind, user);
             Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic,
-                entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation), Is.True);
+                entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation), Is.True);
             Assert.That(teleporters.TryTeleport(a, user, out var reason), Is.True, reason);
             Assert.That(server.Transform(user).MapUid, Is.EqualTo(orbit));
             Assert.That(Vector2.Distance(server.Transform(user).LocalPosition, server.Transform(oa).LocalPosition), Is.LessThan(2));

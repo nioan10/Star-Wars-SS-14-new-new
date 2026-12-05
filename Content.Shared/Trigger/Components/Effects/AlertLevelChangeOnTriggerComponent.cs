@@ -12,7 +12,7 @@ public sealed partial class AlertLevelChangeOnTriggerComponent : BaseXOnTriggerC
     /// The alert level to change to when triggered.
     ///</summary>
     [DataField, AutoNetworkedField]
-    public string Level = "blue";
+    public string Level = "Blue";
 
     /// <summary>
     /// Whether to play the sound when the alert level changes.

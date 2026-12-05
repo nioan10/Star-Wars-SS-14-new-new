@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking;
 using Content.Server.Administration;
 using Content.Server.RoundEnd;
 using Content.Shared.Administration;
@@ -9,17 +10,16 @@ using Content.Server.GameTicking;
 namespace Content.Server._SW.EndRound
 {
     [AdminCommand(AdminFlags.Round)]
-    public sealed class DelayTimerCommand : IConsoleCommand
+    public sealed partial class DelayTimerCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _e = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
+        [Dependency] private IEntityManager _e = default!;
         public string Command => "delaytimer";
         public string Description => "Delays the timer of round end.";
         public string Help => string.Empty;
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            var ticker = _e.System<GameTicker>();
+            var ticker = _e.System<ServerGameTicker>();
             if (args.Length is not 1)
             {
                 shell.WriteLine(Loc.GetString("shell-wrong-arguments-number"));

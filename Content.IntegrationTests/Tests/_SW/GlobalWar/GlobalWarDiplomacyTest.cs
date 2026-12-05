@@ -1,3 +1,5 @@
+#nullable enable annotations
+using Content.Shared.Damage.Systems;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -59,7 +61,8 @@ using Robust.Shared.Timing;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-[TestFixture]
+[TestFixture]
+
 
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
@@ -279,7 +282,7 @@ public sealed partial class GlobalWarDiplomacyTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var registry = server.System<SWGlobalWarAssignmentsSystem>();
         var politics = server.System<SWGlobalWarPoliticsSystem>();
@@ -552,8 +555,7 @@ public sealed partial class GlobalWarDiplomacyTest
                             await server.WaitAssertion(() =>
                             {
                                 Assert.That(Queued().Any(q => q.Epicenter.MapId == epicenter.MapId), Is.False);
-                                Assert.That(server.EntMan.GetComponent<Content.Shared.Damage.Components.DamageableComponent>(wall)
-                                    .TotalDamage, Is.EqualTo(Content.Shared.FixedPoint.FixedPoint2.Zero), "Truce before processing must prevent queued explosive damage.");
+                                Assert.That(server.System<DamageableSystem>().GetTotalDamage((wall, server.EntMan.GetComponent<Content.Shared.Damage.Components.DamageableComponent>(wall))), Is.EqualTo(Content.Shared.FixedPoint.FixedPoint2.Zero), "Truce before processing must prevent queued explosive damage.");
                             });
                         };
                         break;
@@ -803,7 +805,7 @@ public sealed partial class GlobalWarDiplomacyTest
                         server.CfgMan.SetCVar(CCVars.FTLArrivalTime, .2f);
                         server.CfgMan.SetCVar(CCVars.FTLCooldown, .1f);
                         var ftlMaps = server.System<Robust.Server.GameObjects.MapSystem>();
-                        var ftlManager = server.ResolveDependency<IMapManager>();
+                        var ftlManager = server.System<SharedMapSystem>();
                         var departing = FlightGrid(sourceMap!.Value, 1000);
                         server.EntMan.AddComponent<SWWithdrawalFtlProbeComponent>(departing);
                         var oldTarget = FlightGrid(targetMap!.Value, 1000);
@@ -924,7 +926,7 @@ public sealed partial class GlobalWarDiplomacyTest
                         Assert.That(planets.TryEnsureLocation(eCapital, sourceLocation, out var shipSource, out _), Is.True);
                         Assert.That(planets.TryEnsureLocation(rCapital, SWGlobalWarPlanetLocation.Orbit, out _, out _), Is.True);
                         Assert.That(planets.TryGetOrbitStation(rCapital, out var homeStation), Is.True);
-                        var mapManager = server.ResolveDependency<IMapManager>();
+                        var mapManager = server.System<SharedMapSystem>();
                         var shipGrid = mapManager.CreateGridEntity(server.EntMan.GetComponent<TransformComponent>(shipSource!.Value).MapID);
                         var ship = shipGrid.Owner;
                         var mapSystem = server.System<Robust.Server.GameObjects.MapSystem>();

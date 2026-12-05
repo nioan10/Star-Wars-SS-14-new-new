@@ -13,8 +13,6 @@
   suffix: GhostRole
   abstract: true
   components:
-  - type: HumanoidAppearance
-    species: Human
   - type: RandomHumanoidAppearance
 
 # Empire

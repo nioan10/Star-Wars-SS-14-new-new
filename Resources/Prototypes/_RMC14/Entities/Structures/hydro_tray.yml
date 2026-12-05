@@ -1,5 +1,5 @@
-﻿- type: entity
-  parent: hydroponicsTray
+- type: entity
+  parent: HydroponicsTray
   name: лоток для гидропоники
   id: CMHydroponicsTray
   description: ""
@@ -23,4 +23,3 @@
     - state: over_harvest3
       map: [ "harvest_alert" ]
       visible: false
-

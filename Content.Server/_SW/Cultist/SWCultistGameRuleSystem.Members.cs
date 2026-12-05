@@ -1,6 +1,9 @@
+using Content.Shared.Ghost.Components;
 using System.Linq;
 using Content.Server._SW.ModularSaber;
 using Content.Server.Antag;
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
@@ -9,8 +12,8 @@ using Content.Shared._SW.ModularSaber;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Body.Events;
+using Content.Shared.Gibbing;
 using Content.Shared.GameTicking;
-using static Content.Shared.GameTicking.SharedGameTicker;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Hands.Components;
@@ -42,18 +45,18 @@ public sealed partial class SWCultistGameRuleSystem
     // The selection system replaces components before it adds the mind role. Component
     // initialization can create actions even when assignment subsequently fails.
     private bool TryMakeCultist(SWCultistGameRuleComponent rule, EntityUid body, EntityUid template,
-        AntagSelectionComponent selection, ICommonSession session, AntagSelectionDefinition definition, bool checkPref = true)
+        AntagSelectionComponent selection, ICommonSession session, AntagSpecifierPrototype definition, bool checkPref = true)
     {
         var before = definition.Components.Values.ToDictionary(entry => entry.Component.GetType(),
-            entry => EntityManager.TryGetComponent(body, entry.Component.GetType(), out var comp) ? comp : null);
+            entry => TryComp(body, entry.Component.GetType(), out var comp) ? comp : null);
         try
         {
-            return _antags.TryMakeAntag((template, selection), session, definition, checkPref: checkPref);
+            return _antags.TryMakeAntag((template, selection), definition, session, checkPref: checkPref);
         }
         finally
         {
             if (!TerminatingOrDeleted(body) && before.Any(pair =>
-                !ReferenceEquals(pair.Value, EntityManager.TryGetComponent(body, pair.Key, out var current) ? current : null)))
+                !ReferenceEquals(pair.Value, TryComp(body, pair.Key, out var current) ? current : null)))
                 rule.PartiallyModifiedBodies.Add(body);
         }
     }

@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   abstract: true
   parent: ChemicalMedipen
   id: CMAutoInjector
@@ -21,17 +21,22 @@
       - state: inhand-left
       right:
       - state: inhand-right
-  - type: Hypospray
+  - type: Injector
     solutionName: pen
-    injectSound: /Audio/_RMC14/Medical/hypospray.ogg
-    transferAmount: 15
-    injectOnly: true
-    onlyAffectsMobs: true
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
+    currentTransferAmount: 15
+    activeModeProtoId: RMCHyposprayDynamicMode
+    allowedModes:
+    - RMCHyposprayDynamicMode
+  - type: ExaminableSolution
+    solution: pen
+  - type: TrashOnSolutionEmpty
+    solution: pen
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 45
   - type: SolutionContainerVisuals
+    solutionName: pen
     maxFillLevels: 3
     fillBaseName: autoinjector
     emptySpriteName: autoinjector
@@ -62,17 +67,17 @@
       - state: inhand-left
       right:
       - state: inhand-right
-  - type: Hypospray
-    transferAmount: 58 # TODO RMC14 77
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 58 # TODO RMC14 77
-        reagents:
-        - ReagentId: Bicaridine
-          Quantity: 29
-        - ReagentId: Kelotane
-          Quantity: 29
+  - type: Injector
+    currentTransferAmount: 58 # TODO RMC14 77
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 58 # TODO RMC14 77
+      reagents:
+      - ReagentId: Bicaridine
+        Quantity: 29
+      - ReagentId: Kelotane
+        Quantity: 29
 #        - ReagentId: CMOxycodone # TODO RMC14 oxycodone
 #          Quantity: 19
   - type: SolutionContainerVisuals
@@ -86,13 +91,13 @@
   name: автоинъектор трикордразина
   description: Автоинъектор с тремя порциями трикордразина, слабого лекарства общего применения для лечения повреждений.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
-        reagents:
-        - ReagentId: Tricordrazine
-          Quantity: 45
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 45
+      reagents:
+      - ReagentId: Tricordrazine
+        Quantity: 45
 
 - type: entity
   parent: CMTricordrazineAutoInjector
@@ -105,13 +110,13 @@
     layers:
     - state: tricord
       map: ["enum.SolutionContainerLayers.Fill"]
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15
-        reagents:
-        - ReagentId: Tricordrazine
-          Quantity: 15
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Tricordrazine
+        Quantity: 15
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     emptySpriteName: tricord0
@@ -124,13 +129,13 @@
   name: автоинъектор келотана
   description: Автоинъектор с тремя порциями келотана, распространенного лекарства от ожогов.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
-        reagents:
-        - ReagentId: Kelotane
-          Quantity: 45
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 45
+      reagents:
+      - ReagentId: Kelotane
+        Quantity: 45
 
 - type: entity
   parent: CMAutoInjector
@@ -138,15 +143,15 @@
   name: автоинъектор дексалина плюс
   description: Автоинъектор с 3 порциями препарата дексалин+, предназначенного для мгновенного насыщения кислородом всего организма.
   components:
-  - type: Hypospray
-    transferAmount: 15
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
-        reagents:
-        - ReagentId: DexalinPlus
-          Quantity: 45
+  - type: Injector
+    currentTransferAmount: 15
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 45
+      reagents:
+      - ReagentId: DexalinPlus
+        Quantity: 45
 # TODO RMC14 tramadol
 
 - type: entity
@@ -155,28 +160,28 @@
   name: автоинъектор бикаридина
   description: Автоинъектор, заряженный тремя порциями бикаридина, распространенного препарата для восстановления кровообращения.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
-        reagents:
-        - ReagentId: Bicaridine
-          Quantity: 45
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 45
+      reagents:
+      - ReagentId: Bicaridine
+        Quantity: 45
 - type: entity
   parent: CMAutoInjector
   id: CMInaprovalineAutoInjector
   name: автоинъектор инапровалина
   description: Автоинъектор с тремя порциями инапровалина, препарата для экстренной стабилизации состояния пациентов в критическом состоянии.
   components:
-  - type: Hypospray
-    transferAmount: 30
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 90
-        reagents:
-        - ReagentId: Inaprovaline
-          Quantity: 90
+  - type: Injector
+    currentTransferAmount: 30
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 90
+      reagents:
+      - ReagentId: Inaprovaline
+        Quantity: 90
 
 # TODO RMC14 oxycodone
 
@@ -186,12 +191,12 @@
   name: автоинъектор эпинефрина
   description: Автоинъектор с тремя порциями эпинефрина, более известного как адреналин, - нервного стимулятора, помогающего перезапустить сердце.
   components:
-  - type: Hypospray
-    transferAmount: 5.25
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15.75
-        reagents:
-        - ReagentId: Epinephrine
-          Quantity: 15.75
+  - type: Injector
+    currentTransferAmount: 5.25
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 15.75
+      reagents:
+      - ReagentId: Epinephrine
+        Quantity: 15.75

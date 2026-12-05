@@ -5,9 +5,9 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared._SW.Vehicle;
 
-public sealed class SWVehicleMobStandBlockSystem : EntitySystem
+public sealed partial class SWVehicleMobStandBlockSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
     {

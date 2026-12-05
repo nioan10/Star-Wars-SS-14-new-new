@@ -11,7 +11,7 @@ namespace Content.Shared._SW.Lathe;
 public sealed partial class SWLatheRecipePrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     [DataField]
     public Dictionary<string, int> Materials = new Dictionary<string, int>();
@@ -22,4 +22,3 @@ public sealed partial class SWLatheRecipePrototype : IPrototype
     [DataField]
     public float ProduceTime = 0.1f;
 }
-

@@ -13,6 +13,13 @@
             - material: Steel
               amount: 10
               doAfter: 8
+        - to: bananiumDoor
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: Bananium
+              amount: 5
+              doAfter: 8
         - to: woodDoor
           completed:
             - !type:SnapToGrid { }
@@ -41,13 +48,6 @@
             - material: Silver
               amount: 10
               doAfter: 8
-        - to: bananiumDoor
-          completed:
-            - !type:SnapToGrid { }
-          steps:
-            - material: Bananium
-              amount: 5
-              doAfter: 8
         - to: paperDoor
           completed:
             - !type:SnapToGrid { }
@@ -61,17 +61,6 @@
           steps:
             - material: Cardboard
               amount: 10
-              doAfter: 8
-    - node: metalDoor
-      entity: MetalDoor
-      edges:
-        - to: start
-          completed:
-            - !type:SpawnPrototype
-              prototype: SheetSteel1
-              amount: 10
-          steps:
-            - tool: Anchoring
               doAfter: 8
     - node: woodDoor
       entity: WoodDoor
@@ -142,6 +131,19 @@
           steps:
             - tool: Slicing
               doAfter: 2
+
+    - node: metalDoor
+      entity: MetalDoor
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 10
+          steps:
+            - tool: Anchoring
+              doAfter: 8
+
     - node: bananiumDoor
       entity: BananiumDoor
       edges:

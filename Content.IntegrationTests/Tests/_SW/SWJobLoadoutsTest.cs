@@ -1,8 +1,10 @@
+using Content.Shared.Station.Systems;
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._SW.BattlePass;
+using Content.Server._SW.ModularSaber;
 using Content.Server.Cargo.Systems;
 using Content.Server.Players.PlayTimeTracking;
 using Content.Server.Preferences.Managers;
@@ -38,6 +40,11 @@ namespace Content.IntegrationTests.Tests._SW;
 [TestOf(typeof(SWMergedGear))]
 public sealed class SWJobLoadoutsTest
 {
+    private static readonly global::Robust.Shared.Prototypes.ProtoId<SWBattlePassSeasonPrototype> TestProtoSWSeasonColdWar = "SWSeasonColdWar";
+    private static readonly global::Robust.Shared.Prototypes.ProtoId<LoadoutGroupPrototype> TestProtoSWKit = "SWKit";
+    private static readonly global::Robust.Shared.Prototypes.ProtoId<LoadoutPrototype> TestProtoSWLoadoutKitKolto = "SWLoadoutKitKolto";
+    private static readonly global::Robust.Shared.Prototypes.ProtoId<StartingGearPrototype> TestProtoRepublicSoldierGear = "RepublicSoldierGear";
+
     private const string Soldier = "SWRepublicSoldier";
     private const string SoldierRole = "JobSWRepublicSoldier";
     private const string Weapons = "SWWeaponsRepublic";
@@ -76,7 +83,12 @@ public sealed class SWJobLoadoutsTest
                 var groups = role!.Groups.Select(g => protos.Index(g)).ToList();
                 var slots = groups.SelectMany(g => g.Loadouts).Select(l => protos.Index(l)).SelectMany(l => l.Equipment.Keys).ToHashSet();
 
-                Assert.That(slots, Does.Contain("head"), $"{job.ID} offers nothing for the head.");
+                // Imperial command headwear was deliberately removed in #446; Sith armour has no head choice.
+                // Every other playable role must still offer a head-slot selection.
+                if (job.ID is not ("SWEmpireMoff" or "SWEmpireMajor" or "SWEmpireLieutenant" or
+                    "SWEmpireMedic" or "SWEmpirePilot" or "SWEmpireIntelligenceAgent" or
+                    "SWEmpireIntelligenceCaretaker" or "SWSith"))
+                    Assert.That(slots, Does.Contain("head"), $"{job.ID} offers nothing for the head.");
                 Assert.That(slots.Overlaps(["outerClothing", "jumpsuit"]), $"{job.ID} offers no uniform.");
 
                 foreach (var group in groups)
@@ -134,7 +146,26 @@ public sealed class SWJobLoadoutsTest
                                 .ToList();
                             foreach (var one in wanted)
                             {
-                                Assert.That(stored, Does.Contain(one.Id), $"{job.ID} with {item.ID}");
+                                if (!group.SWSaberKit)
+                                {
+                                    Assert.That(stored, Does.Contain(one.Id), $"{job.ID} with {item.ID}");
+                                    continue;
+                                }
+
+                                // Starting saber parts are assembled into the hilt before gear is equipped.
+                                var candidates = new List<EntityUid>();
+                                foreach (var pocket in new[] { "pocket1", "pocket2" })
+                                {
+                                    if (inventory.TryGetSlotEntity(mob, pocket, out var equipped))
+                                        candidates.Add(equipped!.Value);
+                                }
+                                candidates.AddRange(hands.EnumerateHeld(mob));
+                                var saberEntity = candidates.Single(e => entMan.HasComponent<SWModularSaberComponent>(e));
+                                var saber = entMan.GetComponent<SWModularSaberComponent>(saberEntity);
+                                var installed = new[] { saber.Emitter?.Item, saber.Focus?.Item, saber.Crystal?.Item }
+                                    .Where(part => part != null)
+                                    .Select(part => entMan.GetComponent<MetaDataComponent>(part!.Value).EntityPrototype?.ID);
+                                Assert.That(installed, Does.Contain(one.Id), $"{job.ID} with {item.ID}");
                             }
                         }
 
@@ -211,7 +242,7 @@ public sealed class SWJobLoadoutsTest
         if (proto.TryGetComponent<ArmorComponent>(out var armorComp, factory))
         {
             armour = string.Join(",", armorComp.Modifiers.Coefficients.OrderBy(c => c.Key).Select(c => $"{c.Key}{c.Value}"))
-                + string.Join(",", armorComp.Modifiers.FlatReduction.OrderBy(c => c.Key).Select(c => $"{c.Key}{c.Value}"));
+                + string.Join(",", armorComp.Modifiers.FlatReductions.OrderBy(c => c.Key).Select(c => $"{c.Key}{c.Value}"));
         }
 
         string? speed = null;
@@ -348,11 +379,13 @@ public sealed class SWJobLoadoutsTest
             mando.SelectedLoadouts["SWMandoRecruit"].Clear();
             var stale = profile.WithLoadout(role).WithLoadout(mando);
 
-            entMan.EventBus.RaiseEvent(EventSource.Local, new PlayerBeforeSpawnEvent(session, stale, Soldier, true, EntityUid.Invalid));
+            var soldierSpawn = new Content.Server._SW.GlobalWar.Spawning.SWGlobalWarBeforeSpawnEvent(session, stale, Soldier, true, EntityUid.Invalid);
+            entMan.EventBus.RaiseEvent(EventSource.Local, ref soldierSpawn);
             Assert.That(stale.Loadouts[SoldierRole].SelectedLoadouts[Weapons], Is.Empty, "A closed weapon survived the spawn check.");
 
             // A required group gets its default back, not nothing.
-            entMan.EventBus.RaiseEvent(EventSource.Local, new PlayerBeforeSpawnEvent(session, stale, "SWMandalorianRecruit", true, EntityUid.Invalid));
+            var mandoSpawn = new Content.Server._SW.GlobalWar.Spawning.SWGlobalWarBeforeSpawnEvent(session, stale, "SWMandalorianRecruit", true, EntityUid.Invalid);
+            entMan.EventBus.RaiseEvent(EventSource.Local, ref mandoSpawn);
             Assert.That(stale.Loadouts["JobSWMandalorianRecruit"].SelectedLoadouts["SWMandoRecruit"].Select(l => l.Prototype.Id), Is.EqualTo(new[] { "SWMandRecruit1" }));
         });
 
@@ -433,7 +466,7 @@ public sealed class SWJobLoadoutsTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true, Connected = true });
         var server = pair.Server;
         var cfg = server.ResolveDependency<IConfigurationManager>();
-        var season = server.ProtoMan.Index<SWBattlePassSeasonPrototype>("SWSeasonColdWar");
+        var season = server.ProtoMan.Index<SWBattlePassSeasonPrototype>(TestProtoSWSeasonColdWar);
         var pass = server.System<SWBattlePassSystem>();
         var inventory = server.System<InventorySystem>();
         var spawning = server.System<StationSpawningSystem>();
@@ -505,7 +538,7 @@ public sealed class SWJobLoadoutsTest
         {
             var profile = new HumanoidCharacterProfile();
             var role = protos.Index<RoleLoadoutPrototype>(SoldierRole);
-            var loadout = Choose(role, protos.Index<LoadoutGroupPrototype>("SWKit"), protos.Index<LoadoutPrototype>("SWLoadoutKitKolto"), profile, protos);
+            var loadout = Choose(role, protos.Index<LoadoutGroupPrototype>(TestProtoSWKit), protos.Index<LoadoutPrototype>(TestProtoSWLoadoutKitKolto), profile, protos);
             var mob = spawning.SpawnPlayerMob(map.GridCoords, Soldier, profile.WithLoadout(loadout), null);
 
             Assert.That(inventory.TryGetSlotEntity(mob, "suitstorage", out var rifle));
@@ -554,7 +587,7 @@ public sealed class SWJobLoadoutsTest
             loadout.SelectedLoadouts["SWHeadRepublic"].Add(new Loadout { Prototype = "SWLoadoutCapRepublic" });
             loadout.SelectedLoadouts["SWNewYearRepublicSoldierHead"].Add(new Loadout { Prototype = "SWNewYearRepublicCap" });
 
-            IEquipmentLoadout merged = SWMergedGear.Build(protos.Index<StartingGearPrototype>("RepublicSoldierGear"), loadout, role, protos);
+            IEquipmentLoadout merged = SWMergedGear.Build(protos.Index<StartingGearPrototype>(TestProtoRepublicSoldierGear), loadout, role, protos);
             Assert.That(merged.GetGear("head"), Is.EqualTo("SWNewYearRepublicCap"));
         });
 

@@ -1,4 +1,3 @@
-using Content.Shared._SW.Loadouts; //SW
 using System.Linq;
 using Content.Client.Guidebook;
 using Content.Client.Corvax.TTS;
@@ -6,11 +5,7 @@ using Content.Client.Humanoid;
 using Content.Client.Inventory;
 using Content.Client.Lobby.UI;
 using Content.Client.Players.PlayTimeTracking;
-using Content.Client.Station;
 using Content.Shared.CCVar;
-using Content.Shared.Clothing;
-using Content.Shared.GameTicking;
-using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
@@ -23,7 +18,6 @@ using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -31,18 +25,15 @@ namespace Content.Client.Lobby;
 
 public sealed partial class LobbyUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
 {
-    [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly IFileDialogManager _dialogManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IStateManager _stateManager = default!;
-    [Dependency] private readonly JobRequirementsManager _requirements = default!;
-    [Dependency] private readonly MarkingManager _markings = default!;
-    [UISystemDependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [UISystemDependency] private readonly ClientInventorySystem _inventory = default!;
-    [UISystemDependency] private readonly StationSpawningSystem _spawn = default!;
+    [Dependency] private IClientPreferencesManager _preferencesManager = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private IFileDialogManager _dialogManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IStateManager _stateManager = default!;
+    [Dependency] private JobRequirementsManager _requirements = default!;
+    [Dependency] private MarkingManager _markings = default!;
     [UISystemDependency] private readonly GuidebookSystem _guide = default!;
 
     private CharacterSetupGui? _characterSetup;
@@ -167,7 +158,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         var (characterGui, profileEditor) = EnsureGui();
         characterGui.ReloadCharacterPickers();
         profileEditor.SetProfile(
-            (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter,
+            _preferencesManager.Preferences?.SelectedCharacter,
             _preferencesManager.Preferences?.SelectedCharacterIndex);
     }
 
@@ -182,14 +173,14 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         if (!_preferencesManager.ServerDataLoaded ||
             _preferencesManager.Preferences?.SelectedCharacter is not HumanoidCharacterProfile humanoid)
         {
-            panel.SetSprite(EntityUid.Invalid);
+            panel.ProfilePreviewSpriteView.ClearPreview();
             panel.SetCharacterDetails(null, null);
             return;
         }
 
-        var priorityJob = GetHighPriorityJob(humanoid);
-        var dummy = LoadProfileEntity(humanoid, priorityJob, true);
-        panel.SetSprite(dummy);
+        var jobId = humanoid.JobPriorities.FirstOrDefault(p => p.Value == JobPriority.High).Key;
+        var priorityJob = !string.IsNullOrEmpty(jobId.Id) && _prototypeManager.TryIndex(jobId, out var job) ? job : null;
+        panel.ProfilePreviewSpriteView.LoadPreview(humanoid, priorityJob);
         panel.SetCharacterDetails(humanoid.Name, priorityJob?.LocalizedName);
     }
 
@@ -226,62 +217,33 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     private bool CheckMarkings()
     {
         if (EditedProfile == null)
-        {
             return true;
-        }
-        var pointsId = _prototypeManager.Index(EditedProfile.Species).MarkingPoints;
-        var points = _prototypeManager.Index(pointsId).Points;
-        foreach (var (category, point) in points)
+
+        foreach (var (organ, data) in _markings.GetMarkingData(EditedProfile.Species))
         {
-            if (point.Required)
+            var group = _prototypeManager.Index(data.Group);
+            EditedProfile.Appearance.Markings.TryGetValue(organ, out var selectedLayers);
+            foreach (var layer in data.Layers)
             {
-                if (!ContainsMarkingOfCategory(EditedProfile.Appearance.Markings, category))
-                {
-                    //SW start
-                    UIManager.Popup(
-                        Loc.GetString(
-                            "sw-profile-save-required-marking",
-                            ("category", Loc.GetString($"markings-category-{category}"))),
-                        Loc.GetString("sw-profile-save-refused-title"),
-                        clipboardButton: false);
-                    //SW end
-                    return false;
-                }
+                if (!group.Limits.TryGetValue(layer, out var limit) || !limit.Required)
+                    continue;
+
+                if (selectedLayers != null && selectedLayers.TryGetValue(layer, out var selected) &&
+                    selected.Any(marking => _markings.TryGetMarking(marking, out var proto) &&
+                                            proto.BodyPart == layer &&
+                                            _markings.CanBeApplied(data.Group, EditedProfile.Sex, proto)))
+                    continue;
+
+                UIManager.Popup(
+                    Loc.GetString("sw-profile-save-required-marking",
+                        ("category", Loc.GetString($"markings-layer-{layer}"))),
+                    Loc.GetString("sw-profile-save-refused-title"),
+                    clipboardButton: false);
+                return false;
             }
         }
 
         return true;
-    }
-
-    private bool ContainsMarkingOfCategory(List<Marking> markings, MarkingCategories category)
-    {
-        if (EditedProfile == null)
-        {
-            return true;
-        }
-
-        if (category == MarkingCategories.Hair)
-        {
-            return EditedProfile.Appearance.HairStyleId != HairStyles.DefaultHairStyle;
-        }
-
-        if (category == MarkingCategories.FacialHair)
-        {
-            return EditedProfile.Appearance.FacialHairStyleId != HairStyles.DefaultFacialHairStyle;
-        }
-
-        foreach (var marking in markings)
-        {
-            var markingProto = _prototypeManager.Index<MarkingPrototype>(marking.MarkingId);
-
-            if (markingProto.MarkingCategory == category)
-            {
-                //Requirement satisfied
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private void CloseProfileEditor()
@@ -396,205 +358,4 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         return (_characterSetup, _profileEditor);
     }
-
-    #region Helpers
-
-    /// <summary>
-    /// Applies the highest priority job's clothes to the dummy.
-    /// </summary>
-    public void GiveDummyJobClothesLoadout(EntityUid dummy, JobPrototype? jobProto, HumanoidCharacterProfile profile)
-    {
-        var job = jobProto ?? GetPreferredJob(profile);
-        GiveDummyJobClothes(dummy, profile, job);
-
-        if (_prototypeManager.HasIndex<RoleLoadoutPrototype>(LoadoutSystem.GetJobPrototype(job.ID)))
-        {
-            var loadout = profile.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, profile.Species, EntityManager, _prototypeManager);
-            GiveDummyLoadout(dummy, loadout);
-        }
-    }
-
-    /// <summary>
-    /// Gets the highest priority job for the profile.
-    /// </summary>
-    public JobPrototype GetPreferredJob(HumanoidCharacterProfile profile)
-    {
-        return GetHighPriorityJob(profile) ?? _prototypeManager.Index<JobPrototype>(SharedGameTicker.FallbackOverflowJob);
-    }
-
-    internal JobPrototype? GetHighPriorityJob(HumanoidCharacterProfile profile)
-    {
-        var jobId = profile.JobPriorities.FirstOrDefault(p => p.Value == JobPriority.High).Key;
-        return !string.IsNullOrEmpty(jobId.Id) && _prototypeManager.TryIndex(jobId, out var job) ? job : null;
-    }
-
-    public void GiveDummyLoadout(EntityUid uid, RoleLoadout? roleLoadout)
-    {
-        if (roleLoadout == null)
-            return;
-
-        foreach (var group in roleLoadout.SelectedLoadouts.Values)
-        {
-            foreach (var loadout in group)
-            {
-                if (!_prototypeManager.Resolve(loadout.Prototype, out var loadoutProto))
-                    continue;
-
-                _spawn.EquipStartingGear(uid, loadoutProto);
-            }
-        }
-    }
-
-    //SW start
-    /// <summary>
-    /// Dresses the dummy in what the character would spawn in. A failed item is deleted here, as nothing else would.
-    /// </summary>
-    private void SWDressDummy(EntityUid dummy, HumanoidCharacterProfile profile, JobPrototype job)
-    {
-        if (!_inventory.TryGetSlots(dummy, out var slots))
-            return;
-
-        var roleId = LoadoutSystem.GetJobPrototype(job.ID);
-        _prototypeManager.TryIndex<RoleLoadoutPrototype>(roleId, out var role);
-        var loadout = role == null
-            ? null
-            : profile.GetLoadoutOrDefault(roleId, _playerManager.LocalSession, profile.Species, EntityManager, _prototypeManager);
-
-        _prototypeManager.Resolve(job.StartingGear, out var jobGear);
-        IEquipmentLoadout gear = SWMergedGear.Build(jobGear, loadout, role, _prototypeManager);
-
-        foreach (var slot in slots)
-        {
-            var itemType = gear.GetGear(slot.Name);
-            if (itemType == string.Empty || !SWSpeciesSlots.CanWear(profile.Species, slot.Name, _prototypeManager, EntityManager.ComponentFactory))
-                continue;
-
-            var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-            if (!_inventory.TryEquip(dummy, item, slot.Name, silent: true))
-                EntityManager.DeleteEntity(item);
-        }
-    }
-    //SW end
-
-    /// <summary>
-    /// Applies the specified job's clothes to the dummy.
-    /// </summary>
-    public void GiveDummyJobClothes(EntityUid dummy, HumanoidCharacterProfile profile, JobPrototype job)
-    {
-        if (!_inventory.TryGetSlots(dummy, out var slots))
-            return;
-
-        // Apply loadout
-        if (profile.Loadouts.TryGetValue(job.ID, out var jobLoadout))
-        {
-            foreach (var loadouts in jobLoadout.SelectedLoadouts.Values)
-            {
-                foreach (var loadout in loadouts)
-                {
-                    if (!_prototypeManager.Resolve(loadout.Prototype, out var loadoutProto))
-                        continue;
-
-                    // TODO: Need some way to apply starting gear to an entity and replace existing stuff coz holy fucking shit dude.
-                    foreach (var slot in slots)
-                    {
-                        // Try startinggear first
-                        if (_prototypeManager.Resolve(loadoutProto.StartingGear, out var loadoutGear))
-                        {
-                            var itemType = ((IEquipmentLoadout) loadoutGear).GetGear(slot.Name);
-
-                            if (_inventory.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-                            {
-                                EntityManager.DeleteEntity(unequippedItem.Value);
-                            }
-
-                            if (itemType != string.Empty)
-                            {
-                                var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-                                _inventory.TryEquip(dummy, item, slot.Name, true, true);
-                            }
-                        }
-                        else
-                        {
-                            var itemType = ((IEquipmentLoadout) loadoutProto).GetGear(slot.Name);
-
-                            if (_inventory.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-                            {
-                                EntityManager.DeleteEntity(unequippedItem.Value);
-                            }
-
-                            if (itemType != string.Empty)
-                            {
-                                var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-                                _inventory.TryEquip(dummy, item, slot.Name, true, true);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!_prototypeManager.Resolve(job.StartingGear, out var gear))
-            return;
-
-        foreach (var slot in slots)
-        {
-            var itemType = ((IEquipmentLoadout) gear).GetGear(slot.Name);
-
-            if (_inventory.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-            {
-                EntityManager.DeleteEntity(unequippedItem.Value);
-            }
-
-            if (itemType != string.Empty)
-            {
-                var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-                _inventory.TryEquip(dummy, item, slot.Name, true, true);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Loads the profile onto a dummy entity.
-    /// </summary>
-    public EntityUid LoadProfileEntity(HumanoidCharacterProfile? humanoid, JobPrototype? job, bool jobClothes)
-    {
-        EntityUid dummyEnt;
-
-        EntProtoId? previewEntity = null;
-        if (humanoid != null && jobClothes)
-        {
-            job ??= GetPreferredJob(humanoid);
-
-            previewEntity = job.JobPreviewEntity ?? (EntProtoId?)job?.JobEntity;
-        }
-
-        if (previewEntity != null)
-        {
-            // Special type like borg or AI, do not spawn a human just spawn the entity.
-            dummyEnt = EntityManager.SpawnEntity(previewEntity, MapCoordinates.Nullspace);
-            return dummyEnt;
-        }
-        else if (humanoid is not null)
-        {
-            var dummy = _prototypeManager.Index<SpeciesPrototype>(humanoid.Species).DollPrototype;
-            dummyEnt = EntityManager.SpawnEntity(dummy, MapCoordinates.Nullspace);
-        }
-        else
-        {
-            dummyEnt = EntityManager.SpawnEntity(_prototypeManager.Index<SpeciesPrototype>(SharedHumanoidAppearanceSystem.DefaultSpecies).DollPrototype, MapCoordinates.Nullspace);
-        }
-
-        _humanoid.LoadProfile(dummyEnt, humanoid);
-
-        if (humanoid != null && jobClothes)
-        {
-            DebugTools.Assert(job != null);
-
-            SWDressDummy(dummyEnt, humanoid, job); //SW
-        }
-
-        return dummyEnt;
-    }
-
-    #endregion
 }

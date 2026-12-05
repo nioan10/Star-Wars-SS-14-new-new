@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,6 +36,9 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 [NonParallelizable]
 public sealed class GlobalWarRespawnTest
 {
+    private static readonly global::Robust.Shared.Prototypes.ProtoId<global::Content.Shared.Tag.TagPrototype> TestProtoForceUser = "ForceUser";
+    private static readonly global::Robust.Shared.Prototypes.EntProtoId TestProtoSWGlobalWarCampaignProduction = "SWGlobalWarCampaignProduction";
+
     private const float DelaySeconds = 2f;
 
     [TestPrototypes]
@@ -150,7 +154,7 @@ public sealed class GlobalWarRespawnTest
 
     private sealed record Round(
         TestPair Pair,
-        GameTicker Ticker,
+        ServerGameTicker Ticker,
         SWGlobalWarSpawnSystem Spawn,
         SWGlobalWarAssignmentsSystem Registry,
         MobStateSystem Mobs,
@@ -160,7 +164,7 @@ public sealed class GlobalWarRespawnTest
     private static async Task<Round> StartRound(TestPair pair, string preset = "SWRespawnTestPreset")
     {
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var spawn = server.System<SWGlobalWarSpawnSystem>();
         var player = server.PlayerMan.Sessions.Single();
         EntityUid station = default;
@@ -309,7 +313,7 @@ public sealed class GlobalWarRespawnTest
         await server.WaitAssertion(() =>
         {
             oldBody = Join(round, "SWPoliticsTestForce");
-            tags.AddTag(oldBody, "ForceUser");
+            tags.AddTag(oldBody, TestProtoForceUser);
             server.EntMan.AddComponent<SWPushAbilityComponent>(oldBody);
             Assert.That(round.Registry.TryGetForceCarrier(round.Player.UserId, out var carrier), Is.True);
             oldCarrier = carrier.Id;
@@ -324,7 +328,7 @@ public sealed class GlobalWarRespawnTest
             Assert.That(round.Spawn.TryRespawn(round.Player, life, force, out var message), Is.True, message);
             var newBody = round.Player.AttachedEntity!.Value;
             Assert.That(server.EntMan.HasComponent<SWPushAbilityComponent>(oldBody), Is.False);
-            Assert.That(tags.HasTag(oldBody, "ForceUser"), Is.False);
+            Assert.That(tags.HasTag(oldBody, TestProtoForceUser), Is.False);
             Assert.That(round.Registry.TryGetAssignment(round.Player.UserId, out var assignment), Is.True);
             if (force)
             {
@@ -539,7 +543,7 @@ public sealed class GlobalWarRespawnTest
         await server.WaitAssertion(() =>
         {
             var prototype = server.ResolveDependency<Robust.Shared.Prototypes.IPrototypeManager>()
-                .Index<Robust.Shared.Prototypes.EntityPrototype>("SWGlobalWarCampaignProduction");
+                .Index<Robust.Shared.Prototypes.EntityPrototype>(TestProtoSWGlobalWarCampaignProduction);
             Assert.That(prototype.TryGetComponent<SWGlobalWarCampaignComponent>(out var campaign,
                 server.ResolveDependency<Robust.Shared.GameObjects.IComponentFactory>()), Is.True);
             Assert.That(campaign!.TimeLimitVictory, Is.True);

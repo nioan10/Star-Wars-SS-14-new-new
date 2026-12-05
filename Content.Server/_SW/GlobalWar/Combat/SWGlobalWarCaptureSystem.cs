@@ -26,22 +26,21 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Combat;
 
 /// <summary>Physical holding objectives; ownership commits only through the campaign's ordered arbitration.</summary>
-public sealed class SWGlobalWarCaptureSystem : EntitySystem
+public sealed partial class SWGlobalWarCaptureSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarCampaignStepSystem _steps = default!;
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarShipOwnershipSystem _ownership = default!;
-    [Dependency] private readonly SWGlobalWarIdentitySystem _identity = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarMapAnchorSystem _anchors = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly MobStateSystem _mobs = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarCampaignStepSystem _steps = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarShipOwnershipSystem _ownership = default!;
+    [Dependency] private SWGlobalWarIdentitySystem _identity = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarMapAnchorSystem _anchors = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private MobStateSystem _mobs = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Dictionary<(EntityUid, SWGlobalWarPlanetLocation), Objective> _objectives = new();
     private readonly Dictionary<(EntityUid Console, EntityUid Actor), Guid> _subscriptions = new();

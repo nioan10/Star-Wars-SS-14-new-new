@@ -19,20 +19,19 @@
   - type: Item
     size: Small
     sprite: _RMC14/Objects/Medical/hypospray.rsi
-  - type: Hypospray
-    transferAmount: 5
-    injectSound: /Audio/_RMC14/Medical/hypospray.ogg
+  - type: Injector
+    currentTransferAmount: 5
+    activeModeProtoId: RMCHyposprayInjectMode
+    allowedModes:
+    - RMCHyposprayInjectMode
+    - RMCHyposprayDynamicMode
   - type: Appearance
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 30
+  - type: Solution
+    id: hypospray
+    solution:
+      maxVol: 30
   - type: UseDelay
     delay: 0.333
   - type: Tag
     tags:
     - Hypospray
-
-- type: Tag
-  id: Hypospray
-

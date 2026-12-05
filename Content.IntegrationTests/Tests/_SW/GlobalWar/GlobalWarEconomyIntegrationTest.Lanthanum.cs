@@ -20,6 +20,8 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarEconomyIntegrationTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoSWSpawnTestLanthanumRule => "SWSpawnTestLanthanumRule";
+
     [TestPrototypes]
     private const string LanthanumPrototypes = """
 - type: swGlobalWarEconomyProfile
@@ -185,7 +187,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var registry = server.System<SWGlobalWarAssignmentsSystem>();
         var markets = server.System<SWGlobalWarMarketSystem>();
@@ -410,7 +412,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                 Assert.That(markets.TryConfigureLanthanum(sessions[0], enable, out _), Is.False);
                 ticker.EndGameRule(campaign.Owner);
                 yield return true;
-                Assert.That(ticker.StartGameRule("SWSpawnTestLanthanumRule"), Is.True);
+                Assert.That(ticker.StartGameRule(TestProtoSWSpawnTestLanthanumRule), Is.True);
                 Assert.That(markets.Simulation!.Generation, Is.Not.EqualTo(generation));
                 Assert.That(markets.Simulation.LanthanumDeposits.Values.Sum(d => d.Remaining), Is.EqualTo(2400));
                 Assert.That(markets.Simulation.LanthanumDoctrines[republic].Automatic, Is.True);

@@ -16,9 +16,6 @@ namespace Content.Server._SW.TaskSystem.DestroyObjectsTask;
 
 public sealed partial class DestroyObjectsSystem : EntitySystem
 {
-    [Dependency] private readonly SWTasksGameRuleSystem _sWTasks = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly EntityManager _entity = default!;
     public override void Initialize()
     {
         base.Initialize();

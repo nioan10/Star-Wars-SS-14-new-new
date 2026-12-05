@@ -12,27 +12,25 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.NightVision;
 
-public abstract class SharedNightVisionSystem : EntitySystem
+public abstract partial class SharedNightVisionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     //[Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly VisorSystem _visor = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
         SubscribeLocalEvent<SWToggleableNightVisionComponent, ComponentInit>(OnInit); //SW
 
-        SubscribeLocalEvent<NightVisionComponent, ComponentStartup>(OnNightVisionStartup);
-        SubscribeLocalEvent<NightVisionComponent, MapInitEvent>(OnNightVisionMapInit);
-        SubscribeLocalEvent<NightVisionComponent, AfterAutoHandleStateEvent>(OnNightVisionAfterHandle);
-        SubscribeLocalEvent<NightVisionComponent, ComponentRemove>(OnNightVisionRemove);
-        SubscribeLocalEvent<NightVisionComponent, ToggleNightVisionAlertEvent>(OnNightVisionToggle);
+        SubscribeLocalEvent<RMCNightVisionComponent, ComponentStartup>(OnNightVisionStartup);
+        SubscribeLocalEvent<RMCNightVisionComponent, MapInitEvent>(OnNightVisionMapInit);
+        SubscribeLocalEvent<RMCNightVisionComponent, AfterAutoHandleStateEvent>(OnNightVisionAfterHandle);
+        SubscribeLocalEvent<RMCNightVisionComponent, ComponentRemove>(OnNightVisionRemove);
+        SubscribeLocalEvent<RMCNightVisionComponent, ToggleNightVisionAlertEvent>(OnNightVisionToggle);
 
         SubscribeLocalEvent<NightVisionItemComponent, GetItemActionsEvent>(OnNightVisionItemGetActions);
         SubscribeLocalEvent<NightVisionItemComponent, ToggleActionEvent>(OnNightVisionItemToggle);
@@ -53,22 +51,22 @@ public abstract class SharedNightVisionSystem : EntitySystem
     {
         _actions.AddAction(ent.Owner, ent.Comp.ActionId);
     }
-    private void OnNightVisionStartup(Entity<NightVisionComponent> ent, ref ComponentStartup args)
+    private void OnNightVisionStartup(Entity<RMCNightVisionComponent> ent, ref ComponentStartup args)
     {
         NightVisionChanged(ent);
     }
 
-    private void OnNightVisionAfterHandle(Entity<NightVisionComponent> ent, ref AfterAutoHandleStateEvent args)
+    private void OnNightVisionAfterHandle(Entity<RMCNightVisionComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         NightVisionChanged(ent);
     }
 
-    private void OnNightVisionMapInit(Entity<NightVisionComponent> ent, ref MapInitEvent args)
+    private void OnNightVisionMapInit(Entity<RMCNightVisionComponent> ent, ref MapInitEvent args)
     {
         UpdateAlert(ent);
     }
 
-    private void OnNightVisionRemove(Entity<NightVisionComponent> ent, ref ComponentRemove args)
+    private void OnNightVisionRemove(Entity<RMCNightVisionComponent> ent, ref ComponentRemove args)
     {
         if (ent.Comp.Alert is { } alert)
             _alerts.ClearAlert(ent.Owner, alert);
@@ -76,7 +74,7 @@ public abstract class SharedNightVisionSystem : EntitySystem
         NightVisionRemoved(ent);
     }
 
-    private void OnNightVisionToggle(Entity<NightVisionComponent> ent, ref ToggleNightVisionAlertEvent args)
+    private void OnNightVisionToggle(Entity<RMCNightVisionComponent> ent, ref ToggleNightVisionAlertEvent args)
     {
         Toggle((ent, ent));
     }
@@ -110,7 +108,7 @@ public abstract class SharedNightVisionSystem : EntitySystem
             return;
 
         if (ent.Comp.AutoEnable)
-            EnableNightVisionItem(ent, args.Equipee);
+            EnableNightVisionItem(ent, args.EquipTarget);
     }
 
     private void OnNightVisionItemGotUnequipped(Entity<NightVisionItemComponent> ent, ref GotUnequippedEvent args)
@@ -118,7 +116,7 @@ public abstract class SharedNightVisionSystem : EntitySystem
         if (ent.Comp.SlotFlags != args.SlotFlags)
             return;
 
-        DisableNightVisionItem(ent, args.Equipee);
+        DisableNightVisionItem(ent, args.EquipTarget);
     }
 
     private void OnNightVisionItemActionRemoved(Entity<NightVisionItemComponent> ent, ref ActionRemovedEvent args)
@@ -195,7 +193,7 @@ public abstract class SharedNightVisionSystem : EntitySystem
             RemCompDeferred<RMCNightVisionVisibleComponent>(ent);
     }
 
-    public NightVisionState Toggle(Entity<NightVisionComponent?> ent)
+    public NightVisionState Toggle(Entity<RMCNightVisionComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp))
             return NightVisionState.Off;
@@ -213,7 +211,7 @@ public abstract class SharedNightVisionSystem : EntitySystem
         return ent.Comp.State;
     }
 
-    private void UpdateAlert(Entity<NightVisionComponent> ent)
+    private void UpdateAlert(Entity<RMCNightVisionComponent> ent)
     {
         if (ent.Comp.Alert is { } alert)
         {
@@ -254,9 +252,9 @@ public abstract class SharedNightVisionSystem : EntitySystem
 
         if (!_timing.ApplyingState)
         {
-            if (TryComp(user, out NightVisionComponent? nightVision))
+            if (TryComp(user, out RMCNightVisionComponent? nightVision))
             {
-                nightVision = EnsureComp<NightVisionComponent>(user);
+                nightVision = EnsureComp<RMCNightVisionComponent>(user);
                 nightVision.State = NightVisionState.Full;
                 nightVision.ColorOverride = item.Comp.ColorOverride;
                 nightVision.BlockScopes = item.Comp.BlockScopes;
@@ -264,7 +262,7 @@ public abstract class SharedNightVisionSystem : EntitySystem
             }
             else
             {
-                nightVision = new NightVisionComponent()
+                nightVision = new RMCNightVisionComponent()
                 {
                     State = NightVisionState.Full,
                     ColorOverride = item.Comp.ColorOverride,
@@ -280,11 +278,11 @@ public abstract class SharedNightVisionSystem : EntitySystem
         _actions.SetToggled(item.Comp.Action, true);
     }
 
-    protected virtual void NightVisionChanged(Entity<NightVisionComponent> ent)
+    protected virtual void NightVisionChanged(Entity<RMCNightVisionComponent> ent)
     {
     }
 
-    protected virtual void NightVisionRemoved(Entity<NightVisionComponent> ent)
+    protected virtual void NightVisionRemoved(Entity<RMCNightVisionComponent> ent)
     {
     }
 
@@ -297,14 +295,14 @@ public abstract class SharedNightVisionSystem : EntitySystem
 
         _appearance.SetData(item, NightVisionItemVisuals.Active, false);
 
-        if (TryComp(user, out NightVisionComponent? nightVision) &&
+        if (TryComp(user, out RMCNightVisionComponent? nightVision) &&
             !nightVision.Innate)
         {
-            RemCompDeferred<NightVisionComponent>(user.Value);
+            RemCompDeferred<RMCNightVisionComponent>(user.Value);
         }
     }
 
-    public void SetSeeThroughContainers(Entity<NightVisionComponent?> ent, bool see)
+    public void SetSeeThroughContainers(Entity<RMCNightVisionComponent?> ent, bool see)
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return;

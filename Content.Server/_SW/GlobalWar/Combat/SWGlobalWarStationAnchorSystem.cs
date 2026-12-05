@@ -8,9 +8,9 @@ namespace Content.Server._SW.GlobalWar.Combat;
 /// Campaign maps load their station grids as free dynamic bodies. A docked hull's thrust or a collision would push them,
 /// and hubs and reception points refuse to bind to a moving grid, so every location's stations stop before those bind.
 /// </summary>
-public sealed class SWGlobalWarStationAnchorSystem : EntitySystem
+public sealed partial class SWGlobalWarStationAnchorSystem : EntitySystem
 {
-    [Dependency] private readonly ShuttleSystem _shuttles = default!;
+    [Dependency] private ShuttleSystem _shuttles = default!;
 
     public override void Initialize()
     {

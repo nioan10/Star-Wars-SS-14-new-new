@@ -1,0 +1,53 @@
+- type: satiation
+  parent: NormalSatiationHunger
+  id: SWSatiationParasitHunger
+  baseChangeRate: -1.0
+  maximumValue: 35
+  startingValueMinimum: 25
+  startingValueMaximum: 25
+  thresholds:
+    Overfed: 35
+    Okay: 25
+    Peckish: 15
+    Starving: 10
+    Dead: 0
+  changeModifiers:
+    Overfed: 1.5
+    Okay: 1.0
+    Peckish: 1.0
+    Starving: 0.95
+    Dead: 0.9
+
+- type: satiation
+  parent: NormalSatiationHunger
+  id: SWSatiationWildColicoidHunger
+  baseChangeRate: -0.01666666666
+  maximumValue: 50
+  startingValueMinimum: 30
+  startingValueMaximum: 35
+  thresholds:
+    Overfed: 50
+    Okay: 35
+    Peckish: 20
+    Starving: 15
+    Dead: 0
+  changeModifiers:
+    Overfed: 1.2
+    Okay: 1.0
+    Peckish: 0.8
+    Starving: 0.6
+    Dead: 0.6
+
+- type: satiation
+  parent: NormalSatiationThirst
+  id: SWSatiationParasitThirst
+  baseChangeRate: 0
+  maximumValue: 35
+  startingValueMinimum: 25
+  startingValueMaximum: 25
+  thresholds:
+    Overhydrated: 35
+    Okay: 25
+    Thirsty: 15
+    Parched: 10
+    Dead: 0

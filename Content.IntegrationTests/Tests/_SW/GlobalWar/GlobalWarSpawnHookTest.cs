@@ -1,3 +1,4 @@
+using Content.Shared.Station.Components;
 using System;
 using System.Linq;
 using Content.Server._SW.GlobalWar.Spawning;
@@ -15,8 +16,9 @@ using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-/// <summary>Exercises the real GameTicker and network command before adding campaign-specific spawn selection.</summary>
-[TestFixture]
+/// <summary>Exercises the real ServerGameTicker and network command before adding campaign-specific spawn selection.</summary>
+[TestFixture]
+
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
 public sealed class GlobalWarSpawnHookTest
@@ -59,10 +61,10 @@ public sealed class GlobalWarSpawnHookTest
             Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var probe = server.System<SWGlobalWarSpawnHookTestSystem>();
-        var jobs = server.System<StationJobsSystem>();
+        var jobs = server.System<ServerStationJobsSystem>();
         var player = server.PlayerMan.Sessions.Single();
         await pair.SetJobPriorities(("SWSpawnHookJob", JobPriority.High));
         await server.WaitAssertion(() =>

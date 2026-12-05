@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking.Rules;
 using Content.Server._SW.Gamerules.Respawn;
 using Content.Server._SW.Gamerules.TimerSpeedup;
 using Content.Server.Chat.Managers;
@@ -16,23 +17,27 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Gamerules.RefillOre;
-public sealed class SWRespawnEntitiesGameruleSystem : GameRuleSystem<SWRespawnEntitiesGameruleComponent>
+public sealed partial class SWRespawnEntitiesGameruleSystem : GameRuleSystem<SWRespawnEntitiesGameruleComponent>
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookupSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _sharedTransformSystem = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly SWTimerSpeedupSystem _timerSpeedup = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private EntityLookupSystem _entityLookupSystem = default!;
+    [Dependency] private SharedTransformSystem _sharedTransformSystem = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private SWTimerSpeedupSystem _timerSpeedup = default!;
 
     /// <summary>
     /// Half the diagonal of a tile, so the check covers the whole tile the rock would fill.
     /// </summary>
     private const float MobClearance = 0.71f;
 
-    protected override void Started(EntityUid uid, SWRespawnEntitiesGameruleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<SWRespawnEntitiesGameruleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Started(rule, ref args);
         component.NextSpawn = _gameTiming.CurTime + _timerSpeedup.Scale(component.Delay);
         component.NextWarning = component.NextSpawn - _timerSpeedup.Scale(component.DelayBeforeSpawn);
         component.WarningDispatched = false;

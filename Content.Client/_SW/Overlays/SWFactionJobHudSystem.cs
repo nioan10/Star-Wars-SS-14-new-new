@@ -10,11 +10,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._SW.Overlays;
 
-public sealed class SWFactionJobHudSystem : EntitySystem
+public sealed partial class SWFactionJobHudSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {

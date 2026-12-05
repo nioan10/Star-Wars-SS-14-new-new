@@ -5,31 +5,31 @@ using Robust.Shared.Player;
 
 namespace Content.Client._RMC14.NightVision;
 
-public sealed class NightVisionSystem : SharedNightVisionSystem
+public sealed partial class NightVisionSystem : SharedNightVisionSystem
 {
-    [Dependency] private readonly ILightManager _light = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private ILightManager _light = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<NightVisionComponent, LocalPlayerAttachedEvent>(OnNightVisionAttached);
-        SubscribeLocalEvent<NightVisionComponent, LocalPlayerDetachedEvent>(OnNightVisionDetached);
+        SubscribeLocalEvent<RMCNightVisionComponent, LocalPlayerAttachedEvent>(OnNightVisionAttached);
+        SubscribeLocalEvent<RMCNightVisionComponent, LocalPlayerDetachedEvent>(OnNightVisionDetached);
     }
 
-    private void OnNightVisionAttached(Entity<NightVisionComponent> ent, ref LocalPlayerAttachedEvent args)
+    private void OnNightVisionAttached(Entity<RMCNightVisionComponent> ent, ref LocalPlayerAttachedEvent args)
     {
         NightVisionChanged(ent);
     }
 
-    private void OnNightVisionDetached(Entity<NightVisionComponent> ent, ref LocalPlayerDetachedEvent args)
+    private void OnNightVisionDetached(Entity<RMCNightVisionComponent> ent, ref LocalPlayerDetachedEvent args)
     {
         Off();
     }
 
-    protected override void NightVisionChanged(Entity<NightVisionComponent> ent)
+    protected override void NightVisionChanged(Entity<RMCNightVisionComponent> ent)
     {
         if (ent != _player.LocalEntity)
             return;
@@ -50,7 +50,7 @@ public sealed class NightVisionSystem : SharedNightVisionSystem
         }
     }
 
-    protected override void NightVisionRemoved(Entity<NightVisionComponent> ent)
+    protected override void NightVisionRemoved(Entity<RMCNightVisionComponent> ent)
     {
         if (ent != _player.LocalEntity)
             return;
@@ -65,7 +65,7 @@ public sealed class NightVisionSystem : SharedNightVisionSystem
         _light.DrawLighting = true;
     }
 
-    private void Half(Entity<NightVisionComponent> ent)
+    private void Half(Entity<RMCNightVisionComponent> ent)
     {
         if (ent.Comp.Overlay)
             _overlay.AddOverlay(new NightVisionOverlay());
@@ -76,7 +76,7 @@ public sealed class NightVisionSystem : SharedNightVisionSystem
         _light.DrawLighting = true;
     }
 
-    private void Full(Entity<NightVisionComponent> ent)
+    private void Full(Entity<RMCNightVisionComponent> ent)
     {
         if (ent.Comp.Overlay)
             _overlay.AddOverlay(new NightVisionOverlay());

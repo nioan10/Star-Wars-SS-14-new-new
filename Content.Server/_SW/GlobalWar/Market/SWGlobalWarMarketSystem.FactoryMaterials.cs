@@ -22,7 +22,7 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly EntityLookupSystem _factoryLookup = default!;
+    [Dependency] private EntityLookupSystem _factoryLookup = default!;
     private readonly Dictionary<Guid, SWGlobalWarFactoryMaterialization> _factoryMaterializations = new();
     private readonly Dictionary<Guid, SWGlobalWarFactoryRecipeWork> _factoryRecipeWork = new();
 

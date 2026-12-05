@@ -16,12 +16,12 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly SWGlobalWarPlanetSystem _hubPlanets = default!;
-    [Dependency] private readonly SWGlobalWarMapAnchorSystem _hubAnchors = default!;
-    [Dependency] private readonly SharedMapSystem _hubMaps = default!;
-    [Dependency] private readonly ActionBlockerSystem _hubBlocker = default!;
-    [Dependency] private readonly SharedInteractionSystem _hubInteraction = default!;
-    [Dependency] private readonly SharedDoAfterSystem _hubDoAfter = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _hubPlanets = default!;
+    [Dependency] private SWGlobalWarMapAnchorSystem _hubAnchors = default!;
+    [Dependency] private SharedMapSystem _hubMaps = default!;
+    [Dependency] private ActionBlockerSystem _hubBlocker = default!;
+    [Dependency] private SharedInteractionSystem _hubInteraction = default!;
+    [Dependency] private SharedDoAfterSystem _hubDoAfter = default!;
 
     private void InitializeHubs()
     {

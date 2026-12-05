@@ -9,12 +9,12 @@ using Robust.Shared.Maths;
 
 namespace Content.Client._SW.Vehicle;
 
-public sealed class SWTurretAimSystem : EntitySystem
+public sealed partial class SWTurretAimSystem : EntitySystem
 {
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IInputManager _input = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private readonly Dictionary<EntityUid, float> _lastSent = new();
 
@@ -33,7 +33,7 @@ public sealed class SWTurretAimSystem : EntitySystem
         if (!TryComp<SWTurretAimComponent>(turretUid, out _))
             return;
 
-        if (!TryComp<TransformComponent>(turretUid, out var turretXform))
+        if (!TryComp(turretUid, out TransformComponent? turretXform))
             return;
 
         if (!_input.MouseScreenPosition.IsValid)

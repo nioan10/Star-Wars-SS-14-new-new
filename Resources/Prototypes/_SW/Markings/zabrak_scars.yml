@@ -1,8 +1,7 @@
 - type: marking
   id: SWZabrakScar1
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
+  groupWhitelist: [Zabrak]
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -11,9 +10,10 @@
 - type: marking
   id: SWZabrakScar2
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -22,9 +22,10 @@
 - type: marking
   id: SWZabrakScar3
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -33,9 +34,10 @@
 - type: marking
   id: SWZabrakScar4
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -44,9 +46,10 @@
 - type: marking
   id: SWZabrakScar5
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -55,9 +58,10 @@
 - type: marking
   id: SWZabrakScar6
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -66,9 +70,10 @@
 - type: marking
   id: SWZabrakScar7
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -77,9 +82,10 @@
 - type: marking
   id: SWZabrakScar8
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -88,9 +94,10 @@
 - type: marking
   id: SWZabrakScar9
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi
@@ -99,9 +106,10 @@
 - type: marking
   id: SWZabrakScar10
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Zabrak]
-  followSkinColor: true
+  groupWhitelist: [Zabrak]
+  coloring:
+    default:
+      type: !type:SkinColoring
   forcedColoring: true
   sprites:
   - sprite: _SW/Mobs/Markings/zabrak_scars.rsi

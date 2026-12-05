@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Content.Server._SW.GlobalWar;
 using Content.Server.GameTicking;
-using Content.Server.GameTicking.Presets;
+using Content.Shared.GameTicking.Prototypes;
 using Content.Server.Maps;
 using Content.Server.Station.Systems;
 using Content.Shared._SW.GlobalWar;
@@ -17,6 +17,9 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 [TestFixture]
 public sealed class GlobalWarPresetTest
 {
+    private static global::Robust.Shared.Prototypes.ProtoId<GamePresetPrototype> TestProtoSWGlobalWar => "SWGlobalWar";
+    private static readonly global::Robust.Shared.Prototypes.EntProtoId TestProtoSWGlobalWar_a78f63 = "SWGlobalWar";
+
     [Test]
     public async Task TestPresetConfigurationAndAsteroidStationLoading()
     {
@@ -24,18 +27,18 @@ public sealed class GlobalWarPresetTest
         var server = pair.Server;
         var entities = server.EntMan;
         var prototypes = server.ResolveDependency<IPrototypeManager>();
-        var ticker = server.System<GameTicker>();
-        var stations = server.System<StationSystem>();
+        var ticker = server.System<ServerGameTicker>();
+        var stations = server.System<ServerStationSystem>();
         var maps = server.System<MapSystem>();
 
         await server.WaitAssertion(() =>
         {
-            var preset = prototypes.Index<GamePresetPrototype>("SWGlobalWar");
+            var preset = prototypes.Index<GamePresetPrototype>(TestProtoSWGlobalWar);
             Assert.That(ticker.FindGamePreset("globalwar"), Is.SameAs(preset));
             Assert.That(prototypes.Index<GameMapPoolPrototype>(preset.MapPool!).Maps, Contains.Item("Empty"));
             Assert.That(preset.Rules, Contains.Item(new EntProtoId("SWGlobalWarCampaignProduction")));
-            var ruleUid = ticker.AddGameRule("SWGlobalWar");
-            var globalWarGamerule = entities.GetComponent<SWGlobalWarGameruleComponent>(ruleUid);
+            var ruleUid = ticker.AddGameRule(TestProtoSWGlobalWar_a78f63);
+            var globalWarGamerule = entities.GetComponent<SWGlobalWarGameruleComponent>(ruleUid!.Value);
             Assert.That(globalWarGamerule.Planets.Count, Is.EqualTo(3));
             var locationMaps = new HashSet<EntityUid>();
             foreach (var id in globalWarGamerule.Planets)

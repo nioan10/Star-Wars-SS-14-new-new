@@ -1,3 +1,4 @@
+using Content.Shared.Station.Components;
 using System.Linq;
 using Content.Server._SW.GlobalWar;
 using Content.Server.Database;
@@ -47,7 +48,7 @@ public sealed class GlobalWarOrdinaryJobsTest
             Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var prefs = server.ResolveDependency<IServerPreferencesManager>();
         if (scenario == "competition")
@@ -87,7 +88,7 @@ public sealed class GlobalWarOrdinaryJobsTest
                 ticker.StartRound();
                 Assert.That(server.System<SWGlobalWarGameruleSystem>().TryGetGlobalWarGamerule(out _), Is.False);
                 var station = server.EntMan.EntityQuery<StationJobsComponent>().Single().Owner;
-                var jobs = server.System<StationJobsSystem>();
+                var jobs = server.System<ServerStationJobsSystem>();
                 foreach (var player in players)
                 {
                     var expected = scenario == "preference" ? "SWSpawnTestEmpire" :

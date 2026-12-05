@@ -28,13 +28,13 @@ public sealed partial class SWTaskScoreAwardedComponent : Component;
 [RegisterComponent]
 public sealed partial class SWEliminateCultEnabledComponent : Component;
 
-public sealed class SWEliminateCultTaskSystem : EntitySystem
+public sealed partial class SWEliminateCultTaskSystem : EntitySystem
 {
-    [Dependency] private readonly SWCultistGameRuleSystem _cult = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factions = default!;
-    [Dependency] private readonly SWTasksGameRuleSystem _tasks = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private SWCultistGameRuleSystem _cult = default!;
+    [Dependency] private SWFactionGameruleSystem _factions = default!;
+    [Dependency] private SWTasksGameRuleSystem _tasks = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {
@@ -45,8 +45,8 @@ public sealed class SWEliminateCultTaskSystem : EntitySystem
 
     private void OnTasksStarted(ref GameRuleStartedEvent args)
     {
-        if (TryComp<SWTaskGameruleComponent>(args.RuleEntity, out var rule) && !rule.ManualTasksOnly)
-            EnsureComp<SWEliminateCultEnabledComponent>(args.RuleEntity);
+        if (TryComp<SWTaskGameruleComponent>(args.Rule.Owner, out var rule) && !rule.ManualTasksOnly)
+            EnsureComp<SWEliminateCultEnabledComponent>(args.Rule.Owner);
     }
 
     private bool Enabled()
@@ -67,7 +67,7 @@ public sealed class SWEliminateCultTaskSystem : EntitySystem
         return (task.Name, task.Description);
     }
 
-    private void OnRoundEnd(RoundEndTextAppendEvent args)
+    private void OnRoundEnd(ref RoundEndTextAppendEvent args)
     {
         if (_ticker.RunLevel != GameRunLevel.PostRound || !Enabled())
             return;

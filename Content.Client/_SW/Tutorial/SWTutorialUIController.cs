@@ -40,7 +40,7 @@ namespace Content.Client._SW.Tutorial;
 /// The client side of the tutorial: the choice and finish screens, the lobby button, the prompt, the highlight, and
 /// the list of what the current step shows.
 /// </summary>
-public sealed class SWTutorialUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
+public sealed partial class SWTutorialUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
 {
     private const float CornerAboveBottom = SWTutorialPrompt.AboveBottom;
     private const float CornerLeft = SWTutorialPrompt.FromLeft;
@@ -63,13 +63,13 @@ public sealed class SWTutorialUIController : UIController, IOnStateEntered<Lobby
     private static readonly TimeSpan StuckRamp = TimeSpan.FromSeconds(2);
     private static readonly ResolvedPathSpecifier RewardSound = new("/Audio/Effects/double_beep.ogg");
 
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlays = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IInputManager _input = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IOverlayManager _overlays = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private SWTutorialChoicePopup? _choicePopup;
     private SWTutorialFinishPopup? _finishPopup;

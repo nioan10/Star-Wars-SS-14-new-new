@@ -15,9 +15,9 @@ namespace Content.Client._SW.ForceUsers;
 
 public sealed partial class SWStrangulateOverlayController : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
     private SWStrangulateOverlay _overlay = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -54,7 +54,7 @@ public sealed partial class SWStrangulateOverlayController : EntitySystem
 
     private void UpdateOverlay(EntityUid entity)
     {
-        if (EntityManager.HasComponent<SWBeingStrangulatedComponent>(entity))
+        if (HasComp<SWBeingStrangulatedComponent>(entity))
         {
             _overlay.Enabled = true;
         }

@@ -8,11 +8,11 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client._SW.Droids;
 
-public sealed class SWDroidCommandMenuSystem : EntitySystem
+public sealed partial class SWDroidCommandMenuSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private SimpleRadialMenu? _menu;
 
@@ -71,7 +71,7 @@ public sealed class SWDroidCommandMenuSystem : EntitySystem
 
             buttons.Add(new RadialMenuActionOption<EntityUid>(HandleOrderAction, action.Owner)
             {
-                IconSpecifier = RadialMenuIconSpecifier.With(action.Comp.Icon),
+                IconSpecifier = RadialMenuIconSpecifier.With(action.Owner),
                 ToolTip = GetActionName(action.Owner)
             });
         }

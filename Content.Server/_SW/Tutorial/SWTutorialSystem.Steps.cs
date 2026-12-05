@@ -36,16 +36,16 @@ namespace Content.Server._SW.Tutorial;
 /// </summary>
 public sealed partial class SWTutorialSystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedWieldableSystem _wieldable = default!;
-    [Dependency] private readonly SWAutoTargetingGunSystem _autoGun = default!;
-    [Dependency] private readonly SWDroidCommandSystem _droidCommand = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SharedCombatModeSystem _combat = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedWieldableSystem _wieldable = default!;
+    [Dependency] private SWAutoTargetingGunSystem _autoGun = default!;
+    [Dependency] private SWDroidCommandSystem _droidCommand = default!;
 
     private const string RifleTag = "rifle";
     private const string MagazineSlot = "gun_magazine";
@@ -408,7 +408,7 @@ public sealed partial class SWTutorialSystem
 
     private float TotalDamage(EntityUid body)
     {
-        return TryComp<DamageableComponent>(body, out var damageable) ? damageable.TotalDamage.Float() : 0f;
+        return TryComp<DamageableComponent>(body, out var damageable) ? _damageable.GetTotalDamage((body, damageable)).Float() : 0f;
     }
 
     private void RunActions(Student student, List<SWTutorialAction> actions)
@@ -547,7 +547,7 @@ public sealed partial class SWTutorialSystem
             return;
 
         if (TryComp<WieldableComponent>(gun, out var wieldable) && !wieldable.Wielded)
-            _wieldable.TryWield(gun, wieldable, student.Body);
+            _wieldable.TryWield((gun, wieldable), student.Body);
     }
 
     private void FreeHand(EntityUid body)
@@ -555,7 +555,7 @@ public sealed partial class SWTutorialSystem
         foreach (var item in _hands.EnumerateHeld(body).ToArray())
         {
             if (TryComp<WieldableComponent>(item, out var wieldable) && wieldable.Wielded)
-                _wieldable.TryUnwield(item, wieldable, body, force: true);
+                _wieldable.TryUnwield((item, wieldable), body, force: true);
         }
 
         // The placeholder item of the wielded gun is only deleted at the end of the tick, so it counts as empty here.

@@ -1,5 +1,5 @@
 using Content.Shared._SW.TaskSystem;
-using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Shared.Player;
@@ -9,10 +9,10 @@ namespace Content.Client._SW.UserInterface;
 /// <summary>
 /// Tells the terminal style which faction the local player is in, for the <c>sw.ui_player_accent</c> option.
 /// </summary>
-public sealed class SWPlayerAccentSystem : EntitySystem
+public sealed partial class SWPlayerAccentSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     public override void Initialize()
     {

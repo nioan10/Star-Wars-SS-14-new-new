@@ -45,7 +45,7 @@ public sealed partial class SWGlobalWarPoliticsSystem
             _warTimeline.Record(politics.Comp.Generation, _campaign.Elapsed(campaign), args.Owner);
     }
 
-    private void OnRoundEndText(RoundEndTextAppendEvent args)
+    private void OnRoundEndText(ref RoundEndTextAppendEvent args)
     {
         if (!TryGetPolitics(out var politics))
             return;

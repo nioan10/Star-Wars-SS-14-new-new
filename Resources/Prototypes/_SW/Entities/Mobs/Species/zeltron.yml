@@ -1,27 +1,17 @@
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ AppearanceZeltron, BaseSpeciesMobOrganic ]
   id: BaseMobZeltron
   name: Urist McZeltron
   abstract: true
   components:
-  - type: Body
-    prototype: Zeltron
-    requiredLegs: 2
-  - type: Hunger
   - type: Icon # It will not have an icon in the adminspawn menu without this. Body parts seem fine for whatever reason.
     sprite: _SW/Mobs/Species/Zeltron/parts.rsi
     state: full
-  - type: Thirst
   - type: Butcherable
     butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Zeltron
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

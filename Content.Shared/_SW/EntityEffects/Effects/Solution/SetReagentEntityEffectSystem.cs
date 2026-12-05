@@ -14,7 +14,7 @@ namespace Content.Shared._SW.EntityEffects.Effects.Solution;
 /// <inheritdoc cref="EntityEffectSystem{T,TEffect}"/>
 public sealed partial class SetReagentEntityEffectSystem : EntityEffectSystem<BloodstreamComponent, SetReagent>
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
     protected override void Effect(Entity<BloodstreamComponent> entity, ref EntityEffectEvent<SetReagent> args)
     {

@@ -1,4 +1,4 @@
-﻿using Content.Shared.Roles;
+using Content.Shared.Roles;
 using Robust.Shared.Player;
 using Content.Shared.Preferences; //SW
 using Robust.Shared.Prototypes;

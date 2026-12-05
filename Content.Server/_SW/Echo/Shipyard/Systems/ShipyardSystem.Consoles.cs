@@ -1,3 +1,4 @@
+using Content.Shared.StationRecords.Components;
 using Content.Server._SW.Economy.BankSystem;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
@@ -8,7 +9,7 @@ using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.StationRecords;
-using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords.Systems;
 using Content.Shared._SW.Economy.BankSystem;
 using Content.Shared._SW.Economy.Prototypes;
 using Content.Shared._SW.TaskSystem;
@@ -37,17 +38,17 @@ namespace Content.Server.Echo.Shipyard.Systems;
 
 public sealed partial class ShipyardSystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly StationRecordsSystem _records = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly SWBankSystem _sWBank = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private SWBankSystem _sWBank = default!;
 
     private void OnPurchaseMessage(EntityUid uid,
         ShipyardConsoleComponent component,

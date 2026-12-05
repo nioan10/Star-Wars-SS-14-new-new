@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Lathe.AutoSetConveyor;
-public sealed class SWAutoSetConveyorSystem : EntitySystem
+public sealed partial class SWAutoSetConveyorSystem : EntitySystem
 {
-    [Dependency] private readonly ConveyorController _controller = default!;
+    [Dependency] private ConveyorController _controller = default!;
     public override void Update(float frameTime)
     {
         base.Update(frameTime);

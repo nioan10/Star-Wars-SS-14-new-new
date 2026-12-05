@@ -3,10 +3,10 @@ using Content.Shared.Actions.Components;
 
 namespace Content.Shared._SW.Vehicle;
 
-public sealed class SWVehicleHeadlightSystem : EntitySystem
+public sealed partial class SWVehicleHeadlightSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
 
     public override void Initialize()
     {

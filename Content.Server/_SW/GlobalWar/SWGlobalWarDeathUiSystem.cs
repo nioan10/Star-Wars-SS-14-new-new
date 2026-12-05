@@ -6,10 +6,10 @@ namespace Content.Server._SW.GlobalWar;
 /// In the campaign a soldier who falls stops looking at consoles: every window bound to the body closes, so that the
 /// respawn window is the one thing on the screen.
 /// </summary>
-public sealed class SWGlobalWarDeathUiSystem : EntitySystem
+public sealed partial class SWGlobalWarDeathUiSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _rules = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _rules = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

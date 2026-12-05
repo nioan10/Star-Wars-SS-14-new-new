@@ -17,7 +17,7 @@ public sealed class SWElectricCollarSystem : EntitySystem
 
     private void OnUnequipAttempt(Entity<SWElectricCollarComponent> ent, ref BeingUnequippedAttemptEvent args)
     {
-        if (args.Unequipee == args.UnEquipTarget)
+        if (args.User == args.UnEquipTarget)
         {
             args.Reason = "sw-electric-collar-cannot-remove";
             args.Cancel();

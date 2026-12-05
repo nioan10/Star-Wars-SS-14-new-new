@@ -7,7 +7,7 @@
   flavor: medicine
   color: "#d7fcfc"
   metabolisms:
-    Medicine:
+    Bloodstream:
       effects:
       - !type:HealthChange
         damage:
@@ -31,11 +31,11 @@
   name: reagent-name-bacta
   group: Medicine
   desc: reagent-desc-bacta
-  physicalDesc: reagent-physical-desc-thick 
+  physicalDesc: reagent-physical-desc-thick
   flavor: medicine
   color: "#12ebff"
   metabolisms:
-    Medicine:
+    Bloodstream:
       effects:
       - !type:HealthChange
         damage:

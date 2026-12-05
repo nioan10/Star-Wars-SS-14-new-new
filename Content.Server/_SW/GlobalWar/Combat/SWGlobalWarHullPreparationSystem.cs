@@ -8,10 +8,10 @@ namespace Content.Server._SW.GlobalWar.Combat;
 /// Converts historical vessel-map debug equipment once, before a purchased hull becomes accessible.
 /// No repair, capture, reload or reconnect path calls this to refill an existing vessel.
 /// </summary>
-public sealed class SWGlobalWarHullPreparationSystem : EntitySystem
+public sealed partial class SWGlobalWarHullPreparationSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
 
     public bool Prepare(EntityUid ship)
     {
@@ -53,7 +53,6 @@ public sealed class SWGlobalWarHullPreparationSystem : EntitySystem
             if (transform.GridUid != ship ||
                 metadata.EntityPrototype?.ID.StartsWith("PowerCage", StringComparison.Ordinal) != true) continue;
             RemComp<BatterySelfRechargerComponent>(uid);
-            RemComp<PredictedBatterySelfRechargerComponent>(uid);
         }
         EnsureComp<SWGlobalWarPreparedHullComponent>(ship);
         return true;

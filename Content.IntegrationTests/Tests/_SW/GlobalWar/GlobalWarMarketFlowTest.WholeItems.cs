@@ -9,6 +9,7 @@ public sealed partial class GlobalWarMarketFlowTest
 {
     /// <summary>A flow of 1.5 items a minute never carries half an item; ore at the same rate still may.</summary>
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void WholeItemFlowShipsOnlyWholeItems()
     {
         var model = new SWGlobalWarMarketSimulation([new("AE", 1, WholeItems: true), new("Fe", 1)],

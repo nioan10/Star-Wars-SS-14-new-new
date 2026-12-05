@@ -28,8 +28,7 @@
   - type: Item
     size: Ginormous
   - type: TemperatureProtection
-    heatingCoefficient: 0.01
-    coolingCoefficient: 0.01
+    coefficient: 0.01
 
 - type: entity
   parent: SWImperialSuit
@@ -107,7 +106,7 @@
   - type: Sprite
     sprite: _SW/Clothing/OuterClothing/Suits/Imperial/imperial_pilotsuit.rsi
   - type: Clothing
-    sprite: _SW/Clothing/OuterClothing/Suits/Imperial/imperial_pilotsuit.rsi 
+    sprite: _SW/Clothing/OuterClothing/Suits/Imperial/imperial_pilotsuit.rsi
   - type: Armor
     modifiers:
       coefficients:

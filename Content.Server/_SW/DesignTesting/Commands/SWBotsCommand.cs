@@ -12,10 +12,10 @@ namespace Content.Server._SW.DesignTesting.Commands;
 /// Spawns soldier bots of a faction where the admin stands, or at given map coordinates.
 /// </summary>
 [AdminCommand(AdminFlags.Spawn)]
-public sealed class SWBotsCommand : LocalizedEntityCommands
+public sealed partial class SWBotsCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SWCombatBotSystem _bots = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SWCombatBotSystem _bots = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const int MaxCount = 100;
 

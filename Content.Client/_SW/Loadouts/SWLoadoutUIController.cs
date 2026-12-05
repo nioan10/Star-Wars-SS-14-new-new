@@ -14,12 +14,12 @@ namespace Content.Client._SW.Loadouts;
 /// Opens the loadout window for the selected character from outside the profile editor, as the join window does.
 /// There is no save button here, so each change is saved at once and is in place when the player joins.
 /// </summary>
-public sealed class SWLoadoutUIController : UIController
+public sealed partial class SWLoadoutUIController : UIController
 {
-    [Dependency] private readonly IClientPreferencesManager _preferences = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IDependencyCollection _collection = default!;
+    [Dependency] private IClientPreferencesManager _preferences = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IDependencyCollection _collection = default!;
 
     private SWLoadoutWindow? _window;
 

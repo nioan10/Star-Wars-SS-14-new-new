@@ -91,23 +91,23 @@ public sealed class SWGlobalWarAideQueue
 /// A liaison officer of the player's own side comes up with one useful line when something first happens to them in a
 /// campaign. It needs a living campaign role, so the tutorial and the lobby never see it.
 /// </summary>
-public sealed class SWGlobalWarAideSystem : EntitySystem
+public sealed partial class SWGlobalWarAideSystem : EntitySystem
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(1);
     private static readonly EntProtoId RepublicAide = "SWGlobalWarAideRepublic";
     private static readonly EntProtoId EmpireAide = "SWGlobalWarAideEmpire";
     private const float ShownSeconds = 6f;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarCaptureSystem _capture = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _market = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarSpawnSystem _spawn = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedCombatModeSystem _combat = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarCaptureSystem _capture = default!;
+    [Dependency] private SWGlobalWarMarketSystem _market = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarSpawnSystem _spawn = default!;
 
     private readonly Dictionary<NetUserId, SWGlobalWarAideQueue> _queues = new();
     private readonly Dictionary<NetUserId, TimeSpan> _lastHurt = new();

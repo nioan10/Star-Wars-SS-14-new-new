@@ -26,7 +26,7 @@ public sealed partial class SWQuestBoardMenu : SWTerminalWindow
 {
     public event Action<int>? OnTake;
     public event Action<int>? OnLeave;
-    public event Action<int>? OnClose;
+    public new event Action<int>? OnClose;
     public event Action<int, string>? OnComment;
     public event Action<int>? OnComplete;
     public event Action<int>? OnSelect;

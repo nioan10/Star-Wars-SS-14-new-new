@@ -12,10 +12,10 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Shared._SW.Vehicle.ShootInVehicle;
-public sealed class SWShootByVehicleSystem : EntitySystem
+public sealed partial class SWShootByVehicleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _sharedTransformSystem = default!;
-    [Dependency] private readonly SWVehicleSystem _vehicleSystem = default!;
+    [Dependency] private SharedTransformSystem _sharedTransformSystem = default!;
+    [Dependency] private SWVehicleSystem _vehicleSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

@@ -10,9 +10,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.TaskSystem.SWAddMoneyOnCompleted;
-public sealed class SWAddMoneyOnCompletedSystem : EntitySystem
+public sealed partial class SWAddMoneyOnCompletedSystem : EntitySystem
 {
-    [Dependency] private readonly SWBankSystem _bankSystem = default!;
+    [Dependency] private SWBankSystem _bankSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

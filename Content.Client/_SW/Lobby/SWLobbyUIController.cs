@@ -1,7 +1,7 @@
 using System.Numerics;
 using Content.Client._SW.GlobalWar.UI;
 using Content.Client._SW.UserInterface;
-using Content.Client.GameTicking.Managers;
+using Content.Client.GameTicking;
 using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
 using Content.Shared._SW.Lobby;

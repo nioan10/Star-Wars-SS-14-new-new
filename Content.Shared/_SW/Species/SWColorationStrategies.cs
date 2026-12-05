@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared._SW.Species;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
@@ -22,11 +23,13 @@ public sealed partial class SWHumanTonedReducedSkinColoration : ISkinColorationS
     public float MaxTone = 25f;
     public SkinColorationStrategyInput InputType => SkinColorationStrategyInput.Unary;
 
-    public bool VerifySkinColor(Color color)
+    public bool VerifySkinColor(Color color, [NotNullWhen(false)] out string? reason)
     {
         var tmp = new HumanTonedSkinColoration();
         var tone = tmp.ToUnary(color);
-        return MinTone <= tone && tone <= MaxTone;
+        var valid = MinTone <= tone && tone <= MaxTone;
+        reason = valid ? null : Loc.GetString("sw-skin-color-invalid-tone");
+        return valid;
     }
 
     public Color ClosestSkinColor(Color color)
@@ -70,9 +73,11 @@ public sealed partial class SWColorLimitsSkinColoration : ISkinColorationStrateg
 
     public SkinColorationStrategyInput InputType => SkinColorationStrategyInput.Color;
 
-    public bool VerifySkinColor(Color color)
+    public bool VerifySkinColor(Color color, [NotNullWhen(false)] out string? reason)
     {
-        return FitLimits(color);
+        var valid = FitLimits(color);
+        reason = valid ? null : Loc.GetString("sw-skin-color-invalid-hsv");
+        return valid;
     }
 
     public Color ClosestSkinColor(Color color)

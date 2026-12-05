@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Content.Server.Chat.Managers;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
@@ -10,11 +10,11 @@ namespace Content.Server.Roles.Jobs;
 /// <summary>
 ///     Handles the job data on mind entities.
 /// </summary>
-public sealed class JobSystem : SharedJobSystem
+public sealed partial class JobSystem : SharedJobSystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly RoleSystem _roles = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private RoleSystem _roles = default!;
 
     public override void Initialize()
     {
@@ -48,7 +48,7 @@ public sealed class JobSystem : SharedJobSystem
         if (!MindTryGetJob(mindId, out var prototype))
             return;
 
-        if (EntityManager.System<Content.Server.GameTicking.GameTicker>().IsGameRuleAdded<Content.Server._SW.GlobalWar.SWGlobalWarGameruleComponent>()) return; //SW: the campaign greets in one line of its own
+        if (EntityManager.System<Content.Server.GameTicking.ServerGameTicker>().IsGameRuleAdded<Content.Server._SW.GlobalWar.SWGlobalWarGameruleComponent>()) return; //SW: the campaign greets in one line of its own
 
         _chat.DispatchServerMessage(session, Loc.GetString("job-greet-introduce-job-name",
             ("jobName", CultureInfo.CurrentCulture.TextInfo.ToTitleCase(prototype.LocalizedName))));

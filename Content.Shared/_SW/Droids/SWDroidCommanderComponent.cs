@@ -1,56 +1,55 @@
 using Robust.Shared.Prototypes;
 using Robust.Shared.Map;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._SW.Droids;
 
 [RegisterComponent]
 public sealed partial class SWDroidCommanderComponent : Component
 {
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string TakeCommandAction = "ActionSWDroidTakeCommand";
+    [DataField]
+    public EntProtoId TakeCommandAction = "ActionSWDroidTakeCommand";
 
     [DataField]
     public EntityUid? TakeCommandActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string RelinquishCommandAction = "ActionSWDroidRelinquishCommand";
+    [DataField]
+    public EntProtoId RelinquishCommandAction = "ActionSWDroidRelinquishCommand";
 
     [DataField]
     public EntityUid? RelinquishCommandActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string CommandMenuAction = "ActionSWDroidCommandMenu";
+    [DataField]
+    public EntProtoId CommandMenuAction = "ActionSWDroidCommandMenu";
 
     [DataField]
     public EntityUid? CommandMenuActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string OrderFollowAction = "ActionSWDroidOrderFollow";
+    [DataField]
+    public EntProtoId OrderFollowAction = "ActionSWDroidOrderFollow";
 
     [DataField]
     public EntityUid? OrderFollowActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string OrderStayAction = "ActionSWDroidOrderStay";
+    [DataField]
+    public EntProtoId OrderStayAction = "ActionSWDroidOrderStay";
 
     [DataField]
     public EntityUid? OrderStayActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string OrderGoToAction = "ActionSWDroidOrderGoTo";
+    [DataField]
+    public EntProtoId OrderGoToAction = "ActionSWDroidOrderGoTo";
 
     [DataField]
     public EntityUid? OrderGoToActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string OrderAttackAction = "ActionSWDroidOrderAttack";
+    [DataField]
+    public EntProtoId OrderAttackAction = "ActionSWDroidOrderAttack";
 
     [DataField]
     public EntityUid? OrderAttackActionEntity;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string OrderDismissAction = "ActionSWDroidOrderDismiss";
+    [DataField]
+    public EntProtoId OrderDismissAction = "ActionSWDroidOrderDismiss";
 
     [DataField]
     public EntityUid? OrderDismissActionEntity;

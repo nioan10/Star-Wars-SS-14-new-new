@@ -9,13 +9,13 @@ using Robust.Shared.Player;
 
 namespace Content.Server._SW.GlobalWar.Market;
 
-public sealed class SWGlobalWarMarketConsoleSystem : EntitySystem
+public sealed partial class SWGlobalWarMarketConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _globalWarGamerule = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _markets = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _globalWarGamerule = default!;
+    [Dependency] private SWGlobalWarMarketSystem _markets = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private TimeSpan _nextUpdate;
     private long _snapshotSequence;
     private readonly Dictionary<(EntityUid Console, EntityUid Actor), Guid> _subscriptions = new();

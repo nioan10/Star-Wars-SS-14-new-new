@@ -12,13 +12,14 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarEconomyIntegrationTest
 {
+
     /// <summary>The real manifest and ownership commit: nobody edits a contract, and each joined world stays supplied.</summary>
     [Test]
     public async Task JoinedNeutralsStaySuppliedByTheirOwnersWithoutAnyEdit()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
         var markets = server.System<SWGlobalWarMarketSystem>();
         var planets = server.System<SWGlobalWarPlanetSystem>();
@@ -28,7 +29,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
         const string n1 = "SWGlobalWarN1";
         const string waiting = "sw-global-war-economy-wait-ownership";
 
-        await server.WaitPost(() => Assert.That(ticker.StartGameRule("SWGlobalWarCampaign"), Is.True));
+        await server.WaitPost(() => Assert.That(ticker.StartGameRule(TestProtoSWGlobalWarCampaign), Is.True));
         foreach (var location in new[] { SWGlobalWarPlanetLocation.Orbit, SWGlobalWarPlanetLocation.Surface })
         {
             await server.WaitAssertion(() =>

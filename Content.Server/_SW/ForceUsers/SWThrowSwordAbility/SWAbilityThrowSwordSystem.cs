@@ -10,8 +10,8 @@ namespace Content.Server._SW;
 
 public sealed partial class SWAbilityThrowSwordSystem : EntitySystem
 {
-    [Dependency] private readonly ForceAbilityDistanceInteractSystem _force = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
+    [Dependency] private ForceAbilityDistanceInteractSystem _force = default!;
+    [Dependency] private SharedPhysicsSystem _physicsSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

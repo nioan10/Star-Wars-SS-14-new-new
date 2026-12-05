@@ -17,7 +17,7 @@ namespace Content.Client._SW.Tutorial;
 /// target, and pulsing brackets on the target. Drawn after the field of view, so a target behind a wall still has a direction.
 /// A step done flashes a green tick on the target it finished.
 /// </summary>
-public sealed class SWTutorialFocusOverlay : Overlay
+public sealed partial class SWTutorialFocusOverlay : Overlay
 {
     /// <summary>
     /// One pixel of a sprite in the game's 32 px tile. The shapes are built on this grid to match the sprites.
@@ -49,9 +49,9 @@ public sealed class SWTutorialFocusOverlay : Overlay
         new(1, 0), new(-1, 0), new(0, 1), new(0, -1), new(1, 1), new(1, -1), new(-1, 1), new(-1, -1),
     };
 
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private readonly TransformSystem _transform;
     private readonly SharedMapSystem _map;

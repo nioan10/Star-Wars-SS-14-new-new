@@ -11,7 +11,7 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly SharedStackSystem _supplyStacks = default!;
+    [Dependency] private SharedStackSystem _supplyStacks = default!;
     private EntityUid? _supplyStagingMap;
     private readonly Dictionary<Guid, SWGlobalWarSupplyProduction> _supplyProduction = new();
     private readonly Dictionary<(EntityUid Store, SWGlobalWarSupplyKind Kind), int> _supplyPlaces = new();
@@ -256,7 +256,7 @@ public sealed partial class SWGlobalWarMarketSystem
     private bool IsEmptyFactoryWeapon(EntityUid item, SWGlobalWarSupplyKind kind)
     {
         if (kind == SWGlobalWarSupplyKind.Magazine)
-            return Comp<BatteryComponent>(item).CurrentCharge == 0;
+            return _factoryBatteries.GetCharge((item, Comp<BatteryComponent>(item))) == 0;
         return kind is not (SWGlobalWarSupplyKind.T1 or SWGlobalWarSupplyKind.T2) ||
                !_supplyContainers.TryGetContainer(item, "gun_magazine", out var magazine) || magazine.ContainedEntities.Count == 0;
     }

@@ -9,11 +9,11 @@ using Robust.Shared.Configuration;
 namespace Content.Client._SW.UserInterface.Hud;
 
 /// <summary>Puts the HUD's metal on the standard game screen, between the world and the widgets.</summary>
-public sealed class SWHudStyleUIController : UIController
+public sealed partial class SWHudStyleUIController : UIController
 {
     private const string TerminalTheme = "SWTerminalTheme";
 
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     public override void Initialize()
     {

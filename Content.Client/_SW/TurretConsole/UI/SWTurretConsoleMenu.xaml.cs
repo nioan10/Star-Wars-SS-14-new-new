@@ -11,7 +11,7 @@ namespace Content.Client._SW.TurretConsole.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWTurretConsoleMenu : DefaultWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
     public event Action<string>? OnJobButtonPressed;
 
     public event Action<string>? OnFactionAllowBtnPressed;

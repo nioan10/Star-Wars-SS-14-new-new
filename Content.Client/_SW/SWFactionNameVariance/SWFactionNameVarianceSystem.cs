@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 using Content.Shared._SW.SWFactionNameVariance;
 
 namespace Content.Client._SW.SWFactionNameVariance;
-public sealed class SWFactionNameVarianceSystem : EntitySystem
+public sealed partial class SWFactionNameVarianceSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    
+    [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private IPlayerManager _player = default!;
+
     public override void Initialize()
 
     {

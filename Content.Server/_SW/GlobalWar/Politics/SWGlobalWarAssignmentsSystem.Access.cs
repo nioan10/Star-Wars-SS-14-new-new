@@ -14,8 +14,8 @@ namespace Content.Server._SW.GlobalWar.Politics;
 
 public sealed partial class SWGlobalWarAssignmentsSystem
 {
-    [Dependency] private readonly IBanManager _bans = default!;
-    [Dependency] private readonly UserDbDataManager _userData = default!;
+    [Dependency] private IBanManager _bans = default!;
+    [Dependency] private UserDbDataManager _userData = default!;
 
     /// <summary>Evaluates the selected campaign job for the current owned body with loaded server-side restrictions.</summary>
     public bool CanAssumeCampaignJob(ICommonSession session, EntityUid body, ProtoId<JobPrototype> job)
@@ -25,7 +25,7 @@ public sealed partial class SWGlobalWarAssignmentsSystem
             !TryGetRole(registry.Owner, job, out var jobFaction, out _) || jobFaction != faction ||
             !TryComp<SWGlobalWarCharacterProfileComponent>(body, out var snapshot) ||
             snapshot.Generation != registry.Comp.Generation || snapshot.User != session.UserId || snapshot.Mind != mind ||
-            !TryComp<HumanoidAppearanceComponent>(body, out var appearance))
+            !TryComp<HumanoidProfileComponent>(body, out var appearance))
             return false;
         var bans = _bans.GetJobBans(session.UserId);
         if (bans == null || bans.Contains(job))

@@ -21,40 +21,41 @@
   components:
   - type: SWCultistForceSelection
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ SWCultist ]
-      min: 1
-      max: 2
-      playerRatio: 1
-      mindRoles: [ MindRoleSWCultist ]
-      components:
-      - type: SWPushAbility
-      - type: SWStrangulateAbility
-      - type: SWAbilityThrowSword
-      - type: ForceAbilityDistanceInteract
-      - type: SWForceUserBlock
-      - type: SWDashAbility
-      - type: SWLightningAbility
-        damage:
-          types:
-            Heat: 25
-      - type: SWSendMessageAbility
-      - type: SWHealAbility
-        damageContainers:
-          - Biological
-        modifyBloodLevel: 30
-        delay: 1
-        damage:
-          groups:
-            Burn: -15
-            Toxin: -15
-            Airloss: -15
-            Brute: -15
-        healingBeginSound:
-          path: "/Audio/Items/Medical/ointment_begin.ogg"
-        healingEndSound:
-          path: "/Audio/Items/Medical/ointment_end.ogg"
+    antags:
+    - !type:FixedAntagCount
+      proto: SWCultistSpecifier
 
+- type: antagSpecifier
+  id: SWCultistSpecifier
+  prefRoles: [ SWCultist ]
+  mindRoles: [ MindRoleSWCultist ]
+  components:
+  - type: SWPushAbility
+  - type: SWStrangulateAbility
+  - type: SWAbilityThrowSword
+  - type: ForceAbilityDistanceInteract
+  - type: SWForceUserBlock
+  - type: SWDashAbility
+  - type: SWLightningAbility
+    damage:
+      types:
+        Heat: 25
+  - type: SWSendMessageAbility
+  - type: SWHealAbility
+    damageContainers:
+      - Biological
+    modifyBloodLevel: 30
+    delay: 1
+    damage:
+      groups:
+        Burn: -15
+        Toxin: -15
+        Airloss: -15
+        Brute: -15
+    healingBeginSound:
+      path: "/Audio/Items/Medical/ointment_begin.ogg"
+    healingEndSound:
+      path: "/Audio/Items/Medical/ointment_end.ogg"
 - type: entity
   parent: BaseGameRule
   id: SWCultistGameRule

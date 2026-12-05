@@ -9,9 +9,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.TaskSystem.ParallelTaskInvertStatus;
-public sealed class SWParallelTaskInvertStatusSystem : EntitySystem
+public sealed partial class SWParallelTaskInvertStatusSystem : EntitySystem
 {
-    [Dependency] private readonly SWTasksGameRuleSystem _taskSystem = default!;
+    [Dependency] private SWTasksGameRuleSystem _taskSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

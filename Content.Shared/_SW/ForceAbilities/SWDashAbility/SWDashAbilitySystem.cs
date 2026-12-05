@@ -14,10 +14,10 @@ using System.Threading.Tasks;
 
 namespace Content.Shared._SW.ForceAbilities;
 
-public sealed class SWDashAbilitySystem : EntitySystem
+public sealed partial class SWDashAbilitySystem : EntitySystem
 {
     [Dependency] SharedActionsSystem _actions = default!;
-    [Dependency] IGameTiming _gameTiming = default!;    
+    [Dependency] IGameTiming _gameTiming = default!;
     [Dependency] MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
 
     public override void Initialize()
@@ -65,7 +65,7 @@ public sealed class SWDashAbilitySystem : EntitySystem
         _movementSpeedModifierSystem.RefreshMovementSpeedModifiers(uid);
         comp.SwayTime = 0f;
     }
-    
+
     private void StartDash(Entity<SWDashAbilityComponent> ent)
     {
         ent.Comp.IsDashing = true;

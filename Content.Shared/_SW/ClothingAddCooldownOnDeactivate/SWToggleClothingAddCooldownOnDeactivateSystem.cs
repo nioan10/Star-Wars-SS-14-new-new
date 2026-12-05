@@ -9,9 +9,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Shared._SW.ClothingAddCooldownOnDeactivate;
-public sealed class SWToggleClothingAddCooldownOnDeactivateSystem : EntitySystem
+public sealed partial class SWToggleClothingAddCooldownOnDeactivateSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<SWToggleClothingAddCooldownOnDeactivateComponent, ItemToggledEvent>(OnToggled);

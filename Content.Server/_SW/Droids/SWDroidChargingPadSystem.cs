@@ -10,14 +10,14 @@ using Robust.Shared.Map;
 
 namespace Content.Server._SW.Droids;
 
-public sealed class SWDroidChargingPadSystem : EntitySystem
+public sealed partial class SWDroidChargingPadSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly PowerReceiverSystem _receiver = default!;
-    [Dependency] private readonly PredictedBatterySystem _battery = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
+    [Dependency] private PowerReceiverSystem _receiver = default!;
+    [Dependency] private BatterySystem _battery = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     private readonly HashSet<EntityUid> _nearby = new();
 
@@ -86,7 +86,7 @@ public sealed class SWDroidChargingPadSystem : EntitySystem
 
     private bool TryFindChargeTarget(
         Entity<SWDroidChargingPadComponent, TransformComponent, ApcPowerReceiverComponent> pad,
-        out Entity<PredictedBatteryComponent> battery)
+        out Entity<BatteryComponent> battery)
     {
         battery = default;
         _nearby.Clear();
@@ -94,7 +94,7 @@ public sealed class SWDroidChargingPadSystem : EntitySystem
         _lookup.GetEntitiesInRange(pad.Comp2.Coordinates, pad.Comp1.Range, _nearby, LookupFlags.Dynamic | LookupFlags.Approximate);
 
         var hasFound = false;
-        Entity<PredictedBatteryComponent> resultBattery = default;
+        Entity<BatteryComponent> resultBattery = default;
         foreach (var target in _nearby)
         {
             if (target == pad.Owner ||
@@ -114,6 +114,7 @@ public sealed class SWDroidChargingPadSystem : EntitySystem
 
             if (!_battery.IsFull(candidate.Value.AsNullable()))
             {
+                resultBattery = candidate.Value;
                 break;
             }
         }

@@ -1,3 +1,4 @@
+#nullable enable annotations
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -19,6 +20,8 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 [TestFixture, NonParallelizable, Explicit("Takes up to 20 minutes, near the pool watchdog. Run by hand after economy changes.")]
 public sealed class GlobalWarEconomyLongRunTest
 {
+    private static readonly global::Robust.Shared.Prototypes.EntProtoId TestProtoSWGlobalWarCampaign = "SWGlobalWarCampaign";
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task All22MarketsConserveMaterialsFor180MinutesAcrossTimeAndInputOrders(bool demography)
@@ -32,7 +35,7 @@ public sealed class GlobalWarEconomyLongRunTest
         var taxes = new Dictionary<string, int>();
         await server.WaitAssertion(() =>
         {
-            Assert.That(server.System<GameTicker>().StartGameRule("SWGlobalWarCampaign"), Is.True);
+            Assert.That(server.System<ServerGameTicker>().StartGameRule(TestProtoSWGlobalWarCampaign), Is.True);
             var model = server.System<SWGlobalWarMarketSystem>().Simulation!;
             var prototypes = server.ResolveDependency<IPrototypeManager>();
             Assert.That(model.Time, Is.EqualTo(TimeSpan.Zero));

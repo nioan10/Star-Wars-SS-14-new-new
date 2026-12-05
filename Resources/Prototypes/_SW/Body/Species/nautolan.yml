@@ -1,0 +1,133 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Nautolan
+  sharedLimits:
+  - layers: [ LArm, RArm, LHand, RHand ]
+    limit: 2
+  - layers: [ LLeg, RLeg, LFoot, RFoot ]
+    limit: 2
+  limits:
+    enum.HumanoidVisualLayers.Special: { limit: 1, required: false }
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: true
+      onlyGroupWhitelisted: true
+      weight: 1
+      default: [ SWNautolanHair1 ]
+    enum.HumanoidVisualLayers.FacialHair: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Snout: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Tail: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LFoot: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RFoot: { limit: 2, required: false }
+
+  appearances:
+    enum.HumanoidVisualLayers.Hair:
+      matchSkin: true
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceNautolan
+  categories: [ HideSpawnMenu ]
+  name: nautolan appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganNautolanTorso
+      Head: OrganNautolanHead
+      ArmLeft: OrganNautolanArmLeft
+      ArmRight: OrganNautolanArmRight
+      HandLeft: OrganNautolanHandLeft
+      HandRight: OrganNautolanHandRight
+      LegLeft: OrganNautolanLegLeft
+      LegRight: OrganNautolanLegRight
+      FootLeft: OrganNautolanFootLeft
+      FootRight: OrganNautolanFootRight
+      Eyes: OrganNautolanEyes
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Nautolan
+
+- type: entity
+  parent: OrganHumanExternal
+  id: OrganNautolanExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _SW/Mobs/Species/Nautolan/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _SW/Mobs/Species/Nautolan/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Nautolan
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganNautolanExternal ]
+  id: OrganNautolanTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganNautolanExternal ]
+  id: OrganNautolanHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganNautolanExternal ]
+  id: OrganNautolanArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganNautolanExternal ]
+  id: OrganNautolanArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganNautolanExternal ]
+  id: OrganNautolanHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganNautolanExternal ]
+  id: OrganNautolanHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganNautolanExternal ]
+  id: OrganNautolanLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganNautolanExternal ]
+  id: OrganNautolanLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganNautolanExternal ]
+  id: OrganNautolanFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganNautolanExternal ]
+  id: OrganNautolanFootRight
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganHumanInternal, OrganNautolanExternal ]
+  id: OrganNautolanEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi

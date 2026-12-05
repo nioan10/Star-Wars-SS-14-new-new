@@ -9,6 +9,7 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarMarketFlowTest
 {
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     private static SWGlobalWarMarketSimulation ConvoyModel(Guid generation)
     {
         var model = new SWGlobalWarMarketSimulation([new("F", 1)],
@@ -88,6 +89,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void EditedContractIsFoundUnderItsNewEndpoints()
     {
         var generation = Guid.NewGuid();

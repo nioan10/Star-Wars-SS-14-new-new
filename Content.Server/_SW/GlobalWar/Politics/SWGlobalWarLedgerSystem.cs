@@ -9,8 +9,8 @@ namespace Content.Server._SW.GlobalWar.Politics;
 /// <summary>One checked integer ledger per campaign; no connection to the legacy float bank or faction rule.</summary>
 public sealed partial class SWGlobalWarLedgerSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _appointments = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _appointments = default!;
     private int _notificationDepth;
     private readonly Dictionary<EntityUid, Entity<SWGlobalWarLedgerComponent>> _pendingNotifications = new();
 

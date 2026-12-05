@@ -1,4 +1,4 @@
-﻿using Content.Shared._RMC14.Requisitions.Components;
+using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared.Climbing.Components;
 using Content.Shared.StepTrigger.Systems;
 using Robust.Shared.Physics;
@@ -7,10 +7,10 @@ using static Content.Shared._RMC14.Requisitions.Components.RequisitionsRailingMo
 
 namespace Content.Shared._RMC14.Requisitions;
 
-public abstract class SharedRequisitionsSystem : EntitySystem
+public abstract partial class SharedRequisitionsSystem : EntitySystem
 {
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private FixtureSystem _fixtures = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
     {

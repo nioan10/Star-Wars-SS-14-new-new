@@ -1,7 +1,6 @@
 using Content.Shared.Inventory;
 using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
 
 namespace Content.Server._SW.Force.Components;
 

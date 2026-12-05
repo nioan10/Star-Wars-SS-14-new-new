@@ -1,24 +1,17 @@
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ AppearanceTwilek, BaseSpeciesMobOrganic ]
   id: BaseMobTwilek
   name: Urist McTwilek
   abstract: true
   components:
-  - type: Hunger
   - type: Icon # It will not have an icon in the adminspawn menu without this. Body parts seem fine for whatever reason.
     sprite: _SW/Mobs/Species/Twilek/parts.rsi
     state: full
-  - type: Thirst
   - type: Butcherable
     butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Twilek
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: SWDisableSlot
 
 - type: entity

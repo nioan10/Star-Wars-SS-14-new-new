@@ -16,7 +16,7 @@ namespace Content.Client._SW.BattlePass;
 /// runs past the result towards a better item and is drawn back. This staged near miss is fit only for cases earned by
 /// playing. If cases are ever sold, take it out. A player can skip the strip but cannot stop it.
 /// </summary>
-public sealed class SWCaseReel : Control
+public sealed partial class SWCaseReel : Control
 {
     private const int CellWidth = 120;
     private const int CellHeight = 141;
@@ -49,7 +49,7 @@ public sealed class SWCaseReel : Control
     private static readonly Color Band = new(0.05f, 0.055f, 0.06f, 0.65f);
     private static readonly Color CellFill = Color.FromHex("#111418");
 
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private readonly PanelContainer _background;
     private readonly PanelContainer _marker;

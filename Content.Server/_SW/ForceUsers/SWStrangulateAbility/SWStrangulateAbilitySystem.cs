@@ -17,11 +17,13 @@ namespace Content.Server._SW.SWStrangulateAbility;
 
 public sealed partial class SWStrangulateAbilitySystem : EntitySystem
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<Content.Shared.Tag.TagPrototype> ForceUserTag = "ForceUser";
+
     [Dependency] SharedActionsSystem _actions = default!;
     [Dependency] SharedPhysicsSystem _physicsSystem = default!;
     [Dependency] PopupSystem _popup = default!;
-    [Dependency] private readonly ExamineSystem _examineSystem = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private ExamineSystem _examineSystem = default!;
+    [Dependency] private TagSystem _tag = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -65,7 +67,7 @@ public sealed partial class SWStrangulateAbilitySystem : EntitySystem
             return false;
         }
 
-        if (_tag.HasTag(target, "ForceUser"))
+        if (_tag.HasTag(target, ForceUserTag))
         {
             return false;
         }
@@ -151,6 +153,3 @@ public sealed partial class SWStrangulateAbilitySystem : EntitySystem
         return true;
     }
 }
-
-
-

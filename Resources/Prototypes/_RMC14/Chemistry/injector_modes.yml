@@ -1,0 +1,9 @@
+- type: injectorMode
+  parent: HyposprayDynamicMode
+  id: RMCHyposprayDynamicMode
+  injectSound: /Audio/_RMC14/Medical/hypospray.ogg
+
+- type: injectorMode
+  parent: HyposprayInjectMode
+  id: RMCHyposprayInjectMode
+  injectSound: /Audio/_RMC14/Medical/hypospray.ogg

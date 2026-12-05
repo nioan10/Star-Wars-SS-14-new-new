@@ -1,3 +1,4 @@
+using Content.Shared.Station.Components;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -7,7 +8,7 @@ using Content.Server._SW.TaskSystem.StealObjectTask;
 using Content.Server._SW.TaskSystem.Subtask;
 using Content.Server._SW.TaskSystem.TaskItemsContainer;
 using Content.Server._SW.TransferSystem;
-using Content.Server.GameTicking.Presets;
+using Content.Shared.GameTicking.Prototypes;
 using Content.Server.Maps;
 using Content.Server.Station.Components;
 using Content.Shared._SW.TaskSystem;
@@ -121,7 +122,7 @@ public sealed class SWMapSanityTest
                 continue;
 
             factions.UnionWith(presetFactions);
-            maps.UnionWith(protoMan.Index<GameMapPoolPrototype>(preset.MapPool).Maps);
+            maps.UnionWith(protoMan.Index<GameMapPoolPrototype>(preset.MapPool).Maps.Select(map => map.Id));
         }
 
         return (factions, maps);

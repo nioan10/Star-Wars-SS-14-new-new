@@ -1,64 +1,44 @@
-- type: body
-  id: SWParasit
-  name: "parazit"
-  root: torso
-  slots:
-    torso:
-      part: TorsoRat
-      connections:
-      - legs
-      organs:
-        lungs: OrganRatLungs
-        stomach: SWOrganParasitStomach
-        liver: OrganAnimalLiver
-        heart: SWOrganParasitHeart
-        kidneys: OrganAnimalKidneys
-    legs:
-      part: LegsAnimal
-      connections:
-      - feet
-    feet:
-      part: FeetAnimal
-
 - type: entity
   id: SWOrganParasitStomach
   parent: OrganAnimalStomach
-  suffix: "parasit"
+  suffix: parasit
   components:
   - type: Stomach
     specialDigestible:
       tags:
       - Metal
       - RodMetal1
-  - type: SolutionContainerManager
-    solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
-  - type: Sprite
-    state: stomach
+  - type: SolutionManager
+    solutions: [ SolutionSWParasitStomach ]
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+
+- type: entity
+  parent: SolutionStomach
+  id: SolutionSWParasitStomach
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 50
 
 - type: entity
   id: SWOrganParasitHeart
-  parent: BaseAnimalOrgan
+  parent: OrganAnimalHeart
   name: heart
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    state: heart-on
-  - type: Organ
   - type: Metabolizer
     maxReagents: 2
     metabolizerTypes: [ SWParasit ]
-    groups:
-    - id: Medicine
-    - id: Poison
-    - id: Narcotic
-    - id: Food
-  - type: Item
-    size: Small
-    heldPrefix: heart
+    stages: [ Bloodstream, SWParasitFood ]
+    solutions:
+      Bloodstream:
+        solutionName: bloodstream
+        transferSolutionName: metabolites
+      SWParasitFood:
+        solutionName: bloodstream

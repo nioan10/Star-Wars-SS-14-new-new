@@ -1,4 +1,5 @@
 #nullable enable
+using Content.Shared.Station.Systems;
 using System.Collections.Generic;
 using System;
 using System.Linq;
@@ -30,6 +31,8 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 [NonParallelizable]
 public sealed class GlobalWarTravelTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoTravelTestRule => "TravelTestRule";
+
     [TestPrototypes]
     private const string Prototypes = """
 - type: swGlobalWarPlanet
@@ -75,13 +78,13 @@ public sealed class GlobalWarTravelTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true, Connected = true });
         var server = pair.Server;
         var entities = server.EntMan;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var planets = server.System<SWGlobalWarPlanetSystem>();
         var travel = server.System<SWGlobalWarTravelSystem>();
         var shuttles = server.System<ShuttleSystem>();
         var maps = server.System<MapSystem>();
         var transforms = server.System<SharedTransformSystem>();
-        var mapManager = server.ResolveDependency<IMapManager>();
+        var mapManager = server.System<SharedMapSystem>();
         var config = server.ResolveDependency<IConfigurationManager>();
         EntityUid alphaOrbit = default;
         EntityUid betaOrbit = default;
@@ -101,7 +104,7 @@ public sealed class GlobalWarTravelTest
             config.SetCVar(CCVars.FTLTravelTime, 1f);
             config.SetCVar(CCVars.FTLArrivalTime, 0.2f);
             config.SetCVar(CCVars.FTLCooldown, 0.1f);
-            Assert.That(ticker.StartGameRule("TravelTestRule", out var rule), Is.True);
+            Assert.That(ticker.StartGameRule(TestProtoTravelTestRule, out var rule), Is.True);
             Assert.That(planets.TryGetPlanet("TravelTestAlpha", out var alpha), Is.True);
             Assert.That(planets.TryGetPlanet("TravelTestBeta", out var beta), Is.True);
             Assert.That(planets.TryEnsureLocation(alpha!.Value, SWGlobalWarPlanetLocation.Orbit, out var a, out _), Is.True);
@@ -116,7 +119,7 @@ public sealed class GlobalWarTravelTest
                 new List<(Vector2i, Tile)> { (Vector2i.Zero, new Tile(1)) });
             var station = entities.SpawnEntity(null, MapCoordinates.Nullspace);
             entities.AddComponent<StationDataComponent>(station);
-            server.System<StationSystem>().AddGridToStation(station, stationGrid);
+            server.System<ServerStationSystem>().AddGridToStation(station, stationGrid);
             // Empty game maps have no station grids; register this synthetic test station.
 #pragma warning disable RA0002
             entities.GetComponent<SWGlobalWarPlanetComponent>(beta.Value).StationGrids.Add(stationGrid);
@@ -143,8 +146,8 @@ public sealed class GlobalWarTravelTest
             server.PlayerMan.SetAttachedEntity(server.PlayerMan.Sessions.Single(), player);
             var mind = server.System<SharedMindSystem>().CreateMind(server.PlayerMan.Sessions.Single().UserId);
             server.System<SharedMindSystem>().TransferTo(mind, player);
-            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic,
-                entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation), Is.True);
+            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind.AsNullable(), SWGlobalWarFaction.Republic,
+                entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation), Is.True);
         });
 
         await pair.RunSeconds(2);
@@ -266,15 +269,15 @@ public sealed class GlobalWarTravelTest
         }
         await server.WaitAssertion(() =>
         {
-            server.System<GameTicker>().StartGameRule("TravelTestRule", out var rule);
-            var generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation;
+            server.System<ServerGameTicker>().StartGameRule(TestProtoTravelTestRule, out var rule);
+            var generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation;
             Assert.That(planets.TryGetPlanet("TravelTestAlpha", out var source), Is.True);
             Assert.That(planets.TryGetPlanet("TravelTestBeta", out var destination), Is.True);
             Assert.That(planets.TryEnsureLocation(source!.Value, SWGlobalWarPlanetLocation.Orbit, out var sm, out _), Is.True);
             Assert.That(planets.TryEnsureLocation(destination!.Value, SWGlobalWarPlanetLocation.Orbit, out var dm, out _), Is.True);
             sourceMap = sm!.Value;
             destinationMap = dm!.Value;
-            var manager = server.ResolveDependency<IMapManager>();
+            var manager = server.System<SharedMapSystem>();
             var grid = manager.CreateGridEntity(server.Transform(sourceMap).MapID);
             ship = grid.Owner;
             server.System<MapSystem>().SetTiles(ship, grid.Comp,
@@ -290,8 +293,8 @@ public sealed class GlobalWarTravelTest
             minds.TransferTo(pilotMind, pilot);
             minds.TransferTo(passengerMind, passenger);
             var identities = server.System<SWGlobalWarIdentitySystem>();
-            Assert.That(identities.TryEnroll(pilotMind, SWGlobalWarFaction.Republic, generation), Is.True);
-            Assert.That(identities.TryEnroll(passengerMind, SWGlobalWarFaction.Empire, generation), Is.True);
+            Assert.That(identities.TryEnroll(pilotMind.AsNullable(), SWGlobalWarFaction.Republic, generation), Is.True);
+            Assert.That(identities.TryEnroll(passengerMind.AsNullable(), SWGlobalWarFaction.Empire, generation), Is.True);
             Assert.That(pilotSession.UserId, Is.Not.EqualTo(player.UserId));
             Assert.That(server.Transform(pilot).GridUid, Is.EqualTo(ship));
             Assert.That(server.Transform(passenger).GridUid, Is.EqualTo(ship));
@@ -354,8 +357,8 @@ public sealed class GlobalWarTravelTest
             config.SetCVar(CCVars.FTLTravelTime, 4f);
             config.SetCVar(CCVars.FTLArrivalTime, .2f);
             config.SetCVar(CCVars.FTLCooldown, .1f);
-            server.System<GameTicker>().StartGameRule("TravelTestRule", out var rule);
-            generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation;
+            server.System<ServerGameTicker>().StartGameRule(TestProtoTravelTestRule, out var rule);
+            generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation;
             Assert.That(planets.TryGetPlanet("TravelTestAlpha", out var source), Is.True);
             sourcePlanet = source!.Value;
             Assert.That(planets.TryGetPlanet("TravelTestBeta", out var destination), Is.True);
@@ -364,7 +367,7 @@ public sealed class GlobalWarTravelTest
             Assert.That(planets.TryEnsureLocation(destinationPlanet, SWGlobalWarPlanetLocation.Orbit, out var dm, out _), Is.True);
             sourceMap = sm!.Value;
             destinationMap = dm!.Value;
-            var manager = server.ResolveDependency<IMapManager>();
+            var manager = server.System<SharedMapSystem>();
             var maps = server.System<MapSystem>();
             var grid = manager.CreateGridEntity(server.Transform(sourceMap).MapID);
             ship = grid.Owner;
@@ -389,7 +392,7 @@ public sealed class GlobalWarTravelTest
             var minds = server.System<SharedMindSystem>();
             var mind = minds.CreateMind(server.PlayerMan.Sessions.Single().UserId);
             minds.TransferTo(mind, actor);
-            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic, generation), Is.True);
+            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind.AsNullable(), SWGlobalWarFaction.Republic, generation), Is.True);
             var passenger = entities.SpawnEntity(null, realDocks
                 ? new EntityCoordinates(ship, .5f, 1.5f)
                 : new EntityCoordinates(ship, 1.5f, .5f));
@@ -462,8 +465,8 @@ public sealed class GlobalWarTravelTest
         var shuttles = server.System<ShuttleSystem>();
         await server.WaitAssertion(() =>
         {
-            server.System<GameTicker>().StartGameRule("TravelTestRule", out var rule);
-            var generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation;
+            server.System<ServerGameTicker>().StartGameRule(TestProtoTravelTestRule, out var rule);
+            var generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation;
             Assert.That(planets.TryGetPlanet("TravelTestAlpha", out var alpha), Is.True);
             Assert.That(planets.TryGetPlanet("TravelTestBeta", out var beta), Is.True);
             Assert.That(planets.TryEnsureLocation(alpha!.Value, SWGlobalWarPlanetLocation.Orbit, out var orbit, out _), Is.True);
@@ -472,7 +475,7 @@ public sealed class GlobalWarTravelTest
             // A surface is never a jump target, so the helm's map does not list it.
             Assert.That(entities.HasComponent<FTLDestinationComponent>(surface!.Value), Is.False);
 
-            var manager = server.ResolveDependency<IMapManager>();
+            var manager = server.System<SharedMapSystem>();
             var grid = manager.CreateGridEntity(server.Transform(orbit!.Value).MapID);
             var ship = grid.Owner;
             server.System<MapSystem>().SetTiles(ship, grid.Comp,
@@ -481,7 +484,7 @@ public sealed class GlobalWarTravelTest
             var minds = server.System<SharedMindSystem>();
             var mind = minds.CreateMind(server.PlayerMan.Sessions.Single().UserId);
             minds.TransferTo(mind, pilot);
-            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic, generation), Is.True);
+            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind.AsNullable(), SWGlobalWarFaction.Republic, generation), Is.True);
 
             void Jump(EntityUid map) => shuttles.FTLToCoordinates(ship, entities.GetComponent<ShuttleComponent>(ship),
                 new EntityCoordinates(map, 1000, 1000), Angle.Zero);
@@ -518,15 +521,15 @@ public sealed class GlobalWarTravelTest
             config.SetCVar(CCVars.FTLTravelTime, 4f);
             config.SetCVar(CCVars.FTLArrivalTime, .2f);
             config.SetCVar(CCVars.FTLCooldown, .1f);
-            server.System<GameTicker>().StartGameRule("TravelTestRule", out var rule);
-            generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation;
+            server.System<ServerGameTicker>().StartGameRule(TestProtoTravelTestRule, out var rule);
+            generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation;
             Assert.That(planets.TryGetPlanet("TravelTestAlpha", out var source), Is.True);
             Assert.That(planets.TryGetPlanet("TravelTestBeta", out var destination), Is.True);
             destinationPlanet = destination!.Value;
             Assert.That(planets.TryEnsureLocation(source!.Value, SWGlobalWarPlanetLocation.Orbit, out var sm, out _), Is.True);
             Assert.That(planets.TryEnsureLocation(destinationPlanet, SWGlobalWarPlanetLocation.Orbit, out var dm, out _), Is.True);
             sourceMap = sm!.Value;
-            var grid = server.ResolveDependency<IMapManager>().CreateGridEntity(server.Transform(sourceMap).MapID);
+            var grid = server.System<SharedMapSystem>().CreateGridEntity(server.Transform(sourceMap).MapID);
             ship = grid.Owner;
             server.System<MapSystem>().SetTiles(ship, grid.Comp,
                 new List<(Vector2i, Tile)> { (Vector2i.Zero, new Tile(1)), (new Vector2i(1, 0), new Tile(1)) });
@@ -535,7 +538,7 @@ public sealed class GlobalWarTravelTest
             var minds = server.System<SharedMindSystem>();
             var mind = minds.CreateMind(server.PlayerMan.Sessions.Single().UserId);
             minds.TransferTo(mind, pilot);
-            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind, SWGlobalWarFaction.Republic, generation), Is.True);
+            Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind.AsNullable(), SWGlobalWarFaction.Republic, generation), Is.True);
             shuttles.FTLToCoordinates(ship, entities.GetComponent<ShuttleComponent>(ship),
                 new EntityCoordinates(dm!.Value, 1000, 1000), Angle.Zero);
             Assert.That(entities.HasComponent<FTLComponent>(ship), Is.True);

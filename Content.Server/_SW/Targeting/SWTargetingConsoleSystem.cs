@@ -11,11 +11,11 @@ namespace Content.Server._SW.Targeting;
 
 public sealed partial class SWTargetingConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _sWFaction = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private SWFactionGameruleSystem _sWFaction = default!;
+    [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     public override void Initialize()
     {

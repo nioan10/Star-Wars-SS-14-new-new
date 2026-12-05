@@ -1,0 +1,75 @@
+- type: entity
+  parent: BaseMaterialDoorNavMap
+  id: MetalDoor
+  name: metal door
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/MineralDoors/metal_door.rsi
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Construction
+    graph: DoorGraph
+    node: metalDoor
+  - type: Destructible
+    thresholds:
+    - trigger: &DamageTrigger200 # Overkill threshold
+        !type:DamageTrigger
+        damage: 200
+      behaviors: &OverkillBehavior
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger: &DamageTrigger150
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 3
+            max: 5
+
+- type: entity
+  parent: BaseMaterialDoorNavMap
+  id: BananiumDoor
+  name: bananium door
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/MineralDoors/bananium_door.rsi
+  - type: Door
+    openSound: &BikeHornSound
+      collection: BikeHorn
+      params:
+        variation: 0.125
+    closeSound: *BikeHornSound
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Construction
+    graph: DoorGraph
+    node: bananiumDoor
+  - type: Destructible
+    thresholds:
+    - trigger: *DamageTrigger200
+      behaviors: *OverkillBehavior
+    - trigger: *DamageTrigger150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBananium1:
+            min: 1
+            max: 2
+
+### Other doors ###

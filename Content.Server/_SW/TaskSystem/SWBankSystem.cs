@@ -19,7 +19,7 @@ namespace Content.Server._SW.Economy.BankSystem;
 
 public sealed partial class SWBankSystem : SWSharedBankSystem
 {
-    [Dependency] private readonly SWFactionGameruleSystem _factionSystem = default!;
+    [Dependency] private SWFactionGameruleSystem _factionSystem = default!;
     public bool CanGetFactionAccount(string faction)
     {
         var factEnt = _factionSystem.GetFactionEntity(faction);

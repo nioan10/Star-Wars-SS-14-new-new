@@ -81,7 +81,7 @@ public static class SWTerminalGlobalRules
             E<PanelContainer>().Class(StyleClass.LowDivider).Panel(Fill(line)).MinSize(new Vector2(3, 3)),
             E<PanelContainer>().Class(StyleClass.HighDivider).Panel(Fill(line)),
             E<PanelContainer>().Class(StyleClass.Highlight).Panel(Fill(line)),
-            E<HLine>().Class(StyleClass.Highlight).Panel(Fill(line)),
+            E<Separator>().Class(StyleClass.Highlight).Prop(Separator.StylePropertyColor, line),
         };
     }
 

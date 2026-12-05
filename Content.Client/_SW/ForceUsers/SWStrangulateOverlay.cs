@@ -18,9 +18,9 @@ namespace Content.Client._SW.ForceUsers;
 public sealed partial class SWStrangulateOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> CircleMaskShader = "GradientCircleMask";
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public bool Enabled = false;
     private readonly ShaderInstance _oxygenShader;

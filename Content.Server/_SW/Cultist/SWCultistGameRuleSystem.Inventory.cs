@@ -1,6 +1,9 @@
+using Content.Shared.Ghost.Components;
 using System.Linq;
 using Content.Server._SW.ModularSaber;
 using Content.Server.Antag;
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
@@ -10,7 +13,6 @@ using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Body.Events;
 using Content.Shared.GameTicking;
-using static Content.Shared.GameTicking.SharedGameTicker;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Hands.Components;
@@ -74,7 +76,7 @@ public sealed partial class SWCultistGameRuleSystem
             {
                 foreach (var item in inventory)
                 {
-                    if (TryComp<MetaDataComponent>(item, out var meta) &&
+                    if (TryComp(item, out MetaDataComponent? meta) &&
                         IsTargetSword(rule, item, meta, legacy) && seen.Add(item))
                         result.Add(new CultistItemTarget(item, body, false));
                 }
@@ -139,7 +141,7 @@ public sealed partial class SWCultistGameRuleSystem
         mind = default;
         job = default;
         if (session.Status != SessionStatus.InGame || session.AttachedEntity is not { } current ||
-            GameTicker.PlayerGameStatuses.GetValueOrDefault(session.UserId) != PlayerGameStatus.JoinedGame ||
+            _serverTicker.PlayerGameStatuses.GetValueOrDefault(session.UserId) != PlayerGameStatus.JoinedGame ||
             HasComp<GhostComponent>(current) || !IsLiving(current) ||
             !_minds.TryGetMind(current, out var mindId, out var mindComp) || mindComp.OwnedEntity != current ||
             mindComp.VisitingEntity != null || mindComp.UserId != session.UserId ||

@@ -1,27 +1,27 @@
 - type: sinkPort
   id: SWTurretConsoleReceiver
-  name: Консоль управления турелями
-  description: Соедините, чтобы, внезапно, управлять турелями
+  name: sw-port-turret-console-name
+  description: sw-port-turret-console-description
 
 - type: sourcePort
   id: SWTurretSender
-  name: Турель
-  description: Турель. Что непонятного?
+  name: sw-port-turret-name
+  description: sw-port-turret-description
   defaultLinks: [ SWTurretConsoleReceiver ]
 
 - type: sinkPort
   id: SWCargoPalletReceiver
-  name: Поддон
-  description: Используется для транспортировки
+  name: sw-port-cargo-pallet-name
+  description: sw-port-cargo-pallet-description
 
 - type: sourcePort
   id: SWBuyConsoleSender
-  name: Покупающая консоль
-  description: На ней можно что-то купить
+  name: sw-port-buy-console-name
+  description: sw-port-buy-console-description
   defaultLinks: [ SWCargoPalletReceiver ]
 
 - type: sourcePort
   id: SWSellConsoleSender
-  name: Продающая консоль
-  description: На ней можно что-то продать
+  name: sw-port-sell-console-name
+  description: sw-port-sell-console-description
   defaultLinks: [ SWCargoPalletReceiver ]

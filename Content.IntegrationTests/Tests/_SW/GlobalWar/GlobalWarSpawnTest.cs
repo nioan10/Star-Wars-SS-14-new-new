@@ -15,7 +15,7 @@ using Content.Server.Station.Components;
 using Content.Shared.Roles;
 using Content.Shared.Station.Components;
 using Robust.Shared.Prototypes;
-using ClientGameTicker = Content.Client.GameTicking.Managers.ClientGameTicker;
+using ClientGameTicker = Content.Client.GameTicking.ClientGameTicker;
 using Content.Server.Station.Systems;
 using Content.Shared._SW.GlobalWar;
 using Content.Shared.CCVar;
@@ -36,11 +36,13 @@ using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-[TestFixture]
+[TestFixture]
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
 public sealed class GlobalWarSpawnTest
 {
+    private static global::Robust.Shared.Prototypes.ProtoId<GameMapPrototype> TestProtoSWSpawnTestMap => "SWSpawnTestMap";
+
     [TestPrototypes]
     private const string Prototypes = """
 - type: job
@@ -185,12 +187,12 @@ public sealed class GlobalWarSpawnTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var spawn = server.System<SWGlobalWarSpawnSystem>();
         var planets = server.System<SWGlobalWarPlanetSystem>();
         var identity = server.System<SWGlobalWarIdentitySystem>();
-        var jobs = server.System<StationJobsSystem>();
+        var jobs = server.System<ServerStationJobsSystem>();
         var probe = server.System<SWGlobalWarSpawnFixtureSystem>();
         var clientTicker = pair.Client.System<ClientGameTicker>();
         await server.AddDummySessions(count - 1);
@@ -238,7 +240,7 @@ public sealed class GlobalWarSpawnTest
                 probe.Collect = true;
                 probe.PlaceKnownObstacle = true;
                 probe.KnownObstacles.Clear();
-                ticker.LoadGameMap(server.ProtoMan.Index<GameMapPrototype>("SWSpawnTestMap"), out _);
+                ticker.LoadGameMap(server.ProtoMan.Index<GameMapPrototype>(TestProtoSWSpawnTestMap), out _);
                 Assert.That(server.EntMan.EntityQuery<StationJobsComponent>(), Is.Not.Empty,
                     "A competing physical station must exist before StartRound.");
                 server.CfgMan.SetCVar(CCVars.GameMap, "SWSpawnTestMap");
@@ -290,7 +292,7 @@ public sealed class GlobalWarSpawnTest
                     Assert.That(spawn.TryGetRoleStation(faction, out var roleStation), Is.True);
                     var net = server.EntMan.GetNetEntity(roleStation);
                     var name = faction == SWGlobalWarFaction.Republic ? "Republic admissions" : "Empire admissions";
-                    server.System<StationSystem>().RenameStation(roleStation, name);
+                    server.System<ServerStationSystem>().RenameStation(roleStation, name);
                     expectedNames.Add(net, name);
                     expectedJobs.Add(net, faction == SWGlobalWarFaction.Republic
                         ? new() { ["SWSpawnTestRepublic"] = 31 - count / 2, ["SWSpawnTestForceRole"] = 1 }
@@ -378,12 +380,12 @@ public sealed class GlobalWarSpawnTest
         });
         var server = pair.Server;
         var player = server.PlayerMan.Sessions.Single();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var spawn = server.System<SWGlobalWarSpawnSystem>();
         var planets = server.System<SWGlobalWarPlanetSystem>();
         var rules = server.System<SWGlobalWarGameruleSystem>();
-        var jobs = server.System<StationJobsSystem>();
+        var jobs = server.System<ServerStationJobsSystem>();
         var probe = server.System<SWGlobalWarSpawnFixtureSystem>();
         var force = scenario.StartsWith("force", StringComparison.Ordinal);
         var job = force ? "SWSpawnTestForceRole" : "SWSpawnTestRepublic";
@@ -489,9 +491,9 @@ public sealed class GlobalWarSpawnTest
         });
         var server = pair.Server;
         var player = server.PlayerMan.Sessions.Single();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
-        var jobs = server.System<StationJobsSystem>();
+        var jobs = server.System<ServerStationJobsSystem>();
         var tutorial = server.System<SWTutorialSystem>();
         // Seed only eligibility for the existing graduate bonus; this does not claim to exercise the course.
         var graduates = (HashSet<NetUserId>)typeof(SWTutorialSystem)
@@ -560,7 +562,7 @@ public sealed class GlobalWarSpawnTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var player = server.PlayerMan.Sessions.Single();
         var identity = server.System<SWGlobalWarIdentitySystem>();
@@ -648,7 +650,7 @@ public sealed class GlobalWarSpawnTest
 }
 
 /// <summary>Creates real prepared map geometry for this test manifest after normal lazy map initialization.</summary>
-public sealed class SWGlobalWarSpawnFixtureSystem : EntitySystem
+public sealed partial class SWGlobalWarSpawnFixtureSystem : EntitySystem
 {
     public bool Collect;
     public bool DeleteSpawnAnchors;
@@ -660,9 +662,8 @@ public sealed class SWGlobalWarSpawnFixtureSystem : EntitySystem
     public readonly List<NetUserId> Assigned = new();
     public readonly List<string> Allocations = new();
     public readonly List<string> Rejections = new();
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedTransformSystem _transforms = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private SharedTransformSystem _transforms = default!;
 
     public override void Initialize()
     {
@@ -694,7 +695,7 @@ public sealed class SWGlobalWarSpawnFixtureSystem : EntitySystem
         if (args.Location != SWGlobalWarPlanetLocation.Surface ||
             !prototype.Id.StartsWith("SWSpawnTest", StringComparison.Ordinal))
             return;
-        var grid = _mapManager.CreateGridEntity(Transform(args.Map).MapID);
+        var grid = _maps.CreateGridEntity(Transform(args.Map).MapID);
         _transforms.SetCoordinates(grid, new EntityCoordinates(args.Map, new Vector2(1000, 1000)));
         var tiles = new List<(Vector2i, Tile)>();
         for (var x = -4; x <= 4; x++)

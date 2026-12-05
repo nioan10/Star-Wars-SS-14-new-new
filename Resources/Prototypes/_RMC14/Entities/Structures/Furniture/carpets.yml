@@ -11,7 +11,10 @@
     state: full
   - type: IconSmooth
     key: full
-    base: carpet_
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ full ]
+      base: carpet_
   - type: Tag
     tags: [ Carpet ]
   - type: Physics
@@ -37,4 +40,3 @@
     sprite: _RMC14/Structures/Furniture/Carpets/prison_carpet.rsi
   - type: Icon
     sprite: _RMC14/Structures/Furniture/Carpets/prison_carpet.rsi
-

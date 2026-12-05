@@ -10,14 +10,14 @@ namespace Content.Server._SW.GlobalWar.Politics;
 /// Closes the campaign's ownership step after political producers. F must queue completions here and declare
 /// UpdatesBefore this system. No campaign producer may mutate PlanetSystem ownership directly.
 /// </summary>
-public sealed class SWGlobalWarCampaignStepSystem : EntitySystem
+public sealed partial class SWGlobalWarCampaignStepSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _markets = default!;
-    [Dependency] private readonly SWGlobalWarLedgerSystem _ledger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMarketSystem _markets = default!;
+    [Dependency] private SWGlobalWarLedgerSystem _ledger = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private Guid _generation;
     private GameTick? _closedTick;

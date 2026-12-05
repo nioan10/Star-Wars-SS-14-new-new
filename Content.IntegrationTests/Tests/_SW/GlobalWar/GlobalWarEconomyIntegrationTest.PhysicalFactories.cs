@@ -1,3 +1,4 @@
+using Content.Server.Power.EntitySystems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,8 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarEconomyIntegrationTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoSWEPhysicalRule => "SWEPhysicalRule";
+
     [TestPrototypes]
     private const string PhysicalFactoryPrototypes = """
 - type: swGlobalWarPlanet
@@ -61,7 +64,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
         Guid generation = default;
         await server.WaitAssertion(() =>
         {
-            Assert.That(server.System<GameTicker>().StartGameRule("SWEPhysicalRule"), Is.True);
+            Assert.That(server.System<ServerGameTicker>().StartGameRule(TestProtoSWEPhysicalRule), Is.True);
             Assert.That(clock.TryGetCampaign(out var campaign), Is.True);
             rule = campaign.Owner;
             generation = campaign.Comp.Generation;
@@ -76,7 +79,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                 Assert.That(planets.TryEnsureLocation(planet!.Value, SWGlobalWarPlanetLocation.Surface,
                     out var map, out _), Is.True);
                 var mapId = server.EntMan.GetComponent<MapComponent>(map!.Value).MapId;
-                var grid = server.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
+                var grid = server.System<SharedMapSystem>().CreateGridEntity(mapId);
                 for (var x = -2; x <= 5; x++)
                 for (var y = -2; y <= 5; y++)
                     maps.SetTile(grid, new Vector2i(x, y), new Tile(1));
@@ -179,15 +182,21 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                         Assert.That(units.Add(item.Unit), Is.True);
                         Assert.That(markets.IsSuitableSupplyItem(entity, item.Kind, item.Owner, item.Bacta), Is.True);
                         if (item.Kind == SWGlobalWarSupplyKind.Magazine)
-                            Assert.That(server.EntMan.GetComponent<BatteryComponent>(entity).CurrentCharge, Is.Zero);
+                        {
+                            Assert.That(server.EntMan.HasComponent<BatteryComponent>(entity), Is.True);
+                            Assert.That(server.System<BatterySystem>().GetCharge(entity).Charge, Is.Zero);
+                        }
                         Assert.That(server.EntMan.GetComponent<TransformComponent>(entity).ParentUid, Is.EqualTo(row.Store));
                     }
                     Assert.That(markets.TryCompleteSupplyProduction(generation, row.Work.Request.Operation,
                         row.Work.Output), Is.True, "Replay uses the same output and cannot manufacture another batch.");
                 }
                 foreach (var source in sources)
-                    Assert.That(server.EntMan.GetComponent<BatteryComponent>(source).CurrentCharge,
+                {
+                    Assert.That(server.EntMan.HasComponent<BatteryComponent>(source), Is.True);
+                    Assert.That(server.System<BatterySystem>().GetCharge(source).Charge,
                         Is.InRange(1f, 9_999_999f), "Production draws down finite charge.");
+                }
             });
         }
         finally

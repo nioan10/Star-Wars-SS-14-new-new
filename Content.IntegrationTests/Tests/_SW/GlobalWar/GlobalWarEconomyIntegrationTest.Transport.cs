@@ -13,6 +13,8 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarEconomyIntegrationTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoSWDEconomyTransportRule => "SWDEconomyTransportRule";
+
     [TestPrototypes]
     private const string TransportPrototypes = """
 - type: swGlobalWarEconomyProfile
@@ -70,7 +72,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var markets = server.System<SWGlobalWarMarketSystem>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
         var planets = server.System<SWGlobalWarPlanetSystem>();
@@ -82,7 +84,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
             var savedTick = timing.CurTick;
             try
             {
-                Assert.That(ticker.StartGameRule("SWDEconomyTransportRule"), Is.True);
+                Assert.That(ticker.StartGameRule(TestProtoSWDEconomyTransportRule), Is.True);
                 Assert.That(clock.TryGetCampaign(out var campaign), Is.True);
                 var model = markets.Simulation!;
                 var original = model.Markets.Values.SelectMany(m => m.Goods).GroupBy(g => g.Key)

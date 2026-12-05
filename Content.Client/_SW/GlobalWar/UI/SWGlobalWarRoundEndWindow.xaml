@@ -46,7 +46,7 @@
         <BoxContainer Margin="20 0 12 0" SeparationOverride="12" MinHeight="46">
             <Label Name="Details" HorizontalExpand="True" VAlign="Center" />
             <ui:SWGlobalWarConsoleButton Name="Summary" Text="{Loc 'sw-global-war-round-end-summary'}" SetSize="130 30" VerticalAlignment="Center" />
-            <ui:SWGlobalWarConsoleButton Name="Close" Text="{Loc 'sw-global-war-round-end-close'}" SetSize="130 30" VerticalAlignment="Center" />
+            <ui:SWGlobalWarConsoleButton Name="RoundEndCloseButton" Text="{Loc 'sw-global-war-round-end-close'}" SetSize="130 30" VerticalAlignment="Center" />
         </BoxContainer>
     </BoxContainer>
 </ui:SWGlobalWarWindow>

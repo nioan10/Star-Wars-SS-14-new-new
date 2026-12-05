@@ -1,0 +1,11 @@
+sw-port-turret-console-name = Консоль управления турелями
+sw-port-turret-console-description = Соедините, чтобы, внезапно, управлять турелями
+sw-port-turret-description = Турель. Что непонятного?
+sw-port-turret-name = Турель
+sw-port-cargo-pallet-name = Поддон
+sw-port-cargo-pallet-description = Используется для транспортировки
+sw-port-buy-console-name = Покупающая консоль
+sw-port-buy-console-description = На ней можно что-то купить
+sw-port-sell-console-name = Продающая консоль
+sw-port-sell-console-description = На ней можно что-то продать
+sw-device-frequency-security-name = aboba

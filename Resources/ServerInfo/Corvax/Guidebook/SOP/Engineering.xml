@@ -1,0 +1,76 @@
+<Document>
+  # Общие СРП
+  ### Сотрудник инженерного отдела обязан
+  <FTLTextpart Key="guidebook-SOP-engineering-general-must"/>
+  ### Сотрудник инженерного отдела имеет право
+  <FTLTextpart Key="guidebook-SOP-engineering-general-right"/>
+  ### Сотруднику инженерного отдела запрещено
+  <FTLTextpart Key="guidebook-SOP-engineering-general-prohibited"/>
+
+  # Должностные СРП
+  ## СРП Старшего инженера
+  ### Старший инженер обязан
+  <FTLTextpart Key="guidebook-SOP-ChiefEngineer-must"/>
+
+  ### Старший инженер имеет право
+  <FTLTextpart Key="guidebook-SOP-ChiefEngineer-right"/>
+
+  ### Старшему инженеру запрещено
+  <FTLTextpart Key="guidebook-SOP-ChiefEngineer-prohibited"/>
+
+  ## СРП Ведущего инженера
+  ### Ведущий инженер обязан
+  <FTLTextpart Key="guidebook-SOP-SeniorEngineer-must"/>
+
+  ### Ведущий инженер имеет право
+  <FTLTextpart Key="guidebook-SOP-SeniorEngineer-right"/>
+
+  ### Ведущему инженеру запрещено
+  <FTLTextpart Key="guidebook-SOP-SeniorEngineer-prohibited"/>
+
+  ## СРП Инженера
+  ### Инженер обязан
+  <FTLTextpart Key="guidebook-SOP-StationEngineer-must"/>
+
+  ### Инженеру запрещено
+  <FTLTextpart Key="guidebook-SOP-StationEngineer-prohibited"/>
+
+  ## СРП Атмосферного техника
+  ### Атмосферный техник обязан
+  <FTLTextpart Key="guidebook-SOP-AtmosphericTechnician-must"/>
+
+  ### Атмосферный техник имеет право
+  <FTLTextpart Key="guidebook-SOP-AtmosphericTechnician-right"/>
+
+  ### Атмосферному технику запрещено
+  <FTLTextpart Key="guidebook-SOP-AtmosphericTechnician-prohibited"/>
+
+  ## СРП Технического ассистента
+  ### Технический ассистент обязан
+  <FTLTextpart Key="guidebook-SOP-TechnicalAssistant-must"/>
+
+  ### Технический ассистент имеет право
+  <FTLTextpart Key="guidebook-SOP-TechnicalAssistant-right"/>
+
+  ### Техническому ассистенту запрещено
+  <FTLTextpart Key="guidebook-SOP-TechnicalAssistant-prohibited"/>
+
+  # Процедуры и протоколы
+  ## Руководство по эксплуатации двигателя на основе гравитационной сингулярности
+  <FTLTextpart Key="guidebook-SOP-enigneering-procedure-singularity"/>
+
+  ## Руководство по эксплуатации двигателя на основе шаровой молнии Тесла
+  <FTLTextpart Key="guidebook-SOP-enigneering-procedure-tesla"/>
+
+  ## Руководство по эксплуатации двигателя на основе суперматерии (СМ)
+  <FTLTextpart Key="guidebook-SOP-enigneering-procedure-supermatter"/>
+
+  ## Руководство по эксплуатации термоэлектрического генератора (ТЭГ)
+  <FTLTextpart Key="guidebook-SOP-enigneering-procedure-teg"/>
+
+  ## Руководство по эксплуатации солнечных панелей
+  <FTLTextpart Key="guidebook-SOP-enigneering-procedure-solar-panels"/>
+
+  ## Руководство по эксплуатации ядерного реактора
+  <FTLTextpart Key="guidebook-SOP-enigneering-procedure-nuclear-reactor"/>
+</Document>

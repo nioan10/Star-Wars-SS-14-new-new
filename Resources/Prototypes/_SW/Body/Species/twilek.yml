@@ -1,0 +1,129 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Twilek
+  sharedLimits:
+  - layers: [ LArm, RArm, LHand, RHand ]
+    limit: 2
+  - layers: [ LLeg, RLeg, LFoot, RFoot ]
+    limit: 2
+  limits:
+    enum.HumanoidVisualLayers.Special: { limit: 1, required: false }
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: true
+      onlyGroupWhitelisted: true
+      weight: 1
+      default: [ SWTwilekHair1 ]
+    enum.HumanoidVisualLayers.FacialHair: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Snout: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Tail: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LFoot: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RFoot: { limit: 2, required: false }
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceTwilek
+  categories: [ HideSpawnMenu ]
+  name: twilek appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganTwilekTorso
+      Head: OrganTwilekHead
+      ArmLeft: OrganTwilekArmLeft
+      ArmRight: OrganTwilekArmRight
+      HandLeft: OrganTwilekHandLeft
+      HandRight: OrganTwilekHandRight
+      LegLeft: OrganTwilekLegLeft
+      LegRight: OrganTwilekLegRight
+      FootLeft: OrganTwilekFootLeft
+      FootRight: OrganTwilekFootRight
+      Eyes: OrganTwilekEyes
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Twilek
+
+- type: entity
+  parent: OrganHumanExternal
+  id: OrganTwilekExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _SW/Mobs/Species/Twilek/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _SW/Mobs/Species/Twilek/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Twilek
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganTwilekExternal ]
+  id: OrganTwilekTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganTwilekExternal ]
+  id: OrganTwilekHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganTwilekExternal ]
+  id: OrganTwilekArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganTwilekExternal ]
+  id: OrganTwilekArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganTwilekExternal ]
+  id: OrganTwilekHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganTwilekExternal ]
+  id: OrganTwilekHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganTwilekExternal ]
+  id: OrganTwilekLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganTwilekExternal ]
+  id: OrganTwilekLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganTwilekExternal ]
+  id: OrganTwilekFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganTwilekExternal ]
+  id: OrganTwilekFootRight
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganHumanInternal, OrganTwilekExternal ]
+  id: OrganTwilekEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi

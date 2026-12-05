@@ -19,15 +19,15 @@ namespace Content.Server._SW.BattlePass;
 /// Works on offline players too. Every change goes to the admin log.
 /// </summary>
 [AdminCommand(AdminFlags.Host)]
-public sealed class SWBattlePassCommand : LocalizedEntityCommands
+public sealed partial class SWBattlePassCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly SWBattlePassSystem _pass = default!;
-    [Dependency] private readonly SWCosmeticSystem _cosmetics = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IPlayerLocator _locator = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private SWBattlePassSystem _pass = default!;
+    [Dependency] private SWCosmeticSystem _cosmetics = default!;
 
     public override string Command => "swbp";
 

@@ -29,20 +29,20 @@ using Robust.Shared.Random;
 
 namespace Content.Server._SW.Droids;
 
-public sealed class SWDroidCommandSystem : EntitySystem
+public sealed partial class SWDroidCommandSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly HTNSystem _htn = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly NPCSteeringSystem _steering = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factions = default!;
-    [Dependency] private readonly SWAutoTargetingGunSystem _autoGun = default!;
-    [Dependency] private readonly SWTargetingConfigTargetsSystem _targeting = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private HTNSystem _htn = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private NPCSteeringSystem _steering = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SWFactionGameruleSystem _factions = default!;
+    [Dependency] private SWAutoTargetingGunSystem _autoGun = default!;
+    [Dependency] private SWTargetingConfigTargetsSystem _targeting = default!;
     private const float UpdateDelay = 0.5f;
     private const float StayTime = 999999f;
     private const string DroidCommandTarget = "DroidCommandTarget";

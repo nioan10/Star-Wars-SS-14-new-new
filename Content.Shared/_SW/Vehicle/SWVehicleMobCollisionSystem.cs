@@ -4,10 +4,10 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._SW.Vehicle;
 
-public sealed class SWVehicleMobCollisionSystem : EntitySystem
+public sealed partial class SWVehicleMobCollisionSystem : EntitySystem
 {
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
 
     public override void Initialize()
     {

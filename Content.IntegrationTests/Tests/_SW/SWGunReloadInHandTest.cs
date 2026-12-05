@@ -64,7 +64,7 @@ public sealed class SWGunReloadInHandTest : InteractionTest
         await Server.WaitPost(() =>
         {
             var uid = ToServer(gunNet);
-            Assert.That(wieldable.TryWield(uid, SEntMan.GetComponent<WieldableComponent>(uid), SPlayer));
+            Assert.That(wieldable.TryWield((uid, SEntMan.GetComponent<WieldableComponent>(uid)), SPlayer));
         });
         await RunTicks(5);
 

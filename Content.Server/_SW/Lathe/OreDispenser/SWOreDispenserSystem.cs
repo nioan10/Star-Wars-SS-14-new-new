@@ -17,15 +17,14 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Lathe.OreDispenser;
-public sealed class SWOreDispenserSystem : EntitySystem
+public sealed partial class SWOreDispenserSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ContainerSystem _containerSystem = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly StackSystem _stackSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly PowerChargeSystem _chargeSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private ContainerSystem _containerSystem = default!;
+    [Dependency] private TransformSystem _transformSystem = default!;
+    [Dependency] private StackSystem _stackSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -33,7 +32,7 @@ public sealed class SWOreDispenserSystem : EntitySystem
         var query = EntityQueryEnumerator<SWOreDispenserComponent, ContainerManagerComponent>();
 
         while (query.MoveNext(out var uid, out var comp, out var containerComp)) {
-            if (!_chargeSystem.IsPowered(uid, EntityManager))
+            if (!this.IsPowered(uid, EntityManager))
             {
                 continue;
             }

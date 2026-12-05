@@ -1,0 +1,124 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Colicoid
+  sharedLimits:
+  - layers: [ LArm, RArm, LHand, RHand ]
+    limit: 2
+  - layers: [ LLeg, RLeg, LFoot, RFoot ]
+    limit: 2
+  limits:
+    enum.HumanoidVisualLayers.Special: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Hair: { limit: 0, required: false, onlyGroupWhitelisted: true }
+    enum.HumanoidVisualLayers.FacialHair: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Snout: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Tail: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LFoot: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RFoot: { limit: 2, required: false }
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceColicoid
+  categories: [ HideSpawnMenu ]
+  name: colicoid appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganColicoidTorso
+      Head: OrganColicoidHead
+      ArmLeft: OrganColicoidArmLeft
+      ArmRight: OrganColicoidArmRight
+      HandLeft: OrganColicoidHandLeft
+      HandRight: OrganColicoidHandRight
+      LegLeft: OrganColicoidLegLeft
+      LegRight: OrganColicoidLegRight
+      FootLeft: OrganColicoidFootLeft
+      FootRight: OrganColicoidFootRight
+      Eyes: OrganColicoidEyes
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: SWOrganColicoidHeart
+      Stomach: SWOrganColicoidStomach
+      Liver: SWOrganColicoidLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Colicoid
+
+- type: entity
+  parent: OrganHumanExternal
+  id: OrganColicoidExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _SW/Mobs/Species/Colicoid/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _SW/Mobs/Species/Colicoid/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Colicoid
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganColicoidExternal ]
+  id: OrganColicoidTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganColicoidExternal ]
+  id: OrganColicoidHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganColicoidExternal ]
+  id: OrganColicoidArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganColicoidExternal ]
+  id: OrganColicoidArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganColicoidExternal ]
+  id: OrganColicoidHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganColicoidExternal ]
+  id: OrganColicoidHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganColicoidExternal ]
+  id: OrganColicoidLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganColicoidExternal ]
+  id: OrganColicoidLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganColicoidExternal ]
+  id: OrganColicoidFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganColicoidExternal ]
+  id: OrganColicoidFootRight
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganHumanInternal, OrganColicoidExternal ]
+  id: OrganColicoidEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi

@@ -31,15 +31,15 @@ using static Content.Shared.Administration.Notes.AdminMessageEuiState;
 
 namespace Content.Server._SW.Artillery
 {
-    public sealed class ArtilleryConsoleSystem : EntitySystem
+    public sealed partial class ArtilleryConsoleSystem : EntitySystem
     {
-        [Dependency] private readonly SharedTransformSystem _sharedTransformSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly ChatSystem _chatSystem = default!;
-        [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly IMapManager _mapManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] private SharedTransformSystem _sharedTransformSystem = default!;
+        [Dependency] private UserInterfaceSystem _uiSystem = default!;
+        [Dependency] private ChatSystem _chatSystem = default!;
+        [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private SharedMapSystem _mapManager = default!;
+        [Dependency] private IGameTiming _timing = default!;
 
         private static readonly TimeSpan UIUpdateInterval = TimeSpan.FromSeconds(1);
 

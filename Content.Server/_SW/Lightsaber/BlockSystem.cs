@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.SWLightsaber;
 
 /// <inheritdoc/>
-public sealed class BlockSystem : EntitySystem
+public sealed partial class BlockSystem : EntitySystem
 {
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -71,9 +71,9 @@ public sealed class BlockSystem : EntitySystem
                 RemCompDeferred(uid, comp);
             }
 
-            if (_timing.CurTime > comp.BlockCooldown & EntityManager.HasComponent<BlockCooldownComponent>(uid))
+            if (_timing.CurTime > comp.BlockCooldown & HasComp<BlockCooldownComponent>(uid))
             {
-                var block = EntityManager.GetComponent<BlockCooldownComponent>(uid);
+                var block = Comp<BlockCooldownComponent>(uid);
                 RemCompDeferred(uid, block);
             }
         }

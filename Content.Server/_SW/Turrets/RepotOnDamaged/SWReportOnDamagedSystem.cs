@@ -9,10 +9,10 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Turrets.RepotOnDamaged;
-public sealed class SWReportOnDamagedSystem  :EntitySystem
+public sealed partial class SWReportOnDamagedSystem  :EntitySystem
 {
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private IGameTiming _timing = default!;
     public override void Initialize()
     {
         base.Initialize();

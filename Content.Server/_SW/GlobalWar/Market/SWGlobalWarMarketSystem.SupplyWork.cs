@@ -11,8 +11,8 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly SharedHandsSystem _supplyHands = default!;
-    [Dependency] private readonly PullingSystem _supplyPulling = default!;
+    [Dependency] private SharedHandsSystem _supplyHands = default!;
+    [Dependency] private PullingSystem _supplyPulling = default!;
     private readonly Dictionary<Guid, SWGlobalWarSupplyWork> _supplyWork = new();
     private readonly Dictionary<(NetUserId, Guid), (Guid Assignment, SWGlobalWarSupplyWorkCommand Command,
         SWGlobalWarSupplyWorkResult Result)> _supplyWorkRequests = new();
@@ -281,7 +281,7 @@ public sealed partial class SWGlobalWarMarketSystem
 
     private string SupplyWorkPointName(EntityUid point)
     {
-        return TryComp<MetaDataComponent>(point, out var metadata) ? metadata.EntityName :
+        return TryComp(point, out MetaDataComponent? metadata) ? metadata.EntityName :
             _supplyStores.TryGetValue(point, out var store) ? store.Name : Loc.GetString("sw-global-war-supply-work-point-lost");
     }
 

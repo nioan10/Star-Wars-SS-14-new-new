@@ -1,8 +1,8 @@
 namespace Content.Shared._SW.Vehicle;
 
-public sealed class SWVehicleFaceForwardSystem : EntitySystem
+public sealed partial class SWVehicleFaceForwardSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Update(float frameTime)
     {
@@ -24,7 +24,7 @@ public sealed class SWVehicleFaceForwardSystem : EntitySystem
         SWInVehicleComponent inVehicle,
         TransformComponent xform)
     {
-        if (!TryComp<TransformComponent>(inVehicle.Vehicle, out var vehicleXform))
+        if (!TryComp(inVehicle.Vehicle, out TransformComponent? vehicleXform))
             return;
 
         var vehicleRotation = _transform.GetWorldRotation(vehicleXform);

@@ -96,7 +96,6 @@
           state: bormuicon
         - sprite: Markers/cross.rsi
           state: blue
-    - type: Timer
     - type: TimedSpawner
       prototypes:
         - SWMobBormu

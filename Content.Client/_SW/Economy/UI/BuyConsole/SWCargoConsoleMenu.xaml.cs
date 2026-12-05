@@ -22,7 +22,6 @@ namespace Content.Client._SW.Economy.UI.BuyConsole;
 [GenerateTypedNameReferences]
 public sealed partial class SWCargoConsoleMenu : FancyWindow
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
     private readonly SWSharedBankSystem _swBankSystem = default!;
 
     private readonly IPrototypeManager _protoManager;

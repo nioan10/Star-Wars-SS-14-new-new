@@ -10,7 +10,7 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly IChatManager _economyChat = default!;
+    [Dependency] private IChatManager _economyChat = default!;
     private readonly Dictionary<(NetUserId, Guid), SWGlobalWarAuthorizedFlowReceipt> _flowRequests = new();
     private readonly Dictionary<Guid, SWGlobalWarFlowWorkGrant> _flowWorkGrants = new();
     private readonly Dictionary<(NetUserId, Guid), (SWGlobalWarFlowGrantCommand Command, Guid Grant)> _flowGrantRequests = new();

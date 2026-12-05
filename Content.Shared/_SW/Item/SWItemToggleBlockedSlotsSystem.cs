@@ -10,11 +10,11 @@ namespace Content.Shared._SW.Item;
 /// intersect BlockedSlots. Mirrors SWItemToggleNoFootwearSlotSystem, but targets
 /// inventory slots (container owner is the wearer) instead of clothing item slots.
 /// </summary>
-public sealed class SWItemToggleBlockedSlotsSystem : EntitySystem
+public sealed partial class SWItemToggleBlockedSlotsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private ItemToggleSystem _itemToggle = default!;
 
     public override void Initialize()
     {

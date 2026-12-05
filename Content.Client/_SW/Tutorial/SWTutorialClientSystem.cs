@@ -4,9 +4,9 @@ using Robust.Client.UserInterface;
 namespace Content.Client._SW.Tutorial;
 
 /// <summary>Connection-scoped network subscriptions. UIController singletons outlive the event bus on reconnect.</summary>
-public sealed class SWTutorialClientSystem : EntitySystem
+public sealed partial class SWTutorialClientSystem : EntitySystem
 {
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     public override void Initialize()
     {

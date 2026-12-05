@@ -7,7 +7,7 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly SWGlobalWarShipOwnershipSystem _freightOwnership = default!;
+    [Dependency] private SWGlobalWarShipOwnershipSystem _freightOwnership = default!;
     private readonly Dictionary<EntityUid, SWGlobalWarPhysicalCargoProof> _physicalCargo = new();
     private readonly Dictionary<Guid, SWGlobalWarPhysicalFlightProof> _physicalFlights = new();
 

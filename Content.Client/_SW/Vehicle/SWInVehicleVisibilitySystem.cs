@@ -3,9 +3,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._SW.Vehicle;
 
-public sealed class SWInVehicleVisibilitySystem : EntitySystem
+public sealed partial class SWInVehicleVisibilitySystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

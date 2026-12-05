@@ -1,8 +1,7 @@
 - type: marking
   id: SWNautolanHair1
   bodyPart: Hair
-  markingCategory: Hair
-  speciesRestriction: [Nautolan]
+  groupWhitelist: [Nautolan]
   sprites:
   - sprite: _SW/Mobs/Markings/nautolan_hair.rsi
     state: hair_m
@@ -10,9 +9,7 @@
 - type: marking
   id: SWNautolanHair2
   bodyPart: Hair
-  markingCategory: Hair
-  speciesRestriction: [Nautolan]
+  groupWhitelist: [Nautolan]
   sprites:
   - sprite: _SW/Mobs/Markings/nautolan_hair.rsi
     state: hair_f
-

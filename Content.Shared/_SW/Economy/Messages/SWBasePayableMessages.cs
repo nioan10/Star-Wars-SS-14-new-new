@@ -16,6 +16,7 @@ public enum SWBasePayableConsoleUIKey
 }
 
 [Serializable, NetSerializable]
+[Virtual]
 public class SWBasePayableBounderUserInterfaceState : BoundUserInterfaceState
 {
     public Dictionary<ProtoId<SWCurrencyPrototype>, float> CurrentAmount = new();

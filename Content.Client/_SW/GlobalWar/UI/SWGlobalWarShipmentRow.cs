@@ -84,7 +84,7 @@ internal sealed class SWGlobalWarShipmentRow : PanelContainer
                 ("operation", capture.Operation), ("transfer", capture.TransferOperation),
                 ("node", name(capture.Node)), ("batch", capture.Batch),
                 ("quantity", capture.Quantity.ToString("0.###")));
-        ToolTip = string.Join("\n", detail, leg, proof);
+        ToolTip = string.Join("\n", new[] { detail, leg, proof });
     }
 
     private static string Faction(SWGlobalWarFaction? faction) => Loc.GetString(faction switch

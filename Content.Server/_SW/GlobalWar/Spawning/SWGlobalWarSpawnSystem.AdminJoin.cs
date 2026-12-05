@@ -6,7 +6,7 @@ namespace Content.Server._SW.GlobalWar.Spawning;
 
 public sealed partial class SWGlobalWarSpawnSystem
 {
-    [Dependency] private readonly IAdminManager _admins = default!;
+    [Dependency] private IAdminManager _admins = default!;
 
     /// <summary>
     /// An active admin may enter again while an earlier character still lives or waits for its return, to debug the

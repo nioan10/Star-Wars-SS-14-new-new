@@ -66,14 +66,18 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/almayer_window.rsi
-    state: alm_rwindow0
+    layers:
+    - state: alm_rwindow0
+      visible: false
   - type: Icon
     sprite: _RMC14/Structures/Windows/almayer_window.rsi
     state: alm_rwindow0
   - type: IconSmooth
     key: walls
-    base: alm_rwindow
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: alm_rwindow
 
 # TODO destructible
 - type: entity
@@ -90,14 +94,18 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/white_reinforced_window.rsi
-    state: white_rwindow0
+    layers:
+    - state: white_rwindow0
+      visible: false
   - type: Icon
     sprite: _RMC14/Structures/Windows/white_reinforced_window.rsi
     state: white_rwindow0
   - type: IconSmooth
     key: walls
-    base: white_rwindow
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: white_rwindow
 
 # TODO RMC14 break window
 - type: entity
@@ -114,14 +122,18 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/colony_window.rsi
-    state: col_window0
+    layers:
+    - state: col_window0
+      visible: false
   - type: Icon
     sprite: _RMC14/Structures/Windows/colony_window.rsi
     state: col_window0
   - type: IconSmooth
     key: walls
-    base: col_window
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: col_window
 
 - type: entity
   parent: CMWindowWhiteColony
@@ -130,13 +142,17 @@
   description: Стеклянная витрина со специальным стержнем-матрицей внутри настенной рамы. Выглядит довольно прочно. Потребуется несколько ударов, чтобы разбить его.
   components:
   - type: Sprite
-    state: col_rwindow0
+    layers:
+    - state: col_rwindow0
+      visible: false
   - type: Icon
     state: col_rwindow0
   - type: IconSmooth
     key: walls
-    base: col_rwindow
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: col_rwindow
 
 
 # Solaris
@@ -149,14 +165,18 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/solaris_window.rsi
-    state: solaris_window0
+    layers:
+    - state: solaris_window0
+      visible: false
   - type: Icon
     sprite: _RMC14/Structures/Windows/solaris_window.rsi
     state: solaris_window0
   - type: IconSmooth
     key: walls
-    base: solaris_window
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: solaris_window
   # 40 hp
 
 - type: entity
@@ -167,14 +187,18 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/solaris_rwindow.rsi
-    state: solaris_rwindow0
+    layers:
+    - state: solaris_rwindow0
+      visible: false
   - type: Icon
     sprite: _RMC14/Structures/Windows/solaris_rwindow.rsi
     state: solaris_rwindow0
   - type: IconSmooth
     key: walls
-    base: solaris_rwindow
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: solaris_rwindow
   # 100 hp
 
 - type: entity

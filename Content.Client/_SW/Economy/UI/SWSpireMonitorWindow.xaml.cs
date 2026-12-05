@@ -24,9 +24,9 @@ namespace Content.Client._SW.Economy;
 [GenerateTypedNameReferences]
 public sealed partial class SWSpireMonitorWindow : SWTerminalWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private IEntitySystemManager _sysMan = default!;
 
     // EntitySystems are NOT in the IoC container: resolve via the system manager.
     private SpriteSystem _sprite = default!;

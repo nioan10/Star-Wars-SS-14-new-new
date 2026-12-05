@@ -13,15 +13,15 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.ForceUsers.SendMessageAbility;
-public sealed class SWSendMessageAbilitySystem : EntitySystem
+public sealed partial class SWSendMessageAbilitySystem : EntitySystem
 {
     private static readonly ProtoId<TagPrototype> ForceUserTag = "ForceUser";
 
-    [Dependency] private readonly ActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private ActionsSystem _actionsSystem = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
     public override void Initialize()
     {
         base.Initialize();

@@ -23,8 +23,7 @@
     sprintModifier: 0.95
   - type: HeldSpeedModifier
   - type: TemperatureProtection
-    heatingCoefficient: 0.01
-    coolingCoefficient: 0.01
+    coefficient: 0.01
 
 - type: entity
   parent: SWRepublicSuit

@@ -19,15 +19,15 @@ namespace Content.Server._SW.GlobalWar.Politics;
 
 public sealed partial class SWGlobalWarPoliticsSystem
 {
-    [Dependency] private readonly SWGlobalWarSpawnSystem _spawn = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedJointSystem _joints = default!;
-    [Dependency] private readonly SWVehicleSystem _vehicles = default!;
-    [Dependency] private readonly SWGlobalWarShipOwnershipSystem _shipOwnership = default!;
-    [Dependency] private readonly SWGlobalWarTravelSystem _travel = default!;
+    [Dependency] private SWGlobalWarSpawnSystem _spawn = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private SWVehicleSystem _vehicles = default!;
+    [Dependency] private SWGlobalWarShipOwnershipSystem _shipOwnership = default!;
+    [Dependency] private SWGlobalWarTravelSystem _travel = default!;
 
     /// <summary>Own addressed status, including the last confirmed result of this generation after reconnect.</summary>
     public SWGlobalWarWithdrawalOrder? GetWithdrawal(ICommonSession session)
@@ -176,7 +176,7 @@ public sealed partial class SWGlobalWarPoliticsSystem
                 if (passenger == body || !passengerMind.HasMind)
                     continue;
                 var ancestor = Transform(passenger).ParentUid;
-                while (ancestor.IsValid() && TryComp<TransformComponent>(ancestor, out var transform))
+                while (ancestor.IsValid() && TryComp(ancestor, out TransformComponent? transform))
                 {
                     if (ancestor == body)
                         return SWGlobalWarWithdrawalStatus.WaitingForSeparation;

@@ -3,27 +3,40 @@ using Content.Shared._SW.GlobalWar;
 namespace Content.Server._SW.GlobalWar.Market;
 
 /// <summary>One campaign's editable contract, with a per-flow revision independent of the economic clock.</summary>
-public sealed class SWGlobalWarMarketFlow(SWGlobalWarEconomyFlowPrototype definition)
+public sealed class SWGlobalWarMarketFlow
 {
-    internal SWGlobalWarMarketFlow(string id, string source, string destination, string commodity,
-        SWGlobalWarFlowPriority priority) : this(new SWGlobalWarEconomyFlowPrototype
-        {
-            Source = source, Destination = destination, Commodity = commodity, Priority = priority,
-            RateMode = SWGlobalWarFlowRateMode.Fixed,
-        })
+    public SWGlobalWarMarketFlow(SWGlobalWarEconomyFlowPrototype definition)
     {
-        Id = id;
+        Id = definition.ID;
+        Source = definition.Source.Id;
+        Destination = definition.Destination.Id;
+        Commodity = definition.Commodity.Id;
+        Priority = definition.Priority;
+        RateMode = definition.RateMode;
+        Share = definition.Share;
     }
 
-    public string Id { get; } = definition.ID;
+    internal SWGlobalWarMarketFlow(string id, string source, string destination, string commodity,
+        SWGlobalWarFlowPriority priority)
+    {
+        Id = id;
+        Source = source;
+        Destination = destination;
+        Commodity = commodity;
+        Priority = priority;
+        RateMode = SWGlobalWarFlowRateMode.Fixed;
+        Share = 1;
+    }
+
+    public string Id { get; }
     public SWGlobalWarFaction ContractFaction { get; internal set; }
     public SWGlobalWarFaction ExpectedRecipient { get; internal set; }
-    public string Source { get; internal set; } = definition.Source.Id;
-    public string Destination { get; internal set; } = definition.Destination.Id;
-    public string Commodity { get; internal set; } = definition.Commodity.Id;
-    public SWGlobalWarFlowPriority Priority { get; internal set; } = definition.Priority;
-    public SWGlobalWarFlowRateMode RateMode { get; } = definition.RateMode;
-    public decimal Share { get; } = definition.Share;
+    public string Source { get; internal set; }
+    public string Destination { get; internal set; }
+    public string Commodity { get; internal set; }
+    public SWGlobalWarFlowPriority Priority { get; internal set; }
+    public SWGlobalWarFlowRateMode RateMode { get; }
+    public decimal Share { get; }
     public long Revision { get; internal set; }
     public int Order { get; internal set; }
     public bool Enabled { get; internal set; } = true;

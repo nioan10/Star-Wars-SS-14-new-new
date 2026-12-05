@@ -4,7 +4,7 @@
   graph:
     - node: start
       edges:
-        - to: grilleDiagonal
+        - to: clockworkGrilleDiagonal
           completed:
             - !type:AdminLog
               message: "Construction"
@@ -13,8 +13,8 @@
             - material: MetalRod
               amount: 2
               doAfter: 1
-              
-        - to: clockworkGrilleDiagonal
+
+        - to: grilleDiagonal
           completed:
             - !type:AdminLog
               message: "Construction"
@@ -38,13 +38,45 @@
           steps:
             - tool: Cutting
               doAfter: 0.25
-              
+
     - node: clockworkGrilleDiagonal
       entity: ClockworkGrilleDiagonal
       edges:
         - to: start
           completed:
             - !type:AdminLog
+              message: "A grille was cut"
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+            - !type:DeleteEntity
+          steps:
+            - tool: Cutting
+              doAfter: 0.25
+
+    - node: clockGrilleBroken
+      entity: ClockworkGrilleBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Cutting
+        - to: clockGrille
+          steps:
+            - material: MetalRod
+              amount: 1
+              doAfter: 0.5
+
+    - node: clockGrille
+      entity: ClockworkGrille
+      edges:
+        - to: start
+          completed:
+            - !type:AdminLog # Needs a log for start of attempt in addition to the completion log
               message: "A grille was cut"
             - !type:SpawnPrototype
               prototype: PartRodMetal1

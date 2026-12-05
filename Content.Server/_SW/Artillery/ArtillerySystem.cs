@@ -11,13 +11,12 @@ using Content.Shared.Coordinates;
 using Robust.Shared.Audio;
 using Content.Shared.Trigger;
 namespace Content.Server._SW.Artillery;
-public sealed class ArtillerySystem : EntitySystem
+public sealed partial class ArtillerySystem : EntitySystem
 {
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly IRobustRandom _randomSystem = default!;
-    [Dependency] private readonly IGameTiming _time = default!;
-    [Dependency] private readonly AudioSystem _audioSystem = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private IRobustRandom _randomSystem = default!;
+    [Dependency] private IGameTiming _time = default!;
+    [Dependency] private AudioSystem _audioSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

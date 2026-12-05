@@ -1,6 +1,9 @@
 ent-LockerSalvageSpecialistFilledHardsuit = { ent-LockerSalvageSpecialist }
+    .desc = { ent-LockerSalvageSpecialist.desc }
     .suffix = Заполненный, Скафандр
-    .desc = { ent-LockerSalvageSpecialist.desc }
+ent-LockerSalvageSpecialistFilledHardsuitCargoAccess = { ent-LockerSalvageSpecialistFilledHardsuit }
+    .desc = { ent-LockerSalvageSpecialistFilledHardsuit.desc }
+    .suffix = Заполненный, Снабжение, Скафанрд
 ent-LockerSalvageSpecialistFilled = { ent-LockerSalvageSpecialist }
-    .suffix = Заполненный
     .desc = { ent-LockerSalvageSpecialist.desc }
+    .suffix = Заполненный

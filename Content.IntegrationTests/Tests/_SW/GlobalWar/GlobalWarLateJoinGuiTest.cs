@@ -23,7 +23,8 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-[TestFixture]
+[TestFixture]
+
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
 public sealed class GlobalWarLateJoinGuiTest
@@ -100,7 +101,8 @@ public sealed class GlobalWarLateJoinGuiTest
         {
             // Send a complete server DTO; the client updates both dictionaries before notifying the open GUI.
             var snapshot = new TickerJobsAvailableEvent(new(names), jobs.ToDictionary(p => p.Key,
-                p => new Dictionary<ProtoId<JobPrototype>, int?>(p.Value)));
+                p => new Dictionary<ProtoId<JobPrototype>, int?>(p.Value)),
+                names.Keys.ToDictionary(id => id, _ => (ProtoId<JobWeightPrototype>?) null));
             await server.WaitPost(() => server.System<SWLateJoinSnapshotTestSystem>().Publish(snapshot));
             await pair.RunTicksSync(5);
         }

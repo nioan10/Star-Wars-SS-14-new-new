@@ -12,7 +12,7 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly SharedEntityStorageSystem _supplyCrates = default!;
+    [Dependency] private SharedEntityStorageSystem _supplyCrates = default!;
 
     /// <summary>
     /// A task is claimed at a market console, which stands far from the lines and arsenals. Loading and handing over

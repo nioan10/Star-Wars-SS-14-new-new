@@ -45,7 +45,7 @@
       in1: # As large as the frame the student is shown, so what lands inside the frame goes in.
         shape:
           !type:PhysShapeAabb
-          bounds: "0.75, 0.0, -0.75, -1.75"
+          bounds: "-0.75, -1.75, 0.75, 0.0"
         density: 190
         mask:
         - ItemMask
@@ -384,4 +384,3 @@
   completion: !type:SWTutorialContainedCondition
     tag: product
     containerTag: box
-

@@ -9,13 +9,13 @@ namespace Content.Client._SW.BattlePass;
 /// <summary>
 /// Square pixels flying out of a point and falling, drawn over the window when a case gives its result.
 /// </summary>
-public sealed class SWConfetti : Control
+public sealed partial class SWConfetti : Control
 {
     private const float Gravity = 520f;
     private const float Drag = 1.6f;
     private const float FadeTime = 0.5f;
 
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private readonly List<Piece> _pieces = new();
 
