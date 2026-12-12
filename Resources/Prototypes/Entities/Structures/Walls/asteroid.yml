@@ -488,25 +488,35 @@
         damage: 150
       behaviors:
       - *SoundStoneBreak
+  # SW: retain the legacy Balmorra mine appearance with current smoothing.
   - type: IconSmooth
-    key: stone
+    key: walls
     states:
-    - !type:CornerSpriteSmoothing
-      mask: [ stone, doors ]
-      base: stone
-      index: 0
+    - !type:EdgeSpriteSmoothing
+      mask: [ walls ]
+      base: rock_
+      index: 1
   - type: Icon
-    sprite: Structures/Walls/stone-dirt.rsi
-    state: full
+    sprite: Structures/Walls/rock.rsi
+    state: rock
   - type: MiningScannerViewable
   - type: Sprite
-    sprite: Structures/Walls/stone-dirt.rsi
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
 
 # Ore veins
 - type: entity
   parent: [ BaseVeinCoal, WallRock ]
   id: WallRockCoal
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_coal
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockCoal
@@ -518,6 +528,13 @@
   parent: [ BaseVeinGold, WallRock ]
   id: WallRockGold
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_gold
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockGold
@@ -529,6 +546,13 @@
   parent: [ BaseVeinDiamond, WallRock ]
   id: WallRockDiamond
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_diamond
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockDiamond
@@ -540,6 +564,13 @@
   parent: [ BaseVeinPlasma, WallRock ]
   id: WallRockPlasma
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_phoron
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockPlasma
@@ -551,6 +582,13 @@
   parent: [ BaseVeinQuartz, WallRock ]
   id: WallRockQuartz
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_quartz
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockQuartz
@@ -562,6 +600,13 @@
   parent: [ BaseVeinSilver, WallRock ]
   id: WallRockSilver
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_silver
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockSilver
@@ -573,6 +618,13 @@
   parent: [ BaseVeinSteel, WallRock ]
   id: WallRockTin
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_tin
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockTin
@@ -584,6 +636,13 @@
   parent: [ BaseVeinUranium, WallRock ]
   id: WallRockUranium
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_uranium
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockUranium
@@ -595,6 +654,13 @@
   parent: [ BaseVeinArtifactFragment, WallRock ]
   id: WallRockArtifactFragment
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_artifact_fragment
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockArtifactFragment
@@ -606,6 +672,13 @@
   parent: [ BaseVeinSalt, WallRock ]
   id: WallRockSalt
   components:
+  # SW: legacy rock and ore layers; mining logic remains inherited.
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+    - state: rock_salt
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
   - type: EntityRemap
     mask:
       AsteroidRock: AsteroidRockSalt
@@ -621,11 +694,20 @@
   id: WallRockSnow
   name: snowdrift
   components:
+  # SW: keep upstream smoothing for other stone families.
+  - type: IconSmooth
+    key: stone
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ stone, doors ]
+      base: stone
+      index: 0
   - type: Icon
     sprite: Structures/Walls/stone-snow.rsi
     state: full
   - type: Sprite
     sprite: Structures/Walls/stone-snow.rsi
+    layers: []
 
 - type: entity
   parent: [ BaseVeinCoal, WallRockSnow ]
@@ -675,11 +757,20 @@
   id: WallRockSand
   name: sandstone
   components:
+  # SW: keep upstream smoothing for other stone families.
+  - type: IconSmooth
+    key: stone
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ stone, doors ]
+      base: stone
+      index: 0
   - type: Icon
     sprite: Structures/Walls/stone-sand.rsi
     state: full
   - type: Sprite
     sprite: Structures/Walls/stone-sand.rsi
+    layers: []
 
 - type: entity
   parent: [ BaseVeinCoal, WallRockSand ]
@@ -729,11 +820,20 @@
   name: chromite
   parent: WallRock
   components:
+  # SW: keep upstream smoothing for other stone families.
+  - type: IconSmooth
+    key: stone
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ stone, doors ]
+      base: stone
+      index: 0
   - type: Icon
     sprite: Structures/Walls/stone-chromite.rsi
     state: full
   - type: Sprite
     sprite: Structures/Walls/stone-chromite.rsi
+    layers: []
 
 - type: entity
   parent: [ BaseVeinCoal, WallRockChromite ]
