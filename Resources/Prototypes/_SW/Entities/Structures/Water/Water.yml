@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: SWFloorWaterEntity
   name: вода
   description: Как глубоко...
@@ -58,5 +58,3 @@
     blacklist:
       tags:
         - Catwalk
-
-

@@ -11,7 +11,7 @@
       types:
         Heat: 50
   - type: SWStrangulateAbility
-  
+
   # jedi abilities
   - type: SWPushAbility
   - type: SWHealAbility
