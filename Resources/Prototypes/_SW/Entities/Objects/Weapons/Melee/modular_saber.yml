@@ -46,14 +46,14 @@
   id: SWCultistModularSaber
   name: yellow modular lightsaber
   components:
-  - type: ContainerFill
+  - type: EntityTableContainerFill
     containers:
       saber-crystal:
-      - SWKyberCrystalYellow
+        id: SWKyberCrystalYellow
       saber-emitter:
-      - SWSaberEmitterStandard
+        id: SWSaberEmitterStandard
       saber-focus:
-      - SWSaberFocusStandard
+        id: SWSaberFocusStandard
 
 - type: entity
   parent: SWModularSaber
