@@ -56,7 +56,9 @@
     intensitySlope: 4
     totalIntensity: 30 # about a ~4 tile radius
     canCreateVacuum: false
+  - type: TriggerOnUse
   - type: TimerTrigger
+    delay: 3
     beepSound:
       path: "/Audio/Effects/beep1.ogg"
       params:
