@@ -10,6 +10,8 @@
     sprite: _SW/Clothing/OuterClothing/Vests/sith_coat.rsi
   - type: ToggleableClothing
     clothingPrototype: SWClothingHeadHatHoodSithCloak
+    action: ActionToggleSuitPiece
+    verbText: toggle-clothing-verb-hood
     requiredSlot:
     - outerClothing
     slot: head
