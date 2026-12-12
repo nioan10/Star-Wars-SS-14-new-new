@@ -17,8 +17,8 @@ tilemap:
   1: CMFloorSteelShiva
   2: CMFloorSteelShivaPlate
   3: CMPlanetGrass1
-  4: FloorDark
-  5: FloorGrayConcreteSmooth
+  4: SWLegacyFloorDark
+  5: SWLegacyFloorGrayConcreteSmooth
   6: FloorPlanetDirt
   7: FloorTechMaint2
   8: Plating

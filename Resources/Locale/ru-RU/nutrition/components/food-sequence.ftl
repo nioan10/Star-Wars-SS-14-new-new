@@ -1,4 +1,4 @@
-﻿food-sequence-no-space = Вы не можете положить больше!
+food-sequence-no-space = Вы не можете положить больше!
 
 # GENERAL
 
@@ -32,6 +32,9 @@ food-sequence-content-mushroom = грибами
 food-sequence-content-aloe = алоэ
 food-sequence-content-poppy = маком
 food-sequence-content-lily = лилией
+food-sequence-content-sunflower = подсолнухом
+food-sequence-content-solarflower = солнечником
+food-sequence-content-shadowflower = тенецветом
 food-sequence-content-soy = соей
 food-sequence-content-cheese = сыром
 food-sequence-content-chevre = шевре
@@ -77,10 +80,12 @@ food-sequence-content-spacemans-trumpet = космической трубкой
 food-sequence-content-cherry = вишней
 food-sequence-content-snail = улиткой
 food-sequence-content-anomaly-berry = аномальной ягодой
+food-sequence-content-aloe-ignis = алоэ игнисом
 
 # BURGERS
 
 food-sequence-burger-gen = { $content }бургер
+
 food-sequence-burger-content-raw-meat = сыро
 food-sequence-burger-content-meat = мясо
 food-sequence-burger-content-carp = карпо
@@ -119,10 +124,12 @@ food-sequence-burger-content-spacemans-trumpet = космотрубо
 food-sequence-burger-content-anomaly-berry = аномо
 food-sequence-burger-content-extradimensional-orange = три-дэ
 food-sequence-burger-content-world-pea = миро
+food-sequence-burger-content-aloe-ignis = алоэ игни
 
-# TACO
+# COTTON BURGERS
 
 food-sequence-cotton-burger-gen = { $content }бургер
+
 food-sequence-cotton-burger-content-cotton-bol = хлопко
 food-sequence-cotton-burger-content-pyrotton-bol = пиро
 food-sequence-cotton-burger-content-plushie-throngler = нагибатор
@@ -157,6 +164,11 @@ food-sequence-cotton-burger-content-plushie-moth = пуши
 food-sequence-cotton-burger-content-plushie-vulp = вульп
 food-sequence-cotton-burger-content-plushie-ian = корги
 food-sequence-cotton-burger-content-among-pequeno = сас
+food-sequence-cotton-burger-content-plushie-sheep = пушисто
+food-sequence-cotton-burger-content-plushie-sheepspace = космопушисто
+
+# TACO
+
 food-sequence-taco-gen = тако с { $content }
 
 # SKEWER

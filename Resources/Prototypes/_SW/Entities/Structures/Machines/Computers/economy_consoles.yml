@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyComputer
   id: SWFinanceConsole
   name: Консоль финансов
   suffix: Империя
@@ -99,7 +99,7 @@
       state: decorative_monitor
 
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyComputer
   id: SWBuyConsoleEmpire
   name: Консоль покупки
   suffix: Империя
@@ -351,7 +351,7 @@
     canPayIn: false
 
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyKeyboardComputer
   id: SWSellConsole
   name: Консоль продажи
   components:
@@ -385,7 +385,7 @@
     needsPower: false
 
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyComputer
   id: SWExchangeConsole
   name: Обменный автомат
   components:

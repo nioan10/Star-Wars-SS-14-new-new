@@ -24,6 +24,18 @@
     },
     {
       "name": "wood3",
+      "directions": 4
+    },
+    {
+      "name": "wood4",
+      "directions": 4
+    },
+    {
+      "name": "wood5",
+      "directions": 4
+    },
+    {
+      "name": "wood6",
       "directions": 4,
       "delays": [
         [
@@ -43,18 +55,6 @@
           0.1
         ]
       ]
-    },
-    {
-      "name": "wood4",
-      "directions": 4
-    },
-    {
-      "name": "wood5",
-      "directions": 4
-    },
-    {
-      "name": "wood6",
-      "directions": 4
     },
     {
       "name": "wood7",

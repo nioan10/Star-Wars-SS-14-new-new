@@ -1,3 +1,7 @@
+#nullable enable annotations
+using Content.Shared.Blocking.Components;
+using Content.Shared.Store.Components;
+using Content.Shared.Station.Systems;
 using Content.Shared._SW.Loadouts;
 using System.Collections.Generic;
 using System.Linq;
@@ -348,7 +352,7 @@ public sealed class SWCosmeticSalesTest
                 loadout.SetDefault(profile, session, server.ProtoMan, force: true);
                 loadout.SelectedLoadouts[CosmeticGroup].Add(new Loadout { Prototype = Cosmetic });
                 // The first character's species is random, and this item is closed to one of them.
-                sent = profile.WithSpecies(SharedHumanoidAppearanceSystem.DefaultSpecies).WithLoadout(loadout);
+                sent = profile.WithSpecies(HumanoidCharacterProfile.DefaultSpecies).WithLoadout(loadout);
             });
             await WaitFor(() => prefs.SetProfile(user, prefs.GetPreferences(user).SelectedCharacterIndex, sent));
         }

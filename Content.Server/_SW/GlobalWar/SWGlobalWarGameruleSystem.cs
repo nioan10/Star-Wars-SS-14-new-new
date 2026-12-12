@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking.Rules;
 using Content.Server.GameTicking.Rules;
 using Content.Server._SW.GlobalWar.Market;
 using Content.Shared.GameTicking.Components;
@@ -8,10 +9,10 @@ namespace Content.Server._SW.GlobalWar;
 /// <summary>
 /// Manages the lifecycle of the Global War game rule.
 /// </summary>
-public sealed class SWGlobalWarGameruleSystem : GameRuleSystem<SWGlobalWarGameruleComponent>
+public sealed partial class SWGlobalWarGameruleSystem : GameRuleSystem<SWGlobalWarGameruleComponent>
 {
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _markets = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMarketSystem _markets = default!;
 
     [ViewVariables]
     public Entity<SWGlobalWarGameruleComponent>? GlobalWarGamerule { get; private set; }
@@ -34,18 +35,24 @@ public sealed class SWGlobalWarGameruleSystem : GameRuleSystem<SWGlobalWarGameru
         return true;
     }
 
-    protected override void Added(EntityUid uid, SWGlobalWarGameruleComponent component,
-        GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<SWGlobalWarGameruleComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
-        base.Added(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Added(rule, ref args);
         if (TryGetGlobalWarGamerule(out var current) && current.Owner != uid)
             ForceEndSelf(uid, gameRule);
     }
 
-    protected override void Started(EntityUid uid, SWGlobalWarGameruleComponent component,
-        GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<SWGlobalWarGameruleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Started(rule, ref args);
 
         // Multiple pending rules can be added before any of them starts.
         if (TryGetGlobalWarGamerule(out var current) && current.Owner != uid)
@@ -70,10 +77,12 @@ public sealed class SWGlobalWarGameruleSystem : GameRuleSystem<SWGlobalWarGameru
         }
     }
 
-    protected override void Ended(EntityUid uid, SWGlobalWarGameruleComponent component,
-        GameRuleComponent gameRule, GameRuleEndedEvent args)
+    protected override void Ended(Entity<SWGlobalWarGameruleComponent> rule, ref GameRuleEndedEvent args)
     {
-        base.Ended(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp;
+
+        base.Ended(rule, ref args);
         _markets.StopMarkets(uid);
         _planets.StopPlanets((uid, component));
         if (GlobalWarGamerule?.Owner == uid)

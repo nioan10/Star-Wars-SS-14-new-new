@@ -14,6 +14,8 @@
   components:
   - type: ToggleableClothing
     clothingPrototype: SWClothingHeadHatHoodSithCloak
+    action: ActionToggleSuitPiece
+    verbText: toggle-clothing-verb-hood
     requiredSlot:
     - neck
     slot: head
@@ -37,6 +39,8 @@
   components:
   - type: ToggleableClothing
     clothingPrototype: SWClothingHeadHatHoodJediCloak
+    action: ActionToggleSuitPiece
+    verbText: toggle-clothing-verb-hood
     requiredSlot:
     - neck
     slot: head

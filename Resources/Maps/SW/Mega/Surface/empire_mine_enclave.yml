@@ -19,19 +19,19 @@ tilemap:
   3: CMFloorSteelShiva
   4: CMFloorWhiteSterile
   5: FloorBasalt
-  6: FloorConcrete
-  7: FloorDarkHerringbone
-  8: FloorDarkMono
-  9: FloorDarkPavement
+  6: SWLegacyFloorConcrete
+  7: SWLegacyFloorDarkHerringbone
+  8: SWLegacyFloorDarkMono
+  9: SWLegacyFloorDarkPavement
   10: FloorKitchen
   11: FloorMetalDiamond
   12: FloorMiningDark
   13: FloorSnowDug
-  14: FloorSteelDirty
-  15: FloorSteelMono
-  16: FloorWhiteMono
-  17: FloorWood
-  18: FloorWoodTile
+  14: SWLegacyFloorSteelDirty
+  15: SWLegacyFloorSteelMono
+  16: SWLegacyFloorWhiteMono
+  17: SWLegacyFloorWood
+  18: SWLegacyFloorWoodTile
   19: Plating
 entities:
 - proto: ""

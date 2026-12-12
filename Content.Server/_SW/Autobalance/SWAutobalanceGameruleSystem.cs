@@ -1,7 +1,9 @@
+using Content.Shared.GameTicking.Rules;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
+using Content.Shared.Station.Components;
 using Content.Shared._SW;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
@@ -19,12 +21,12 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Autobalance;
-public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGameruleComponent>
+public sealed partial class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGameruleComponent>
 {
-    [Dependency] private readonly StationJobsSystem _stationJobsSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private ServerStationJobsSystem _stationJobsSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {
@@ -62,7 +64,7 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
     {
         var rules = QueryActiveRules();
 
-        if (rules.MoveNext(out var uid, out var _, out var comp, out var _))
+        if (rules.MoveNext(out var uid, out var comp, out var _, out var _))
         {
             BalanceJobs(ref ev.AssignedJobs, comp);
         }
@@ -72,7 +74,7 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
     {
         var rules = QueryActiveRules();
 
-        if (rules.MoveNext(out var uid, out var _, out var comp, out var _))
+        if (rules.MoveNext(out var uid, out var comp, out var _, out var _))
         {
             ChangeAvailableJobsToFitAutoBalance();
         }
@@ -87,7 +89,7 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
 
         var rules = QueryActiveRules();
 
-        if (!rules.MoveNext(out var uid, out var _, out var comp, out var _))
+        if (!rules.MoveNext(out var uid, out var comp, out var _, out var _))
         {
             return;
         }
@@ -122,7 +124,7 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
     {
         var rules = QueryActiveRules();
 
-        if (!rules.MoveNext(out var uid, out var _, out var comp, out var _))
+        if (!rules.MoveNext(out var uid, out var comp, out var _, out var _))
         {
             return;
         }
@@ -157,7 +159,7 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
     public void GrantExtraSlot(EntityUid station, string job)
     {
         var rules = QueryActiveRules();
-        if (rules.MoveNext(out _, out _, out var comp, out _))
+        if (rules.MoveNext(out _, out var comp, out _, out _))
         {
             comp.ExtraSlots.TryGetValue(job, out var extra);
             comp.ExtraSlots[job] = extra + 1;
@@ -267,14 +269,21 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
         }
     }
 
-    protected override void Started(EntityUid uid, SWAutoBalanceGameruleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<SWAutoBalanceGameruleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Started(rule, ref args);
 
     }
 
-    protected override void Ended(EntityUid uid, SWAutoBalanceGameruleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    protected override void Ended(Entity<SWAutoBalanceGameruleComponent> rule, ref GameRuleEndedEvent args)
     {
+        var uid = rule.Owner;
+        var component = rule.Comp;
+
 
     }
 
@@ -282,7 +291,7 @@ public sealed class SWAutobalanceGameruleSystem : GameRuleSystem<SWAutoBalanceGa
     {
         var rules = QueryActiveRules();
 
-        if (!rules.MoveNext(out var uid, out var _, out var comp, out var _))
+        if (!rules.MoveNext(out var uid, out var comp, out var _, out var _))
         {
             return null;
         }

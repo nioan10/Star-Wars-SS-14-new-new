@@ -5,10 +5,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._SW.Holopads.ReportOnCall;
 
-public sealed class SWHolopadCallReporterSystem : EntitySystem
+public sealed partial class SWHolopadCallReporterSystem : EntitySystem
 {
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

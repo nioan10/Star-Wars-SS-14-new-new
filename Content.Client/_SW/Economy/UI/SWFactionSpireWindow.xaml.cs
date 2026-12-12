@@ -22,10 +22,10 @@ namespace Content.Client._SW.Economy;
 [GenerateTypedNameReferences]
 public sealed partial class SWFactionSpireWindow : SWTerminalWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IEntitySystemManager _sysMan = default!;
 
     private SpriteSystem _sprite = default!;
 

@@ -7,12 +7,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._SW.GlobalWar.Access;
 
 /// <summary>Shared server contract for real transition channels; diplomacy supplies explicit exceptions.</summary>
-public sealed class SWGlobalWarAccessPolicySystem : EntitySystem
+public sealed partial class SWGlobalWarAccessPolicySystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _rules = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarIdentitySystem _identities = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _rules = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarIdentitySystem _identities = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private Guid _generation;
     private long _revision;
@@ -51,7 +51,7 @@ public sealed class SWGlobalWarAccessPolicySystem : EntitySystem
         if (!_rules.TryGetGlobalWarGamerule(out var rule) ||
             !TryComp<SWGlobalWarTravelComponent>(transport, out var flight) || !HasComp<FTLComponent>(transport) ||
             flight.GlobalWarGamerule != rule.Owner || flight.Generation != rule.Comp.Generation ||
-            !TryComp<TransformComponent>(actor, out var transform) || transform.GridUid != transport ||
+            !TryComp(actor, out TransformComponent? transform) || transform.GridUid != transport ||
             !_identities.TryGetIdentity(actor, out var mind, out var faction) ||
             !TryComp<SWGlobalWarPlanetComponent>(flight.SourcePlanet, out var source) || source.GlobalWarGamerule != rule.Owner ||
             !TryComp<SWGlobalWarPlanetComponent>(flight.DestinationPlanet, out var target) || target.GlobalWarGamerule != rule.Owner)

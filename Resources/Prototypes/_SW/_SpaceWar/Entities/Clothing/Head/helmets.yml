@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingHeadHelmetBasic
+  parent: [BaseCorvaxContraband432DepartmentsSecurity, ClothingHeadHelmetArmoredBase, BaseSecurityContraband]
   id: EchoClothingHeadHelmetCombineSoldier
   name: шлем солдата Альянса
   description: Название говорит само за себя.
@@ -8,6 +8,13 @@
     sprite: _Echolife/Clothing/Head/Helmets/Combine/soldier.rsi
   - type: Clothing
     sprite: _Echolife/Clothing/Head/Helmets/Combine/soldier.rsi
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - SecurityHelmet
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
   - type: Armor
     modifiers:
       coefficients:

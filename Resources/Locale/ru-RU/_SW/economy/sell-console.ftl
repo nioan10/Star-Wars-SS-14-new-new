@@ -1,1 +1,1 @@
-cargo-pallet-menu-no-goods-text = нет
+sw-cargo-pallet-menu-no-goods-text = нет

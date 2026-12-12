@@ -45,7 +45,6 @@ public sealed partial class SWLoadoutWindow : SWTerminalWindow
     private readonly IPrototypeManager _proto;
     private readonly ICommonSession _session;
     private readonly LoadoutSystem _loadouts;
-    private readonly LobbyUIController _lobby;
 
     private readonly RoleLoadout _loadout;
     private readonly RoleLoadoutPrototype _role;
@@ -66,7 +65,6 @@ public sealed partial class SWLoadoutWindow : SWTerminalWindow
     private HumanoidCharacterProfile _profile;
     private List<LoadoutGroupPrototype>? _activeTab;
     private RoleLoadout? _beforeReset;
-    private EntityUid _dummy;
 
     /// <summary>
     /// Raised after each change, with the loadout already checked. The loadout stays this window's: copy it to keep it.
@@ -89,7 +87,6 @@ public sealed partial class SWLoadoutWindow : SWTerminalWindow
         _proto = collection.Resolve<IPrototypeManager>();
         _session = session;
         _loadouts = _entMan.System<LoadoutSystem>();
-        _lobby = collection.Resolve<IUserInterfaceManager>().GetUIController<LobbyUIController>();
 
         _profile = profile;
         _loadout = loadout;
@@ -538,9 +535,7 @@ public sealed partial class SWLoadoutWindow : SWTerminalWindow
     private void UpdatePreview(HumanoidCharacterProfile profile, bool tryOn = false)
     {
         TryOnLabel.Visible = tryOn;
-        _entMan.DeleteEntity(_dummy);
-        _dummy = _lobby.LoadProfileEntity(profile, _job, true);
-        Preview.SetEntity(_dummy);
+        Preview.LoadPreview(profile, _job);
     }
 
     private void Turn(int steps)
@@ -549,11 +544,4 @@ public sealed partial class SWLoadoutWindow : SWTerminalWindow
         Preview.OverrideDirection = (Direction) ((direction + steps + 4) % 4 * 2);
     }
 
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-            _entMan.DeleteEntity(_dummy);
-    }
 }

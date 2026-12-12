@@ -1,49 +1,124 @@
-- type: body
+- type: markingsGroup
+  parent: Undergarments
   id: Zeltron
-  name: "zeltron"
-  root: torso
-  slots:
-    head:
-      part: HeadHuman
-      connections:
-      - torso
-      organs:
-        brain: OrganHumanBrain
-        eyes: OrganHumanEyes
-    torso:
-      part: TorsoHuman
-      connections:
-      - right_arm
-      - left_arm
-      - right_leg
-      - left_leg
-      organs:
-        heart: OrganHumanHeart
-        lungs: OrganHumanLungs
-        stomach: OrganHumanStomach
-        liver: OrganDwarfLiver
-        kidneys: OrganHumanKidneys
-    right_arm:
-      part: RightArmHuman
-      connections:
-      - right_hand
-    left_arm:
-      part: LeftArmHuman
-      connections:
-      - left_hand
-    right_hand:
-      part: RightHandHuman
-    left_hand:
-      part: LeftHandHuman
-    right_leg:
-      part: RightLegHuman
-      connections:
-      - right_foot
-    left_leg:
-      part: LeftLegHuman
-      connections:
-      - left_foot
-    right_foot:
-      part: RightFootHuman
-    left_foot:
-      part: LeftFootHuman
+  sharedLimits:
+  - layers: [ LArm, RArm, LHand, RHand ]
+    limit: 2
+  - layers: [ LLeg, RLeg, LFoot, RFoot ]
+    limit: 2
+  limits:
+    enum.HumanoidVisualLayers.Special: { limit: 1, required: false }
+    enum.HumanoidVisualLayers.Hair: { limit: 1, required: false, onlyGroupWhitelisted: true, weight: 1 }
+    enum.HumanoidVisualLayers.FacialHair: { limit: 1, required: false }
+    enum.HumanoidVisualLayers.Snout: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Tail: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LFoot: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RFoot: { limit: 2, required: false }
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceZeltron
+  categories: [ HideSpawnMenu ]
+  name: zeltron appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganZeltronTorso
+      Head: OrganZeltronHead
+      ArmLeft: OrganZeltronArmLeft
+      ArmRight: OrganZeltronArmRight
+      HandLeft: OrganZeltronHandLeft
+      HandRight: OrganZeltronHandRight
+      LegLeft: OrganZeltronLegLeft
+      LegRight: OrganZeltronLegRight
+      FootLeft: OrganZeltronFootLeft
+      FootRight: OrganZeltronFootRight
+      Eyes: OrganZeltronEyes
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganDwarfLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Zeltron
+
+- type: entity
+  parent: OrganHumanExternal
+  id: OrganZeltronExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _SW/Mobs/Species/Zeltron/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _SW/Mobs/Species/Zeltron/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Zeltron
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganZeltronExternal ]
+  id: OrganZeltronTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganZeltronExternal ]
+  id: OrganZeltronHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganZeltronExternal ]
+  id: OrganZeltronArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganZeltronExternal ]
+  id: OrganZeltronArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganZeltronExternal ]
+  id: OrganZeltronHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganZeltronExternal ]
+  id: OrganZeltronHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganZeltronExternal ]
+  id: OrganZeltronLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganZeltronExternal ]
+  id: OrganZeltronLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganZeltronExternal ]
+  id: OrganZeltronFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganZeltronExternal ]
+  id: OrganZeltronFootRight
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganHumanInternal, OrganZeltronExternal ]
+  id: OrganZeltronEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi

@@ -21,7 +21,7 @@
   name: стальной пол
   sprite: /Textures/_RMC14/Tiles/almayer/default.png
   weedsSpreadable: false
-  baseTurf: ""
+  baseTurf: null
   deconstructTools: [ ]
 
 - type: tile
@@ -30,7 +30,7 @@
   name: стальное покрытие
   sprite: /Textures/_RMC14/Tiles/shiva/plating.png
   weedsSpreadable: false
-  baseTurf: ""
+  baseTurf: null
   deconstructTools: [ ]
   isSubfloor: true
 

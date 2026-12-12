@@ -16,13 +16,14 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarEconomyIntegrationTest
 {
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task SupplyTransportStopsAfterPaymentCallbackAndCannotEnterNextGeneration(bool stop)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var markets = server.System<SWGlobalWarMarketSystem>();
         var ledger = server.System<SWGlobalWarLedgerSystem>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
@@ -45,7 +46,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
             EntityUid? rule = null;
             try
             {
-                Assert.That(ticker.StartGameRule("SWSpawnTestSupplyTransportRule"), Is.True);
+                Assert.That(ticker.StartGameRule(TestProtoSWSpawnTestSupplyTransportRule), Is.True);
                 Assert.That(clock.TryGetCampaign(out var campaign), Is.True);
                 rule = campaign.Owner;
                 var generation = campaign.Comp.Generation;
@@ -101,7 +102,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                 }
                 Assert.That(markets.Simulation, Is.Null);
                 yield return true;
-                Assert.That(ticker.StartGameRule("SWSpawnTestSupplyTransportRule"), Is.True);
+                Assert.That(ticker.StartGameRule(TestProtoSWSpawnTestSupplyTransportRule), Is.True);
                 Assert.That(clock.TryGetCampaign(out var next), Is.True);
                 rule = next.Owner;
                 Assert.That(next.Comp.Generation, Is.Not.EqualTo(generation));

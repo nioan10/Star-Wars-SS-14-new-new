@@ -4,9 +4,9 @@ using Robust.Client.UserInterface;
 namespace Content.Client._SW.GlobalWar.UI;
 
 /// <summary>Connection-scoped network subscription. UIController singletons outlive the event bus on reconnect.</summary>
-public sealed class SWGlobalWarCoachClientSystem : EntitySystem
+public sealed partial class SWGlobalWarCoachClientSystem : EntitySystem
 {
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     public override void Initialize()
     {

@@ -25,7 +25,7 @@ public sealed class SWMineCollapseTest
 
         var entMan = server.ResolveDependency<IEntityManager>();
         var timing = server.ResolveDependency<IGameTiming>();
-        var ticker = entMan.System<GameTicker>();
+        var ticker = entMan.System<ServerGameTicker>();
         var lookup = entMan.System<EntityLookupSystem>();
 
         var freeSpot = new MapCoordinates(new Vector2(40, 40), testMap.MapId);
@@ -44,7 +44,9 @@ public sealed class SWMineCollapseTest
             entMan.SpawnEntity(Marker, freeSpot);
             entMan.SpawnEntity(Marker, mobSpot);
             mob = entMan.SpawnEntity("MobHuman", mobSpot);
-            ticker.StartGameRule(Rule, out rule);
+            Assert.That(ticker.StartGameRule(Rule, out var started), Is.True);
+            Assert.That(started, Is.Not.Null);
+            rule = started!.Value.Owner;
         });
 
         await pair.RunTicksSync(5);

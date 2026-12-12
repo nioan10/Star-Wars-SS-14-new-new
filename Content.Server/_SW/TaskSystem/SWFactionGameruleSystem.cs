@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking.Rules;
 using Content.Server.GameTicking.Rules;
 using Content.Shared._SW.TaskSystem;
 using Content.Shared.GameTicking.Components;
@@ -23,9 +24,13 @@ public sealed class SWFactionGameruleSystem : GameRuleSystem<SWFactionGameruleCo
         base.Initialize();
     }
 
-    protected override void Added(EntityUid uid, SWFactionGameruleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<SWFactionGameruleComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
-        base.Added(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Added(rule, ref args);
         foreach (string proto in component.FactionsPrototypes)
         {
             EntityUid factionUid = Spawn(proto);

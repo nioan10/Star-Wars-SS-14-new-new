@@ -11,12 +11,12 @@ using Content.Shared.Silicons.Borgs.Components;
 
 namespace Content.Server._SW.Droids;
 
-public sealed class SWDroidTargetingTabletSystem : EntitySystem
+public sealed partial class SWDroidTargetingTabletSystem : EntitySystem
 {
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SWDroidModuleSystem _modules = default!;
-    [Dependency] private readonly SWTargetingConfigTargetsSystem _targeting = default!;
+    [Dependency] private LockSystem _lock = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SWDroidModuleSystem _modules = default!;
+    [Dependency] private SWTargetingConfigTargetsSystem _targeting = default!;
 
     public override void Initialize()
     {

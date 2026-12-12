@@ -1,4 +1,5 @@
 - type: entity
+  parent: SolutionTile
   id: FloorWaterEntity
   name: water
   description: A real thirst quencher.
@@ -16,15 +17,14 @@
     sprite: Tiles/Planet/water.rsi
     drawdepth: BelowFloor
     layers:
-      - state: shoreline_water
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
-        reagents:
-        - ReagentId: Water
-          Quantity: 9999999
-  #SW removed SolutionRegeneration: it targeted a missing solution and dirtied every water entity each second.
+    - state: shoreline_water
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999
+      reagents:
+      - ReagentId: Water
+        Quantity: 9999999
   - type: DrainableSolution
     solution: pool
   - type: SpeedModifierContacts
@@ -58,3 +58,36 @@
   - type: TileEntityEffect
     effects:
     - !type:Extinguish
+  - type: PlacementReplacement
+    key: tileOverlay
+
+- type: entity
+  parent: FloorWaterEntity
+  id: FloorSwimmingPoolEntity
+  name: swimming pool
+  description: Refreshing and relaxing!
+  components:
+  - type: FloorOccluder
+  - type: Sprite
+    sprite: Tiles/TileEntities/swimming-pool.rsi
+    layers:
+    - state: full
+      visible: false
+  - type: IconSmooth
+    key: pool
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ pool ]
+      base: water
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+        density: 1000
+        hard: false

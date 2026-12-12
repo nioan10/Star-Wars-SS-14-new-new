@@ -1,4 +1,4 @@
-﻿# TODO RMC14 cutting
+# TODO RMC14 cutting
 - type: entity
   parent: BaseFenceMetal
   id: CMFence
@@ -9,13 +9,17 @@
     anchored: true
   - type: Sprite
     sprite: _RMC14/Structures/fences.rsi
-    state: fence0
+    layers:
+    - state: fence0
+      visible: false
   - type: InteractionOutline
   - type: Clickable
   - type: IconSmooth
     key: walls
-    base: fence
-    mode: CardinalFlags
+    states:
+    - !type:SWLegacyCardinalSpriteSmoothing
+      mask: [ walls ]
+      base: fence
   - type: Damageable
   - type: Destructible
     thresholds:

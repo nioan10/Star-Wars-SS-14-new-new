@@ -476,8 +476,8 @@ public sealed partial class SWGlobalWarMarketConsoleMenu : SWGlobalWarWindow
         // Explanations wait under the control they explain, so that a form reads as a form.
         SupplySave.ToolTip = Loc.GetString("sw-global-war-supply-future-line");
         SupplyApproveArsenal.ToolTip = Loc.GetString("sw-global-war-supply-approve-help");
-        LanthanumToggle.ToolTip = string.Join("\n", Loc.GetString("sw-global-war-ln-help"),
-            Loc.GetString("sw-global-war-ln-cost"), Loc.GetString("sw-global-war-ln-details"));
+        LanthanumToggle.ToolTip = string.Join("\n", new[] { Loc.GetString("sw-global-war-ln-help"),
+            Loc.GetString("sw-global-war-ln-cost"), Loc.GetString("sw-global-war-ln-details") });
         NewFlow.ToolTip = Loc.GetString("sw-global-war-economy-flow-help");
         GrowthSave.ToolTip = Loc.GetString("sw-global-war-growth-help");
         SupplyWorkToggle.ToolTip = Loc.GetString("sw-global-war-supply-work-help");

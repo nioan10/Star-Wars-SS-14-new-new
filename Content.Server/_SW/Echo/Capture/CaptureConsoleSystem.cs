@@ -19,25 +19,22 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Map;
-using Microsoft.CodeAnalysis.Elfie.Model;
 using System;
 using Content.Server.Echo.GameTicking.Systems;
 using Content.Server._SW.Economy.BankSystem;
 namespace Content.Server.Echo.Capture;
 
-public sealed class CaptureConsoleSystem : EntitySystem
+public sealed partial class CaptureConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _sWFaction = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SectorWarRuleSystem _sectorWarRule = default!;
-    [Dependency] private readonly SWBankSystem _sWBank = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SWFactionGameruleSystem _sWFaction = default!;
+    [Dependency] private SectorWarRuleSystem _sectorWarRule = default!;
+    [Dependency] private SWBankSystem _sWBank = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

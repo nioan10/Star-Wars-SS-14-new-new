@@ -8,10 +8,10 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Shared._SW.Vehicle.SWVehicleRequiresHands;
-public sealed class SWVehicleRequiresHandsSystem : EntitySystem
+public sealed partial class SWVehicleRequiresHandsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItemSystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualItemSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

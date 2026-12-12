@@ -10,12 +10,12 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Politics;
 
 /// <summary>Addressed service notifications scoped to an authenticated session, body, mind and campaign.</summary>
-public sealed class SWGlobalWarCharacterUiSystem : EntitySystem
+public sealed partial class SWGlobalWarCharacterUiSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private readonly Dictionary<NetUserId, Watch> _watches = new();
     private TimeSpan _nextUpdate;
     private bool _refreshing;

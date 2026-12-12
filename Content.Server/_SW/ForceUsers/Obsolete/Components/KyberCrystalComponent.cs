@@ -4,7 +4,7 @@ namespace Content.Server._SW.Force.Components;
 public sealed partial class SWKyberCrystalComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public EntityUid? Owner;
+    public new EntityUid? Owner;
 
     [ViewVariables(VVAccess.ReadWrite), DataField("hexcolor")]
     public string? HexColor;

@@ -42,8 +42,9 @@
         layer:
         - GlassLayer
   - type: Repairable
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Glass
   - type: ExaminableDamage
     messages: WindowMessages

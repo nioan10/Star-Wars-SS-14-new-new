@@ -19,21 +19,20 @@ namespace Content.Server._SW.Force.Systems;
 
 public sealed partial class ForceSystem : EntitySystem
 {
-    [Dependency] private readonly StoreSystem _storeSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _action = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly BeamSystem _beam = default!;
-    [Dependency] private readonly ContainerSystem _containerSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly HandsSystem _handsSystem = default!;
-    [Dependency] private readonly PhysicsSystem _physicsSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly PullingSystem _pullingSystem = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
+    [Dependency] private StoreSystem _storeSystem = default!;
+    [Dependency] private SharedActionsSystem _action = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private BeamSystem _beam = default!;
+    [Dependency] private ContainerSystem _containerSystem = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private HandsSystem _handsSystem = default!;
+    [Dependency] private PhysicsSystem _physicsSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private PullingSystem _pullingSystem = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
 
     public override void Initialize()
     {
@@ -53,7 +52,7 @@ public sealed partial class ForceSystem : EntitySystem
         var query = EntityQueryEnumerator<InDashingComponent>();
         while (query.MoveNext(out var target, out var comp))
         {
-            if (!TryComp<TransformComponent>(target, out var transformComponent))
+            if (!TryComp(target, out TransformComponent? transformComponent))
                 break;
 
             if (!TryComp<PhysicsComponent>(target, out var physicsComponent))

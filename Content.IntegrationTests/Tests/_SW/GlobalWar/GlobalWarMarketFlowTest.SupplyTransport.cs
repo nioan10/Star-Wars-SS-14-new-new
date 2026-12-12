@@ -19,6 +19,7 @@ public sealed partial class GlobalWarMarketFlowTest
 
     [TestCase(0.75, 0)]
     [TestCase(2.6, 2)]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void SupplyManifestUsesWholeItemsAndConservesEveryIdentity(double budget, int firstDeparture)
     {
         var generation = Guid.NewGuid();
@@ -52,6 +53,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void SupplyManifestSharesPriorityBudgetBetweenFoodCivilianAndGrowth()
     {
         var generation = Guid.NewGuid();
@@ -82,6 +84,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void SupplyManifestCaptureAppliesOnlyAtCurrentNodeAndReceiptWaitsForPolicy()
     {
         var generation = Guid.NewGuid();

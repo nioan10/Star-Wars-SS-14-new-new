@@ -10,9 +10,9 @@ namespace Content.Server._SW.GlobalWar.Politics;
 /// or command on a world their side does not own. "auto" returns to the side that owns the location.
 /// </summary>
 [AdminCommand(AdminFlags.Admin)]
-public sealed class SWGlobalWarAdminSideCommand : LocalizedEntityCommands
+public sealed partial class SWGlobalWarAdminSideCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
 
     public override string Command => "gwadminside";
 

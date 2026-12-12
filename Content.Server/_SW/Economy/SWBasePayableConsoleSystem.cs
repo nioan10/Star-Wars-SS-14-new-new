@@ -3,7 +3,6 @@ using Content.Server._SW.FinanceConsole;
 using Content.Shared._SW;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
-using Content.Shared.Random.Rules;
 using Content.Shared.Stacks;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
@@ -13,7 +12,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Robust.Server.GameObjects;
 using Content.Shared._SW.Economy.BankSystem;
 using Content.Shared._SW.Economy.Messages;
 using Content.Shared._SW.Economy.Prototypes;
@@ -21,14 +19,14 @@ using Content.Server._SW.Economy.BankSystem;
 using Content.Server.Popups;
 namespace Content.Server._SW.Economy;
 
-public sealed class SWBasePayableConsoleSystem : EntitySystem
+public sealed partial class SWBasePayableConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] SharedStackSystem _stackSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] SharedHandsSystem _handsSystem = default!;
     [Dependency] SWBankSystem _bankSystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private PopupSystem _popup = default!;
     ISawmill _s = default!;
     public override void Initialize()
     {
@@ -236,4 +234,3 @@ public sealed class SWGetAccountEvent : HandledEntityEventArgs
 {
     public Entity<SWBankAccountContainerComponent> Account;
 }
-

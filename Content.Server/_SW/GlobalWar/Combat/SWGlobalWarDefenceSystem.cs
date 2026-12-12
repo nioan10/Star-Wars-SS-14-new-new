@@ -41,23 +41,23 @@ public sealed partial class SWGlobalWarDefenceConsoleComponent : Component;
 /// An order pays from the war budget, and its droid stands at the capture console, so a location defends itself
 /// without an operator. Steel and electronics are not part of the price: most worlds never hold any.
 /// </summary>
-public sealed class SWGlobalWarDefenceSystem : EntitySystem
+public sealed partial class SWGlobalWarDefenceSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMapAnchorSystem _anchors = default!;
-    [Dependency] private readonly SWDroidCommandSystem _droids = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SWGlobalWarLedgerSystem _ledger = default!;
-    [Dependency] private readonly MobStateSystem _mobs = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMapAnchorSystem _anchors = default!;
+    [Dependency] private SWDroidCommandSystem _droids = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SWGlobalWarLedgerSystem _ledger = default!;
+    [Dependency] private MobStateSystem _mobs = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private const long DroidPrice = 8000;
     // Droids stop a small raid and buy time. Scripted, five armed soldiers beat three droids and die to four.
@@ -175,7 +175,7 @@ public sealed class SWGlobalWarDefenceSystem : EntitySystem
     {
         var count = 0;
         var name = FactionName(faction);
-        var query = EntityManager.AllEntityQueryEnumerator<SWDroidCommandableComponent>();
+        var query = AllEntityQuery<SWDroidCommandableComponent>();
         while (query.MoveNext(out var droid, out var settings))
         {
             if (settings.Faction != name || !_mobs.IsAlive(droid))

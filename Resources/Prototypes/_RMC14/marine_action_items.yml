@@ -7,25 +7,30 @@
   - type: Action
     startDelay: false
     useDelay: 0.25
-    icon:
-      sprite: _RMC14/Actions/scope_actions.rsi
-      state: sniperscope
-  - type: InstantAction    
+  - type: Sprite
+    sprite: _RMC14/Actions/scope_actions.rsi
+    layers:
+    - state: sniperscope
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
     event: !type:ToggleActionEvent
-    
+
 - type: entity
-  parent: ActionMarineBase
+  parent: BaseAction
+  categories: [ HideSpawnMenu ]
   id: CMActionToggleScoutVision
   name: Переключить ночное зрение
   description: Позволяет видеть в полной темноте
   components:
   - type: Action
-    icon:
-      sprite: _RMC14/Objects/Clothing/Eyes/Glasses/m42_scoutsight.rsi
-      state: icon
-    iconOn:
-      sprite: _RMC14/Objects/Clothing/Eyes/Glasses/m42_scoutsight.rsi
-      state: icon_on
     useDelay: 0.25
+  - type: Sprite
+    sprite: _RMC14/Objects/Clothing/Eyes/Glasses/m42_scoutsight.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: icon_on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ToggleActionEvent

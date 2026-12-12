@@ -6,9 +6,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._SW.ModularSaber;
 
 /// <summary>Describes the same modular saber parts from prototypes in loadouts and from entities on examine.</summary>
-public sealed class SWSaberPartDetailsSystem : EntitySystem
+public sealed partial class SWSaberPartDetailsSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {
@@ -72,7 +72,7 @@ public sealed class SWSaberPartDetailsSystem : EntitySystem
         {
             var name = _prototypes.TryIndex<DamageTypePrototype>(damage.Key, out var type)
                 ? type.LocalizedName
-                : damage.Key;
+                : damage.Key.ToString();
             return Loc.GetString("sw-loadout-saber-emitter-damage-value",
                 ("type", name), ("amount", damage.Value.Double()));
         });

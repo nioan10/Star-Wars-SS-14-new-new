@@ -1,0 +1,11 @@
+sw-port-turret-console-name = Turret control console
+sw-port-turret-console-description = Connect to control turrets
+sw-port-turret-description = Turret
+sw-port-turret-name = A turret. What is unclear?
+sw-port-cargo-pallet-name = Pallet
+sw-port-cargo-pallet-description = Used for transportation
+sw-port-buy-console-name = Purchase console
+sw-port-buy-console-description = Items can be purchased here
+sw-port-sell-console-name = Sales console
+sw-port-sell-console-description = Items can be sold here
+sw-device-frequency-security-name = aboba

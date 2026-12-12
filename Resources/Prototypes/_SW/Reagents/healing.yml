@@ -7,15 +7,22 @@
   flavor: medicine
   color: "#d7fcfc"
   metabolisms:
-    Medicine:
+    Bloodstream:
       effects:
       - !type:HealthChange
         damage:
-          groups:
-            Burn: -6
-            Toxin: -6
-            Airloss: -6
-            Brute: -6
+          types:
+            Heat: -1.5
+            Shock: -1.5
+            Cold: -1.5
+            Caustic: -1.5
+            Poison: -3
+            Radiation: -3
+            Asphyxiation: -3
+            Bloodloss: -3
+            Blunt: -2
+            Slash: -2
+            Piercing: -2
       - !type:ModifyBleed
         amount: -1.5
       - !type:SetReagent
@@ -31,19 +38,26 @@
   name: reagent-name-bacta
   group: Medicine
   desc: reagent-desc-bacta
-  physicalDesc: reagent-physical-desc-thick 
+  physicalDesc: reagent-physical-desc-thick
   flavor: medicine
   color: "#12ebff"
   metabolisms:
-    Medicine:
+    Bloodstream:
       effects:
       - !type:HealthChange
         damage:
-          groups:
-            Burn: -12
-            Toxin: -12
-            Airloss: -12
-            Brute: -12
+          types:
+            Heat: -3
+            Shock: -3
+            Cold: -3
+            Caustic: -3
+            Poison: -6
+            Radiation: -6
+            Asphyxiation: -6
+            Bloodloss: -6
+            Blunt: -4
+            Slash: -4
+            Piercing: -4
       - !type:ModifyBleed
         amount: -2.0
       - !type:SetReagent

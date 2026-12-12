@@ -8,7 +8,7 @@ namespace Content.Server._SW.GlobalWar.Politics;
 
 public sealed partial class SWGlobalWarPoliticsSystem
 {
-    [Dependency] private readonly MobStateSystem _mobs = default!;
+    [Dependency] private MobStateSystem _mobs = default!;
 
     private void OnEvaluateAppointment(ref SWGlobalWarEvaluateAppointmentEvent args)
     {

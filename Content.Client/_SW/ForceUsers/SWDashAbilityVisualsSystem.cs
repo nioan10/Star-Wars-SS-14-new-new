@@ -8,11 +8,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._SW.ForceAbilities;
 
-public sealed class SWDashAbilityVisualsSystem : EntitySystem
+public sealed partial class SWDashAbilityVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     // A speed threshold below which we consider the character to be standing still
     private const float StandingThreshold = 0.1f;
@@ -37,7 +37,7 @@ public sealed class SWDashAbilityVisualsSystem : EntitySystem
             bool isMoving = false;
             if (TryComp<PhysicsComponent>(ent, out var physics))
             {
-                
+
                 isMoving = physics.LinearVelocity.LengthSquared() > StandingThreshold * StandingThreshold;
             }
 

@@ -17,7 +17,7 @@ tilemap:
   1: CMFloorOffice
   2: CMFloorSteelPlanetWhite
   3: CMPlanetStrata
-  4: FloorCaveDrought
+  4: SWLegacyFloorCaveDrought
   5: FloorConcrete
   6: FloorConcreteMono
   7: FloorConcreteSmooth

@@ -123,3 +123,6 @@
 
 - type: playTimeTracker
   id: Job_NeutralBartender
+
+- type: playTimeTracker
+  id: Job_SWFactoryWorker

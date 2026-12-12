@@ -17,12 +17,13 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed partial class GlobalWarEconomyIntegrationTest
 {
+
     [Test]
     public async Task SupplyAutomaticSendsFarmOutputToTheCapitalBeforeItsOwnArsenal()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var markets = server.System<SWGlobalWarMarketSystem>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
         var planets = server.System<SWGlobalWarPlanetSystem>();
@@ -30,7 +31,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
         var savedTime = timing.TimeBase;
         await server.WaitAssertion(() =>
         {
-            Assert.That(ticker.StartGameRule("SWSpawnTestSupplyTransportRule"), Is.True);
+            Assert.That(ticker.StartGameRule(TestProtoSWSpawnTestSupplyTransportRule), Is.True);
             Assert.That(clock.TryGetCampaign(out var campaign), Is.True);
             var generation = campaign.Comp.Generation;
             var model = markets.Simulation!;
@@ -81,7 +82,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var markets = server.System<SWGlobalWarMarketSystem>();
         var ledger = server.System<SWGlobalWarLedgerSystem>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
@@ -103,7 +104,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
             EntityUid? rule = null;
             try
             {
-                Assert.That(ticker.StartGameRule("SWSpawnTestSupplyTransportRule"), Is.True);
+                Assert.That(ticker.StartGameRule(TestProtoSWSpawnTestSupplyTransportRule), Is.True);
                 Assert.That(clock.TryGetCampaign(out var campaign), Is.True);
                 rule = campaign.Owner;
                 var generation = campaign.Comp.Generation;

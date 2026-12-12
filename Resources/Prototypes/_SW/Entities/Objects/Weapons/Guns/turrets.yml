@@ -32,8 +32,9 @@
       path: /Audio/Effects/double_beep.ogg
   - type: CombatMode
     toggleMouseRotator: false
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
   - type: Destructible
     thresholds:
       - trigger:

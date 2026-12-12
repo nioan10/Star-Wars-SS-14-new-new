@@ -53,7 +53,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var registry = server.System<SWGlobalWarAssignmentsSystem>();
         var markets = server.System<SWGlobalWarMarketSystem>();
@@ -102,7 +102,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                 await pair.RunTicksSync(1);
         }
         // Disconnect unloads preferences. Reload only that fixture cache for the pool's restoration;
-        // a dummy has no authenticated database player row for GameTicker's real reconnect path.
+        // a dummy has no authenticated database player row for ServerGameTicker's real reconnect path.
         await server.WaitPost(() => server.ResolveDependency<UserDbDataManager>().ClientConnected(sessions[3]));
         loaded = false;
         for (var attempt = 0; attempt < 100 && !loaded; attempt++)

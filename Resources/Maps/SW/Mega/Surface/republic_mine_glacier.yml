@@ -20,17 +20,17 @@ tilemap:
   4: CMFloorSteelPlanetDarkish
   5: CMFloorSteelPlanetWhite
   6: FloorAsteroidTile
-  7: FloorDarkMono
-  8: FloorGrayConcrete
+  7: SWLegacyFloorDarkMono
+  8: SWLegacyFloorGrayConcrete
   9: FloorIce
   10: FloorLino
   11: FloorMetalDiamond
-  12: FloorSnow
+  12: SWLegacyFloorSnow
   13: FloorSnowDug
-  14: FloorSteelMono
-  15: FloorSteelPavement
-  16: FloorWood
-  17: FloorWoodLarge
+  14: SWLegacyFloorSteelMono
+  15: SWLegacyFloorSteelPavement
+  16: SWLegacyFloorWood
+  17: SWLegacyFloorWoodLarge
   18: FloorWoodParquet
   19: FloorWoodParquetDark
   20: FloorWoodParquetLight

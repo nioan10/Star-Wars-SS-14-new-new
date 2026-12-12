@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Client.GameTicking.Managers;
+using Content.Client.GameTicking;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Client.UserInterface.Systems.MenuBar.Widgets;
 using Content.Shared._SW.GlobalWar;
@@ -12,11 +12,11 @@ using Robust.Shared.Timing;
 namespace Content.Client._SW.GlobalWar.UI;
 
 /// <summary>A "Map" button in the top bar during the campaign, which opens the live galaxy map.</summary>
-public sealed class SWGlobalWarGalaxyUIController : UIController
+public sealed partial class SWGlobalWarGalaxyUIController : UIController
 {
     private const string CampaignJobPrefix = "SWGlobalWar";
 
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [UISystemDependency] private readonly ClientGameTicker _ticker = default!;
     [UISystemDependency] private readonly MobStateSystem _mobState = default!;
 

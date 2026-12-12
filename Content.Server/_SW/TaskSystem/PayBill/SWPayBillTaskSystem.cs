@@ -10,9 +10,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.TaskSystem.PayBill;
-public sealed class SWPayBillTaskSystem : EntitySystem
+public sealed partial class SWPayBillTaskSystem : EntitySystem
 {
-    [Dependency] private readonly SWBankSystem _bankSystem = default!;
+    [Dependency] private SWBankSystem _bankSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

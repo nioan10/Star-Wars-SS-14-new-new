@@ -1,3 +1,4 @@
+using Content.Shared.Shuttles.Components;
 using System.Linq;
 using System.Numerics;
 using Content.Server._SW.GlobalWar.Mapping;
@@ -29,26 +30,26 @@ using Robust.Shared.Utility;
 namespace Content.Server._SW.GlobalWar.Combat;
 
 /// <summary>Finite funded hull orders. A reservation becomes an expense only with an actual docked ship.</summary>
-public sealed class SWGlobalWarFleetSystem : EntitySystem
+public sealed partial class SWGlobalWarFleetSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarCampaignStepSystem _steps = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarLedgerSystem _ledger = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMapAnchorSystem _anchors = default!;
-    [Dependency] private readonly SWGlobalWarShipOwnershipSystem _ownership = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly DockingSystem _docking = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SWGlobalWarGunnerySystem _gunnery = default!;
-    [Dependency] private readonly SWGlobalWarHullPreparationSystem _preparation = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarCampaignStepSystem _steps = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarLedgerSystem _ledger = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMapAnchorSystem _anchors = default!;
+    [Dependency] private SWGlobalWarShipOwnershipSystem _ownership = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private MapLoaderSystem _loader = default!;
+    [Dependency] private DockingSystem _docking = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SWGlobalWarGunnerySystem _gunnery = default!;
+    [Dependency] private SWGlobalWarHullPreparationSystem _preparation = default!;
 
     private readonly Dictionary<Guid, Order> _orders = new();
     private readonly Dictionary<(NetUserId, Guid), (EntityUid, SWGlobalWarShipClass, Guid)> _receipts = new();

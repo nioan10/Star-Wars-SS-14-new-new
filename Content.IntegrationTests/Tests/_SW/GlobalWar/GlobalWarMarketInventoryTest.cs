@@ -157,6 +157,7 @@ public sealed class GlobalWarMarketInventoryTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void DemographyUsesActualMandatoryAndGrowthFoodSeparately()
     {
         SWGlobalWarMarketSimulation PopulationModel(int stock, decimal growth)

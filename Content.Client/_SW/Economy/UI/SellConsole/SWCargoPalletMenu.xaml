@@ -8,13 +8,13 @@
             <Label Text="{Loc 'cargo-pallet-menu-appraisal-label'}"
                    StyleClasses="LabelKeyText" />
             <Label Name="AppraisalLabel"
-                   Text="{Loc 'cargo-pallet-menu-no-goods-text'}" />
+                   Text="{Loc 'sw-cargo-pallet-menu-no-goods-text'}" />
         </BoxContainer>
         <BoxContainer Orientation="Horizontal">
             <Label Text="{Loc 'cargo-pallet-menu-count-label'}"
                    StyleClasses="LabelKeyText" />
             <Label Name="CountLabel"
-                   Text="{Loc 'cargo-pallet-menu-no-goods-text'}" />
+                   Text="{Loc 'sw-cargo-pallet-menu-no-goods-text'}" />
         </BoxContainer>
         <Button Name="AppraiseButton"
                 Text="{Loc 'cargo-pallet-appraise-button'}"/>

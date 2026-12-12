@@ -1,3 +1,4 @@
+using Content.Shared.Ghost.Components;
 using System.Numerics;
 using System.Linq;
 using Content.Server._SW.GlobalWar.Politics;
@@ -36,23 +37,23 @@ namespace Content.Server._SW.GlobalWar;
 // Handles interplanetary console requests, safe arrival points, and timed FTL travel.
 public sealed partial class SWGlobalWarTravelSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _markets = default!;
-    [Dependency] private readonly SWGlobalWarGameruleSystem _globalWarGamerule = default!;
-    [Dependency] private readonly ShuttleSystem _shuttles = default!;
-    [Dependency] private readonly DockingSystem _docking = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SWGlobalWarAccessPolicySystem _policy = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SWGlobalWarShipOwnershipSystem _shipOwnership = default!;
-    [Dependency] private readonly SWGlobalWarShipControlSystem _controls = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMarketSystem _markets = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _globalWarGamerule = default!;
+    [Dependency] private ShuttleSystem _shuttles = default!;
+    [Dependency] private DockingSystem _docking = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SWGlobalWarAccessPolicySystem _policy = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarShipOwnershipSystem _shipOwnership = default!;
+    [Dependency] private SWGlobalWarShipControlSystem _controls = default!;
+    [Dependency] private IChatManager _chat = default!;
 
     // Extra clearance in meters between the station's bounding circle and the ship's FTL safety circle.
     private TimeSpan _nextInterfaceUpdate;
@@ -627,8 +628,8 @@ public sealed partial class SWGlobalWarTravelSystem : EntitySystem
     {
         if (args.Cancelled || !_globalWarGamerule.TryGetGlobalWarGamerule(out _))
             return;
-        if (!TryComp<TransformComponent>(args.Shuttle, out var origin) ||
-            !TryComp<TransformComponent>(args.Destination.EntityId, out var target))
+        if (!TryComp(args.Shuttle, out TransformComponent? origin) ||
+            !TryComp(args.Destination.EntityId, out TransformComponent? target))
             return;
         if (!HasComp<SWGlobalWarPlanetMapComponent>(origin.MapUid) &&
             !HasComp<SWGlobalWarPlanetMapComponent>(target.MapUid))

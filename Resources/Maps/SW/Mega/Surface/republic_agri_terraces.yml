@@ -22,17 +22,17 @@ tilemap:
   6: CMPlanetGrass
   7: CMPlanetGrass1
   8: CMPlanetWood
-  9: FloorDark
-  10: FloorDarkMarble
-  11: FloorDarkMono
-  12: FloorDarkPavement
+  9: SWLegacyFloorDark
+  10: SWLegacyFloorDarkMarble
+  11: SWLegacyFloorDarkMono
+  12: SWLegacyFloorDarkPavement
   13: FloorDirt
   14: FloorMetalDiamond
-  15: FloorOldConcrete
-  16: FloorSteelDirty
-  17: FloorSteelMono
-  18: FloorWhiteMini
-  19: FloorWoodLarge
+  15: SWLegacyFloorOldConcrete
+  16: SWLegacyFloorSteelDirty
+  17: SWLegacyFloorSteelMono
+  18: SWLegacyFloorWhiteMini
+  19: SWLegacyFloorWoodLarge
   20: FloorWoodParquet
   21: FloorWoodParquetDark
   22: Plating

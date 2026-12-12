@@ -13,10 +13,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Lathe.Distributor;
-public sealed class SWDistributorSystem : EntitySystem
+public sealed partial class SWDistributorSystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly PowerChargeSystem _chargeSystem = default!;
+    [Dependency] private TransformSystem _transformSystem = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -24,7 +23,7 @@ public sealed class SWDistributorSystem : EntitySystem
     }
     private void OnStartCollide(Entity<SWDistributorComponent> ent, ref StartCollideEvent args)
     {
-        if (!_chargeSystem.IsPowered(ent, EntityManager))
+        if (!this.IsPowered(ent, EntityManager))
         {
             return;
         }

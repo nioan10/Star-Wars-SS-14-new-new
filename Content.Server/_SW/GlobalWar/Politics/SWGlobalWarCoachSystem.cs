@@ -22,20 +22,20 @@ namespace Content.Server._SW.GlobalWar.Politics;
 /// Tells a player in a running campaign the one next thing their role needs, as a short line and a pointer. The role
 /// comes during the round, and each line goes away when the player has done what it says.
 /// </summary>
-public sealed class SWGlobalWarCoachSystem : EntitySystem
+public sealed partial class SWGlobalWarCoachSystem : EntitySystem
 {
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(1);
     private const float HelmRange = 3f;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _market = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarMarketSystem _market = default!;
 
     private readonly Dictionary<NetUserId, (SWGlobalWarCoachHint Hint, NetCoordinates? Focus)> _sent = new();
     private readonly HashSet<Guid> _routed = new();

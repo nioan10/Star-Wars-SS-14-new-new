@@ -31,8 +31,9 @@
     radius: 10
     softness: 1
     offset: "0, -0.5"
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
     thresholds:
@@ -74,6 +75,7 @@
   components:
   - type: Sprite
     sprite: _SW/Structures/Wallmounts/Lighting/light_tube.rsi
+    offset: 0, 0
     state: empty
   - type: PointLight
     enabled: false
@@ -91,7 +93,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: SmartLight
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: DeviceLinkSink
     ports:

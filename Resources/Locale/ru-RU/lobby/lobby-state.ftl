@@ -13,16 +13,20 @@ lobby-state-player-status-round-time =
     Время раунда: { $hours } { $hours ->
         [one] час
         [few] часа
-       *[other] часов
+        *[other] часов
     } и { $minutes } { $minutes ->
         [one] минута
         [few] минуты
-       *[other] минут
+        *[other] минут
     }
 lobby-state-song-text = Играет: [color=white]{ $songTitle }[/color], исполнитель [color=white]{ $songArtist }[/color]
 lobby-state-song-no-song-text = В лобби не играет песня.
 lobby-state-song-unknown-title = [color=dimgray]Неизвестное название[/color]
 lobby-state-song-unknown-artist = [color=dimgray]Неизвестный исполнитель[/color]
+lobby-state-background-text = Фон лобби: [color=white]{ $backgroundTitle }[/color], автор: [color=white]{ $backgroundArtist }[/color]
+lobby-state-background-no-background-text = Фон лобби не загружен.
+lobby-state-background-unknown-title = [color=dimgray]Неизвестное название[/color]
+lobby-state-background-unknown-artist = [color=dimgray]Неизвестный художник[/color]
 # SW: only the time played today, without advice
 lobby-state-playtime-comment-normal =
     Сегодня вы провели в игре { $hours } { $hours ->

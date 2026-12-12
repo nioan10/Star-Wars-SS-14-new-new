@@ -14,7 +14,7 @@ namespace Content.Server._SW.TaskSystem.DynamicDescription.BasedOnJob;
 
 public sealed partial class SWDescriptionBasedOnJobOfTargetSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     public override void Initialize()
     {
         base.Initialize();

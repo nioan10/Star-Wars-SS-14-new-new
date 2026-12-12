@@ -19,8 +19,8 @@ namespace Content.Client._SW.Droids.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWDroidControlDatapadMenu : DefaultWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;

@@ -23,7 +23,7 @@
         type: SWGlobalWarFactoryBoundUserInterface
 
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyKeyboardComputer
   id: SWGlobalWarMarketStorage
   name: campaign cargo storage
   description: Registered physical cargo store. Procurement and transport are managed through the market console.

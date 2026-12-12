@@ -17,8 +17,7 @@
     walkModifier: 0.9
     sprintModifier: 0.9
   - type: TemperatureProtection
-    heatingCoefficient: 0.001
-    coolingCoefficient: 0.001
+    coefficient: 0.001
   - type: Armor
     modifiers:
       coefficients:

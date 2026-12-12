@@ -120,7 +120,7 @@ public sealed class SWHudDecor : Control
             DrawLight(handle);
     }
 
-    private UIBox2 Rect(Control control)
+    private new UIBox2 Rect(Control control)
     {
         var at = control.GlobalPixelPosition - GlobalPixelPosition;
         return UIBox2.FromDimensions(at, control.PixelSize);

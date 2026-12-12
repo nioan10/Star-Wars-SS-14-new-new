@@ -6,7 +6,7 @@
   suffix: Wall, blue
   components:
   - type: Sprite
-    sprite: Corvax/Tiles/Planet/azure_water.rsi
+    sprite: _SW/Legacy/Tiles/azure_water.rsi
     color: "#4F7FC0"
     drawdepth: BelowFloor
     layers:

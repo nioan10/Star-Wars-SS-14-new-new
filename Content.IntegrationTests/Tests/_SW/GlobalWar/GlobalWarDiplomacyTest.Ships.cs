@@ -1,3 +1,4 @@
+#nullable enable annotations
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,7 +51,7 @@ public sealed partial class GlobalWarDiplomacyTest
             if (independent)
             {
                 Assert.That(planets.TryEnsureLocation(rCapital, SWGlobalWarPlanetLocation.Orbit, out var map, out _), Is.True);
-                var grid = server.ResolveDependency<IMapManager>().CreateGridEntity(server.EntMan.GetComponent<TransformComponent>(map.Value).MapID);
+                var grid = server.System<SharedMapSystem>().CreateGridEntity(server.EntMan.GetComponent<TransformComponent>(map.Value).MapID);
                 second = grid.Owner;
                 var tiles = new List<(Vector2i, Tile)>();
                 for (var x = 0; x < 5; x++)

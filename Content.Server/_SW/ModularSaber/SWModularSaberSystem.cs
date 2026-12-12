@@ -16,19 +16,21 @@ using Robust.Shared.Containers;
 
 namespace Content.Server._SW.ModularSaber;
 
-public sealed class SWModularSaberSystem : EntitySystem
+public sealed partial class SWModularSaberSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    private static readonly Robust.Shared.Prototypes.ProtoId<Content.Shared.Tag.TagPrototype> ForceUserTag = "ForceUser";
+
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {
@@ -99,7 +101,7 @@ public sealed class SWModularSaberSystem : EntitySystem
 
     private bool CanModify(EntityUid saber, EntityUid user)
     {
-        return !_toggle.IsActivated(saber) && _tags.HasTag(user, "ForceUser") &&
+        return !_toggle.IsActivated(saber) && _tags.HasTag(user, ForceUserTag) &&
                _blocker.CanInteract(user, saber) && _interaction.IsAccessible(user, saber) &&
                _interaction.InRangeUnobstructed(user, saber);
     }
@@ -259,8 +261,3 @@ public sealed class SWModularSaberSystem : EntitySystem
             _toggle.TryDeactivate(ent.Owner, predicted: false);
     }
 }
-
-
-
-
-

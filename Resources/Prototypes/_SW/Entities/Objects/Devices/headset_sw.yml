@@ -16,6 +16,12 @@
 
 - type: entity
   parent: SWClothingHeadset
+  id: SWClothingHeadsetEmpty
+  name: empty headset
+  description: A headset with no encryption keys. Lets you not stand out on occupied comms.
+
+- type: entity
+  parent: SWClothingHeadset
   id: SWClothingHeadsetGarnison
   name: garnison headset
   components:
@@ -98,6 +104,16 @@
       - SWEncryptionKeyRegular
       - SWEncryptionKeyComEmpire
       - SWEncryptionKeyEmpirePilots
+
+- type: entity
+  parent: SWClothingHeadset
+  id: SWClothingHeadsetEmpireMaster
+  name: empire master headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - SWEncryptionKeyEmpireMaster
 
 - type: entity
   parent: SWClothingHeadset

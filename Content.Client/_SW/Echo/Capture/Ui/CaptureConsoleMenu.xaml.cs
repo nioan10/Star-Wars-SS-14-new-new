@@ -13,7 +13,7 @@ namespace Content.Client._SW.Echo.Capture.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class CaptureConsoleMenu : FancyWindow
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
     public event Action? OnCaptureButtonPressed;
 
     private CaptureConsoleUpdateState? _lastState;

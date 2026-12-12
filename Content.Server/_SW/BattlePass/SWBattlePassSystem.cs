@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -39,29 +40,29 @@ namespace Content.Server._SW.BattlePass;
 /// </summary>
 public sealed partial class SWBattlePassSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IAfkManager _afk = default!;
-    [Dependency] private readonly IDependencyCollection _deps = default!;
-    [Dependency] private readonly IServerPreferencesManager _prefs = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playTime = default!;
-    [Dependency] private readonly UserDbDataManager _userDb = default!;
-    [Dependency] private readonly ITaskManager _task = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SWCosmeticSystem _cosmetics = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factions = default!;
-    [Dependency] private readonly SWTasksGameRuleSystem _tasks = default!;
-    [Dependency] private readonly SWTutorialSystem _tutorial = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IAfkManager _afk = default!;
+    [Dependency] private IDependencyCollection _deps = default!;
+    [Dependency] private IServerPreferencesManager _prefs = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private PlayTimeTrackingManager _playTime = default!;
+    [Dependency] private UserDbDataManager _userDb = default!;
+    [Dependency] private ITaskManager _task = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SWCosmeticSystem _cosmetics = default!;
+    [Dependency] private SWFactionGameruleSystem _factions = default!;
+    [Dependency] private SWTasksGameRuleSystem _tasks = default!;
+    [Dependency] private SWTutorialSystem _tutorial = default!;
 
     private static readonly TimeSpan SaveInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan RequestDelay = TimeSpan.FromSeconds(0.1);

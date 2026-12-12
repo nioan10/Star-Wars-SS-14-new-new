@@ -1,0 +1,8 @@
+- type: entity
+  id: SWAirlockFactory
+  parent: CMAirlockGlassSecurityEmpBase
+  name: factory airlock
+  description: An industrial airlock for factory personnel and the Empire.
+  components:
+  - type: AccessReader
+    access: [[SWFactory], [SWEmpireBase]]

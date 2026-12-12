@@ -1,1 +1,1 @@
-cargo-pallet-menu-no-goods-text = none
+sw-cargo-pallet-menu-no-goods-text = none

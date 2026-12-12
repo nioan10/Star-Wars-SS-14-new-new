@@ -17,15 +17,15 @@ tilemap:
   1: CMFloorPlating
   2: CMFloorSteel
   3: CMFloorSteelPlanet
-  4: FloorConcreteSmooth
-  5: FloorDarkMono
-  6: FloorDarkPavement
-  7: FloorGrayConcrete
+  4: SWLegacyFloorConcreteSmooth
+  5: SWLegacyFloorDarkMono
+  6: SWLegacyFloorDarkPavement
+  7: SWLegacyFloorGrayConcrete
   8: FloorLino
   9: FloorMetalDiamond
-  10: FloorSteel
-  11: FloorSteelMono
-  12: FloorWood
+  10: SWLegacyFloorSteel
+  11: SWLegacyFloorSteelMono
+  12: SWLegacyFloorWood
   13: FloorWoodParquet
   14: FloorWoodParquetDark
   15: Plating

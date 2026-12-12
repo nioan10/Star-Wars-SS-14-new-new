@@ -35,7 +35,7 @@ public enum SWCaseView : byte
 [GenerateTypedNameReferences]
 public sealed partial class SWBattlePassWindow : SWTerminalWindow
 {
-    public const string Accent = "Season";
+    public new const string Accent = "Season";
     public const string IconRsi = "/Textures/_SW/Interface/BattlePass/icons.rsi";
 
     private static readonly Color IceColor = Color.FromHex("#9BE7FF");

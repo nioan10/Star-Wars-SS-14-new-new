@@ -10,7 +10,7 @@ namespace Content.Server._SW.TransferSystem;
 
 public sealed partial class SWTransferPalletSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookupSystem = default!;
+    [Dependency] private EntityLookupSystem _lookupSystem = default!;
 
     public override void Initialize()
     {
@@ -20,7 +20,7 @@ public sealed partial class SWTransferPalletSystem : EntitySystem
 
     private void OnStartCollide(Entity<SWTransferPalletComponent> ent, ref StartCollideEvent args)
     {
-        
+
     }
 
     public override void Update(float frameTime)

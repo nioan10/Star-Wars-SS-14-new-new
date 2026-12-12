@@ -29,8 +29,9 @@
         hard: false
         layer:
         - MidImpassable
-  - type: Damageable
+  - type: Injurable
     damageContainer: SWVehicleArmored
+  - type: Damageable
     damageModifierSet: SWLightVehicle
   - type: Destructible
     thresholds:

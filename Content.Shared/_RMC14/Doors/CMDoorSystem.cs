@@ -1,4 +1,4 @@
-﻿using Content.Shared.Directions;
+using Content.Shared.Directions;
 using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
@@ -8,11 +8,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Doors;
 
-public sealed class CMDoorSystem : EntitySystem
+public sealed partial class CMDoorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoorSystem _doors = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private SharedDoorSystem _doors = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     private EntityQuery<DoorComponent> _doorQuery;
     private EntityQuery<CMDoubleDoorComponent> _doubleQuery;

@@ -8,12 +8,12 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server._SW.Droids;
 
-public sealed class SWDroidControlConsoleSystem : EntitySystem
+public sealed partial class SWDroidControlConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SWTargetingConfigTargetsSystem _targeting = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SWTargetingConfigTargetsSystem _targeting = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private const float UpdateDelay = 1f;
     private float _accumulator;

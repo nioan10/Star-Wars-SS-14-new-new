@@ -18,13 +18,13 @@ tilemap:
   2: CMFloorSteelPlanet
   3: CMFloorSteelShiva
   4: CMFloorWhiteSterile
-  5: FloorDarkHerringbone
-  6: FloorDarkMono
+  5: SWLegacyFloorDarkHerringbone
+  6: SWLegacyFloorDarkMono
   7: FloorMetalDiamond
-  8: FloorSteel
-  9: FloorSteelDirty
-  10: FloorSteelMono
-  11: FloorWhiteMono
+  8: SWLegacyFloorSteel
+  9: SWLegacyFloorSteelDirty
+  10: SWLegacyFloorSteelMono
+  11: SWLegacyFloorWhiteMono
   12: Plating
 entities:
 - proto: ""

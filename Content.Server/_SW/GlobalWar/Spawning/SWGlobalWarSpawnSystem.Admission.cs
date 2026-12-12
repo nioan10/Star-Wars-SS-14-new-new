@@ -11,8 +11,8 @@ namespace Content.Server._SW.GlobalWar.Spawning;
 
 public sealed partial class SWGlobalWarSpawnSystem
 {
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IChatManager _chat = default!;
 
     private void InitializeAdmission()
     {

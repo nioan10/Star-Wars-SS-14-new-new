@@ -1,0 +1,124 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Chiss
+  sharedLimits:
+  - layers: [ LArm, RArm, LHand, RHand ]
+    limit: 2
+  - layers: [ LLeg, RLeg, LFoot, RFoot ]
+    limit: 2
+  limits:
+    enum.HumanoidVisualLayers.Special: { limit: 1, required: false }
+    enum.HumanoidVisualLayers.Hair: { limit: 1, required: false, onlyGroupWhitelisted: true, weight: 1 }
+    enum.HumanoidVisualLayers.FacialHair: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Snout: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.Tail: { limit: 0, required: false }
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RArm: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RHand: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RLeg: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.LFoot: { limit: 2, required: false }
+    enum.HumanoidVisualLayers.RFoot: { limit: 2, required: false }
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceChiss
+  categories: [ HideSpawnMenu ]
+  name: chiss appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganChissTorso
+      Head: OrganChissHead
+      ArmLeft: OrganChissArmLeft
+      ArmRight: OrganChissArmRight
+      HandLeft: OrganChissHandLeft
+      HandRight: OrganChissHandRight
+      LegLeft: OrganChissLegLeft
+      LegRight: OrganChissLegRight
+      FootLeft: OrganChissFootLeft
+      FootRight: OrganChissFootRight
+      Eyes: OrganChissEyes
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Chiss
+
+- type: entity
+  parent: OrganHumanExternal
+  id: OrganChissExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _SW/Mobs/Species/Chiss/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _SW/Mobs/Species/Chiss/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chiss
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganChissExternal ]
+  id: OrganChissTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganChissExternal ]
+  id: OrganChissHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganChissExternal ]
+  id: OrganChissArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganChissExternal ]
+  id: OrganChissArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganChissExternal ]
+  id: OrganChissHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganChissExternal ]
+  id: OrganChissHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganChissExternal ]
+  id: OrganChissLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganChissExternal ]
+  id: OrganChissLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganChissExternal ]
+  id: OrganChissFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganChissExternal ]
+  id: OrganChissFootRight
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganHumanInternal, OrganChissExternal ]
+  id: OrganChissEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi

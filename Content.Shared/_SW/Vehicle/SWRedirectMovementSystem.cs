@@ -12,11 +12,10 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Shared._SW.Vehicle;
-public sealed class SWRedirectMovementSystem : EntitySystem
+public sealed partial class SWRedirectMovementSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] private SharedMoverController _mover = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
 
     public override void Initialize()
     {
@@ -32,8 +31,8 @@ public sealed class SWRedirectMovementSystem : EntitySystem
         //var comp2 = EnsureComp<InteractionRelayComponent>(ent);
         //_interaction.SetRelay(ent, args.Vehicle, comp2);
 
-        _movementSpeedModifierSystem.RefreshWeightlessModifiers(args.Vehicle);
-        _movementSpeedModifierSystem.RefreshWeightlessModifiers(ent);
+        _movementSpeedModifierSystem.RefreshWeightlessModifiers(args.Vehicle.Owner);
+        _movementSpeedModifierSystem.RefreshWeightlessModifiers(ent.Owner);
     }
 
 
@@ -41,9 +40,7 @@ public sealed class SWRedirectMovementSystem : EntitySystem
     {
         RemComp<RelayInputMoverComponent>(ent);
         //RemComp<InteractionRelayComponent>(ent);
-        _movementSpeedModifierSystem.RefreshWeightlessModifiers(args.Vehicle);
-        _movementSpeedModifierSystem.RefreshWeightlessModifiers(ent);
+        _movementSpeedModifierSystem.RefreshWeightlessModifiers(args.Vehicle.Owner);
+        _movementSpeedModifierSystem.RefreshWeightlessModifiers(ent.Owner);
     }
 }
-
-

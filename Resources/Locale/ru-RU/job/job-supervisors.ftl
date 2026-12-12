@@ -4,8 +4,8 @@ job-supervisors-hop = главе персонала
 job-supervisors-hos = главе службы безопасности
 job-supervisors-ce = старшему инженеру
 job-supervisors-cmo = главному врачу
-job-supervisors-qm = квартирмейстеру
 job-supervisors-rd = научному руководителю
+job-supervisors-qm = квартирмейстеру
 job-supervisors-service = поварам, ботаникам, барменам и главе персонала
 job-supervisors-engineering = инженерам, атмосферным техникам и старшему инженеру
 job-supervisors-medicine = врачам, химикам и главному врачу
@@ -38,4 +38,3 @@ job-supervisors-gen-rep = генералу сил республики
 job-supervisors-sobrik-captain = капитану корпуса
 job-supervisors-black-council = Темному Совету
 job-supervisors-jedi-council = Совету Джедаев
-

@@ -32,7 +32,7 @@ public sealed partial class SWGlobalWarRoundEndWindow : SWGlobalWarWindow
     {
         RobustXamlLoader.Load(this);
         HideHeader();
-        Close.OnPressed += _ => base.Close();
+        RoundEndCloseButton.OnPressed += _ => base.Close();
         Cross.OnPressed += _ => base.Close();
         var summary = IoCManager.Resolve<IUserInterfaceManager>().GetUIController<Content.Client.RoundEnd.RoundEndSummaryUIController>();
         summary.SWHideWindow();

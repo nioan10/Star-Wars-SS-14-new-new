@@ -1,7 +1,7 @@
 - type: entity
   parent: AccessConfiguratorUniversal
   id: SWAccessConfiguratorUniversal
-  name: SW универсальный конфигуратор доступа 
+  name: SW универсальный конфигуратор доступа
   suffix: DEBUG
   components:
   - type: AccessOverrider
@@ -9,6 +9,7 @@
     - SWEmpireMoff
     - SWEmpireCommander
     - SWEmpireBase
+    - SWFactory
     - SWEmpireArsenal
     - SWEmpireIntelligence
     - SWEmpireIntelligenceCareTaker

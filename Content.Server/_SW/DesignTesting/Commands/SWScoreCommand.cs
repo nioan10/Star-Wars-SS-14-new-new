@@ -12,12 +12,12 @@ namespace Content.Server._SW.DesignTesting.Commands;
 /// The game itself only sums the score at round end.
 /// </summary>
 [AdminCommand(AdminFlags.Round)]
-public sealed class SWScoreCommand : LocalizedEntityCommands
+public sealed partial class SWScoreCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SWTasksGameRuleSystem _tasks = default!;
-    [Dependency] private readonly SWEliminateCultTaskSystem _cultTask = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factions = default!;
-    [Dependency] private readonly SWBankSystem _bank = default!;
+    [Dependency] private SWTasksGameRuleSystem _tasks = default!;
+    [Dependency] private SWEliminateCultTaskSystem _cultTask = default!;
+    [Dependency] private SWFactionGameruleSystem _factions = default!;
+    [Dependency] private SWBankSystem _bank = default!;
 
     public override string Command => "swscore";
 

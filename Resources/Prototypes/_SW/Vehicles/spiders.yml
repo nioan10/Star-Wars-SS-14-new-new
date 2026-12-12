@@ -14,7 +14,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.2,0.85,0.2,-0.85"
+          bounds: "-0.2, -0.85, 0.2, 0.85"
         density: 1000
         mask:
         - HighImpassable
@@ -25,12 +25,13 @@
       mob_collision:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.2,0.85,0.2,-0.85"
+          bounds: "-0.2, -0.85, 0.2, 0.85"
         hard: false
         layer:
         - MidImpassable
-  - type: Damageable
+  - type: Injurable
     damageContainer: SWVehicleArmored
+  - type: Damageable
     damageModifierSet: SWLightVehicle
   - type: Destructible
     thresholds:
@@ -118,7 +119,7 @@
         buckleCoords: "0.0, 0.35"
       passenger1_seat:
         entProto: SWVehicleSeat
-        buckleCoords: "0.0, 0.7"        
+        buckleCoords: "0.0, 0.7"
 
 - type: swVehicleRole
   id: SWVehicleRoleDriver
@@ -160,8 +161,8 @@
     size: Large
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/laser_gun.rsi
-    quickEquip: false     
-    slots:                
+    quickEquip: false
+    slots:
     - Back
     - suitStorage
   - type: AmmoCounter
@@ -171,7 +172,7 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/_SW/Weapons/Guns/Gunshots/speeder-attack.ogg
-  - type: PredictedBattery 
+  - type: Battery
     maxCharge: 1000
     startingCharge: 1000
   - type: MagazineVisuals
@@ -182,7 +183,7 @@
   - type: BatteryAmmoProvider
     proto: SWE-1Bullet
     fireCost: 20
-  - type: PredictedBatterySelfRecharger
+  - type: BatterySelfRecharger
     autoRechargeRate: 20
   - type: SWVehicleProjectilePass
   - type: SWShootByVehicleGun

@@ -24,19 +24,19 @@ namespace Content.Server._SW.GlobalWar.Combat;
 public sealed partial class SWGlobalWarReconDatapadComponent : Component;
 
 /// <summary>Intelligence reports require physical access and retain only an explicit bounded observation.</summary>
-public sealed class SWGlobalWarReconSystem : EntitySystem
+public sealed partial class SWGlobalWarReconSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarCampaignStepSystem _steps = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMarketSystem _markets = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarCampaignStepSystem _steps = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMarketSystem _markets = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popup = default!;
     private readonly Dictionary<SWGlobalWarFaction, List<SWGlobalWarReconReport>> _reports = new();
     private readonly Dictionary<(EntityUid Device, EntityUid Actor), Guid> _subscriptions = new();
     private readonly Dictionary<EntityUid, TimeSpan> _nextScan = new();

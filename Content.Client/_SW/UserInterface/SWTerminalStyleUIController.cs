@@ -22,17 +22,17 @@ namespace Content.Client._SW.UserInterface;
 /// <summary>
 /// Puts the SW rules after the Nanotrasen ones, and follows the <c>sw.ui_terminal</c> cvar without a restart.
 /// </summary>
-public sealed class SWTerminalStyleUIController : UIController
+public sealed partial class SWTerminalStyleUIController : UIController
 {
     private const string TerminalTheme = "SWTerminalTheme";
     private const string HandPanelOutline = "HighlightPanel";
 
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IResourceCache _res = default!;
-    [Dependency] private readonly IStateManager _state = default!;
-    [Dependency] private readonly IStylesheetManager _sheets = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IResourceCache _res = default!;
+    [Dependency] private IStateManager _state = default!;
+    [Dependency] private IStylesheetManager _sheets = default!;
 
     private readonly Dictionary<string, Stylesheet> _terminal = new();
     private Stylesheet? _plain;

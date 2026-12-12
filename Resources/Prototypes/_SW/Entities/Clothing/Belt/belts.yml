@@ -34,17 +34,17 @@
   description: A tactical assault belt.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/assault.rsi
+    sprite: _SW/Legacy/Clothing/assault.rsi
   - type: Clothing
-    sprite: Clothing/Belt/assault.rsi
+    sprite: _SW/Legacy/Clothing/assault.rsi
   - type: Storage
     whitelist:
       tags:
         - CigPack
         - Taser
         - HandGrenade # SW-Change
-      components:
         - Stunbaton
+      components:
         - FlashOnTrigger
         - SmokeOnTrigger
         - Flash
@@ -60,7 +60,7 @@
           - FlashOnTrigger
       stunbaton:
         whitelist:
-          components:
+          tags:
           - Stunbaton
       tear_gas_grenade:
         whitelist:

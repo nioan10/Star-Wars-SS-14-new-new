@@ -18,25 +18,25 @@ tilemap:
   2: CMFloorSteelPlanet
   3: CMFloorSteelPlanetDarkish
   4: CMFloorSteelShiva
-  5: FloorDarkHerringbone
-  6: FloorDarkMono
-  7: FloorDarkPavement
-  8: FloorGrayConcrete
-  9: FloorGrayConcreteMono
+  5: SWLegacyFloorDarkHerringbone
+  6: SWLegacyFloorDarkMono
+  7: SWLegacyFloorDarkPavement
+  8: SWLegacyFloorGrayConcrete
+  9: SWLegacyFloorGrayConcreteMono
   10: FloorKitchen
   11: FloorMetalDiamond
   12: FloorMiningDark
-  13: FloorOldConcrete
-  14: FloorSteelDirty
-  15: FloorSteelMono
-  16: FloorSteelPavement
+  13: SWLegacyFloorOldConcrete
+  14: SWLegacyFloorSteelDirty
+  15: SWLegacyFloorSteelMono
+  16: SWLegacyFloorSteelPavement
   17: FloorTechMaint
-  18: FloorWhiteMini
-  19: FloorWood
-  20: FloorWoodLarge
+  18: SWLegacyFloorWhiteMini
+  19: SWLegacyFloorWood
+  20: SWLegacyFloorWoodLarge
   21: FloorWoodParquet
   22: FloorWoodParquetDark
-  23: FloorWoodTile
+  23: SWLegacyFloorWoodTile
   24: Plating
   25: SWFloorCorridor
 entities:

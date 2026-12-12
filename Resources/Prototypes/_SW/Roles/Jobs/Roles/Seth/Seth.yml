@@ -531,7 +531,8 @@
     shoes: SWClothingShoesBootsCitizen
     gloves: SWClothingHandsGlovesСitizen
     jumpsuit: SWClothingUniformJumpsuitFleece
-    pocket1: FlashlightLantern    
+    pocket1: FlashlightLantern
+    ears: SWClothingHeadsetEmpty
 
 - type: startingGear
   id: NeutralBartenderGear
@@ -544,6 +545,7 @@
     pocket1: FlashlightLantern
     pocket2: SWAnarchy
     head: ClothingHeadHatBowlerHat
+    ears: SWClothingHeadsetEmpty
 
 ######old
 - type: startingGear

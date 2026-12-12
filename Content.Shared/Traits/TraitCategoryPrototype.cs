@@ -25,4 +25,9 @@ public sealed partial class TraitCategoryPrototype : IPrototype
     /// </summary>
     [DataField]
     public int? MaxTraitPoints;
+
+    // SW start: disable a category consistently in the editor and at spawn.
+    [DataField]
+    public bool Enabled = true;
+    // SW end
 }

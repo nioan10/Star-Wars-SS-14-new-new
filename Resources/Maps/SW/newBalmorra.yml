@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/18/2026 10:56:57
-  entityCount: 82960
+  entityCount: 82961
 maps:
 - 1
 grids:
@@ -589394,7 +589394,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 28.5,-184.5
       parent: 2
-    - type: Timer
   - uid: 70930
     components:
     - type: Transform
@@ -591406,7 +591405,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: -207.5,-118.5
       parent: 2
-    - type: Timer
   - uid: 71281
     components:
     - type: Transform
@@ -592420,7 +592418,7 @@ entities:
       parent: 2
     - type: Paper
       content: >2-
-         
+
 
 
 
@@ -597032,6 +597030,7 @@ entities:
     - type: SWTurretConsole
       jobsAllowed:
         SWNeutralBartender: True
+        SWFactoryWorker: True
         SWEmpireMoff: True
         SWEmpireMajor: True
         SWEmpireLieutenant: True
@@ -597074,6 +597073,7 @@ entities:
     - type: SWTurretConsole
       jobsAllowed:
         SWNeutralBartender: True
+        SWFactoryWorker: True
         SWRepublicGeneral: True
         SWRepublicCaptain: True
         SWRepublicLieutenant: True
@@ -607426,19 +607426,19 @@ entities:
         Отчет службы SIS о проэкте "Крысиные Тропы"
 
 
-        Тунелли успешно прорыты и замаскированы голографическими дверьми, реагирующиими на наши карты. 
+        Тунелли успешно прорыты и замаскированы голографическими дверьми, реагирующиими на наши карты.
 
 
-        Список проложенных троп: 
+        Список проложенных троп:
 
 
-        1) Основная тропа, Восточная скала, напротив голубой цветочной поляны. Выход на главную дорогу. 
+        1) Основная тропа, Восточная скала, напротив голубой цветочной поляны. Выход на главную дорогу.
 
 
-        2) Запасная восточная тропа, Север восточной скалы. Выход у Реки. 
+        2) Запасная восточная тропа, Север восточной скалы. Выход у Реки.
 
 
-        3) Южная тропа, Вход: База Республики, за лужей с маком. Выход: За тоннелем.  
+        3) Южная тропа, Вход: База Республики, за лужей с маком. Выход: За тоннелем.
 
 
         Работу принял: Младший лейтинант Зогвино
@@ -608014,7 +608014,7 @@ entities:
       parent: 2
     - type: Paper
       content: >2-
-                         Черт.... Отряд "Омега" код 212. Выжившие 
+                         Черт.... Отряд "Омега" код 212. Выжившие
                    на точке сбора. Спасите наши души...
   - uid: 74301
     components:
@@ -657388,5 +657388,12 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -123.3468,-136.03445
+      parent: 2
+- proto: SWSpawnPointFactoryWorkerLJ
+  entities:
+  - uid: 82961
+    components:
+    - type: Transform
+      pos: 130.5,-142.5
       parent: 2
 ...

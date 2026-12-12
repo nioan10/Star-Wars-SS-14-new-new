@@ -13,12 +13,12 @@ namespace Content.Shared._SW.GunPreparation;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class SWAutoWieldOnPickupComponent : Component;
 
-public sealed class SWAutoWieldOnPickupSystem : EntitySystem
+public sealed partial class SWAutoWieldOnPickupSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedWieldableSystem _wieldable = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedWieldableSystem _wieldable = default!;
 
     public override void Initialize()
     {
@@ -47,11 +47,11 @@ public sealed class SWAutoWieldOnPickupSystem : EntitySystem
 
         // Never drop another item if an attempt handler fills a hand during wielding.
         if (_hands.CountFreeHands(args.User) >= wieldable.FreeHandsRequired &&
-            _wieldable.TryWield(ent.Owner, wieldable, args.User, dropOthers: false, quiet: true))
+            _wieldable.TryWield((ent.Owner, wieldable), args.User, dropOthers: false, quiet: true))
             return;
 
         if (wieldable.Wielded)
-            _wieldable.TryUnwield(ent.Owner, wieldable, args.User, force: true);
+            _wieldable.TryUnwield((ent.Owner, wieldable), args.User, force: true);
 
         if (_net.IsServer)
             _popup.PopupEntity(Loc.GetString("sw-auto-wield-pickup-failed"), args.User, args.User);

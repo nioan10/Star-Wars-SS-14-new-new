@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._SW.GlobalWar.Mapping;
 
 /// <summary>Resolves stable map addresses without loading maps or guessing nearby devices.</summary>
-public sealed class SWGlobalWarMapAnchorSystem : EntitySystem
+public sealed partial class SWGlobalWarMapAnchorSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _rules = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _rules = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
 
     private readonly Dictionary<(EntityUid, ProtoId<SWGlobalWarPlanetPrototype>, SWGlobalWarPlanetLocation, string),
         HashSet<EntityUid>> _anchors = new();

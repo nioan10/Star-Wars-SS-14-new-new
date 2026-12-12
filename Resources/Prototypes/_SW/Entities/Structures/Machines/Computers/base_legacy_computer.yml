@@ -1,0 +1,32 @@
+- type: entity
+  parent: BaseComputer
+  id: SWBaseLegacyComputer
+  abstract: true
+  components:
+  - type: ComputerVisuals
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    stateScreen: null
+    statePanel: null
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+
+- type: entity
+  parent: SWBaseLegacyComputer
+  id: SWBaseLegacyKeyboardComputer
+  abstract: true
+  components:
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+        computerLayerKeys:
+          True: { visible: true, shader: unshaded }
+          False: { visible: true, shader: shaded }

@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Shipyard.Components;
 
-[RegisterComponent, AutoGenerateComponentPause]
+[RegisterComponent]
 public sealed partial class ShipyardVoucherComponent : Component
 {
     /// <summary>

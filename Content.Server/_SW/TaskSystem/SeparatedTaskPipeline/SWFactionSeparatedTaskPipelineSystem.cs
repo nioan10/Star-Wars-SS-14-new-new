@@ -10,11 +10,11 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.TaskSystem.SeparatedTaskPipeline;
-public sealed class SWFactionSeparatedTaskPipelineSystem : EntitySystem
+public sealed partial class SWFactionSeparatedTaskPipelineSystem : EntitySystem
 {
-    [Dependency] private readonly SWTasksGameRuleSystem _taskSystem = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly SWTimerSpeedupSystem _timerSpeedup = default!;
+    [Dependency] private SWTasksGameRuleSystem _taskSystem = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private SWTimerSpeedupSystem _timerSpeedup = default!;
 
     public override void Update(float frameTime)
     {

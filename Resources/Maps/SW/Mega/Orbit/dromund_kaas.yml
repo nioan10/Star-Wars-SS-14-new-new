@@ -21,22 +21,22 @@ tilemap:
   5: CMFloorSteelPrison
   6: CMFloorSteelShiva
   7: CMPlanetShuttleRed
-  8: FloorDarkHerringbone
-  9: FloorDarkMarble
-  10: FloorDarkMono
-  11: FloorDarkPavementVertical
+  8: SWLegacyFloorDarkHerringbone
+  9: SWLegacyFloorDarkMarble
+  10: SWLegacyFloorDarkMono
+  11: SWLegacyFloorDarkPavementVertical
   12: FloorKitchen
   13: FloorMetalDiamond
-  14: FloorOldConcrete
-  15: FloorShuttleBlack
-  16: FloorSteelDirty
-  17: FloorSteelMono
+  14: SWLegacyFloorOldConcrete
+  15: SWLegacyFloorShuttleBlack
+  16: SWLegacyFloorSteelDirty
+  17: SWLegacyFloorSteelMono
   18: FloorTechMaint
   19: FloorTechMaint2
-  20: FloorWhiteMini
-  21: FloorWhiteMono
+  20: SWLegacyFloorWhiteMini
+  21: SWLegacyFloorWhiteMono
   22: FloorWoodDark
-  23: FloorWoodLarge
+  23: SWLegacyFloorWoodLarge
   24: FloorWoodLight
   25: FloorWoodParquetDark
   26: Plating

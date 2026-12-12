@@ -147,8 +147,8 @@ tilemap:
   135: FloorBlue
   357: FloorBrassFilled
   111: FloorBrokenWood
-  15: FloorCave
-  363: FloorCaveDrought
+  15: SWLegacyFloorCave
+  363: SWLegacyFloorCaveDrought
   116: FloorConcrete
   129: FloorConcreteMono
   151: FloorConcreteSmooth
@@ -167,9 +167,9 @@ tilemap:
   65: FloorFreezer
   172: FloorGlass
   155: FloorGrassLight
-  63: FloorGrayConcrete
-  61: FloorGrayConcreteMono
-  174: FloorGrayConcreteSmooth
+  63: SWLegacyFloorGrayConcrete
+  61: SWLegacyFloorGrayConcreteMono
+  174: SWLegacyFloorGrayConcreteSmooth
   396: FloorHull
   95: FloorHullReinforced
   98: FloorKitchen
@@ -179,9 +179,9 @@ tilemap:
   13: FloorMining
   408: FloorMiningDark
   12: FloorMiningLight
-  412: FloorOldConcrete
-  41: FloorOldConcreteMono
-  170: FloorOldConcreteSmooth
+  412: SWLegacyFloorOldConcrete
+  41: SWLegacyFloorOldConcreteMono
+  170: SWLegacyFloorOldConcreteSmooth
   17: FloorPlanetDirt
   184: FloorPlastic
   173: FloorRGlass
@@ -283012,7 +283012,7 @@ entities:
           showEnts: False
           occludes: False
           ent: 6893
-    - type: NightVision
+    - type: RMCNightVision
   - uid: 6897
     components:
     - type: Transform
@@ -283052,7 +283052,7 @@ entities:
           showEnts: False
           occludes: False
           ent: 6900
-    - type: NightVision
+    - type: RMCNightVision
   - uid: 45042
     components:
     - type: Transform
@@ -340243,7 +340243,7 @@ entities:
       parent: 2
     - type: Paper
       content: >-
-        Только попробуйте еще раз забыть наши ходы! 
+        Только попробуйте еще раз забыть наши ходы!
 
 
         Мина на входе БЕЗОПАСНА! Поставили ее туда что бы любопытные глаза не лезли.
@@ -343655,7 +343655,7 @@ entities:
       parent: 2
     - type: Paper
       content: >
-        Неплохое место прямо за заваленным тоннелем, половина зданий тут тоже завалено, сюда имперцы и не суются, а вот нам самое то. 
+        Неплохое место прямо за заваленным тоннелем, половина зданий тут тоже завалено, сюда имперцы и не суются, а вот нам самое то.
 - proto: SWYellowDatapadTrash
   entities:
   - uid: 55229
@@ -344065,10 +344065,10 @@ entities:
         Отчет SIS о проэкте "Крысиные тропы"
 
 
-        Работа выполнена успешно. Мы изменили течение реки, и теперь перебраться через поток не представляется возможным. Альтернативные тоннели успешно введены в эксплуатацию. 
+        Работа выполнена успешно. Мы изменили течение реки, и теперь перебраться через поток не представляется возможным. Альтернативные тоннели успешно введены в эксплуатацию.
 
 
-        1) Первый Южный тоннель. Вход: На юге пляжа под скалой. Выход: Пещера на пляже. 
+        1) Первый Южный тоннель. Вход: На юге пляжа под скалой. Выход: Пещера на пляже.
 
 
         2) Второй Южный тоннель. Вход: Напротив пред последнего святильника перед второй дверью первого Южного тоннеля. Выход: Дорога в центр Фарнелл
@@ -344104,7 +344104,7 @@ entities:
       content: >-
         Распоряжение коменданта гарнизона:
 
-        Уничтожить подкоп в нижней части города. 
+        Уничтожить подкоп в нижней части города.
 
         Срок исполнение 10 часов.
   - uid: 55261

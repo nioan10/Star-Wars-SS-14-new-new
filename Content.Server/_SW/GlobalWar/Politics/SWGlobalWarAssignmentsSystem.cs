@@ -22,13 +22,13 @@ namespace Content.Server._SW.GlobalWar.Politics;
 /// <summary>Authoritative offices and permissions; ID cards and starting job history are never credentials.</summary>
 public sealed partial class SWGlobalWarAssignmentsSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarIdentitySystem _identity = default!;
-    [Dependency] private readonly SWGlobalWarSpawnSystem _spawn = default!;
-    [Dependency] private readonly StationJobsSystem _jobs = default!;
-    [Dependency] private readonly SharedMindSystem _minds = default!;
-    [Dependency] private readonly MobStateSystem _mobs = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarIdentitySystem _identity = default!;
+    [Dependency] private SWGlobalWarSpawnSystem _spawn = default!;
+    [Dependency] private ServerStationJobsSystem _jobs = default!;
+    [Dependency] private SharedMindSystem _minds = default!;
+    [Dependency] private MobStateSystem _mobs = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     public override void Initialize()
     {

@@ -4,9 +4,9 @@ using System;
 
 namespace Content.Server._SW;
 
-public sealed class SWLightningSparksSystem : EntitySystem
+public sealed partial class SWLightningSparksSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const float SparkSpawnInterval = 0.2f;
 

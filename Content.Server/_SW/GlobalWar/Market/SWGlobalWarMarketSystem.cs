@@ -12,14 +12,14 @@ namespace Content.Server._SW.GlobalWar.Market;
 /// <summary>Owns planetary markets and their virtual freight simulation for the active GlobalWarGamerule.</summary>
 public sealed partial class SWGlobalWarMarketSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _globalWarGamerule = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarCampaignStepSystem _campaignStep = default!;
-    [Dependency] private readonly SWGlobalWarLedgerSystem _ledger = default!;
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarIdentitySystem _identity = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _globalWarGamerule = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarCampaignStepSystem _campaignStep = default!;
+    [Dependency] private SWGlobalWarLedgerSystem _ledger = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarIdentitySystem _identity = default!;
     private bool _settling;
     private bool _ownershipCatchUp;
     private readonly Dictionary<SWGlobalWarFaction, long> _taxRemainders = new();

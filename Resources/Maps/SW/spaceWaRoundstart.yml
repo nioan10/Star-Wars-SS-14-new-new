@@ -126,16 +126,16 @@ tilemap:
   69: CMShuttleTileRasputin5
   72: CMShuttleTileRasputin8
   71: CMShuttleTileRasputin9
-  152: FloorAsteroidSand
+  152: SWLegacyFloorAsteroidSand
   138: FloorAsteroidSandUnvariantized
-  153: FloorAstroGrass
+  153: SWLegacyFloorAstroGrass
   36: FloorBlue
   151: FloorBlueCircuit
   49: FloorConcrete
   48: FloorConcreteMono
   2: FloorConcreteSmooth
-  149: FloorDark
-  150: FloorDarkMono
+  149: SWLegacyFloorDark
+  150: SWLegacyFloorDarkMono
   137: FloorGlass
   52: FloorGrayConcrete
   119: FloorGrayConcreteMono
@@ -155,15 +155,15 @@ tilemap:
   79: FloorReinforcedHardened
   30: FloorShuttleBlack
   31: FloorShuttleWhite
-  26: FloorSteel
-  148: FloorSteelDamaged
+  26: SWLegacyFloorSteel
+  148: SWLegacyFloorSteelDamaged
   39: FloorSteelLime
-  16: FloorSteelMono
+  16: SWLegacyFloorSteelMono
   68: FloorTechMaint
   7: FloorTechMaint2
-  1: FloorWhite
+  1: SWLegacyFloorWhite
   38: FloorWhiteMini
-  4: FloorWhiteMono
+  4: SWLegacyFloorWhiteMono
   24: FloorWhitePlastic
   33: FloorWood
   81: FloorWoodBlack

@@ -5,13 +5,14 @@ using Content.Server.Radio;
 using Content.Server.Power.Components;
 using Content.Shared._SW.Tutorial;
 using Content.Shared.Radio.Components;
+using Content.Shared.Radio;
 using Robust.Shared.Player;
 
 namespace Content.Server._SW.Tutorial;
 
 public sealed partial class SWTutorialSystem
 {
-    [Dependency] private readonly SWGlobalWarMarketSystem _workMarket = default!;
+    [Dependency] private SWGlobalWarMarketSystem _workMarket = default!;
 
     private void InitializePractice()
     {

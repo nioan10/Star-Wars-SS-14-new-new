@@ -7,7 +7,7 @@ namespace Content.Server._SW.GlobalWar.Politics;
 
 public sealed partial class SWGlobalWarAssignmentsSystem
 {
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
 
     /// <summary>
     /// Replaces only the current civilian appointment with an eligible ordinary soldier appointment.

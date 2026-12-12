@@ -14,8 +14,8 @@ namespace Content.Server._SW.GlobalWar;
 
 public sealed partial class SWGlobalWarTravelSystem
 {
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SharedPhysicsSystem _returnPhysics = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SharedPhysicsSystem _returnPhysics = default!;
 
     /// <summary>
     /// Prepares the ship's complete FTL clearance before undocking an idle ship or retargeting an existing flight.

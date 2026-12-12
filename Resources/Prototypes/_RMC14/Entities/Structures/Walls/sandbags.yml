@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: CMBarricadeBase
   id: CMBarricadeSandbag
   name: мешки с песком
@@ -15,8 +15,9 @@
     layers:
     - state: sandbag
     drawdepth: WallTops
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: CMSandbag
   - type: Repairable
   - type: Destructible

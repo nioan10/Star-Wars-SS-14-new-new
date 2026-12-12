@@ -11,11 +11,14 @@ using Robust.Shared.Map;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-[TestFixture]
+[TestFixture]
+
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
 public sealed class GlobalWarAccessTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoAccessTestRule => "AccessTestRule";
+
     [TestPrototypes]
     private const string Prototypes = """
 - type: swGlobalWarPlanet
@@ -58,8 +61,8 @@ public sealed class GlobalWarAccessTest
             var policy = server.System<SWGlobalWarAccessPolicySystem>();
             var political = server.System<SWGlobalWarAccessTestSystem>();
             var minds = server.System<SharedMindSystem>();
-            server.System<GameTicker>().StartGameRule("AccessTestRule", out var rule);
-            var generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation;
+            server.System<ServerGameTicker>().StartGameRule(TestProtoAccessTestRule, out var rule);
+            var generation = entities.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation;
             Assert.That(planets.TryGetPlanet("AccessTestHome", out var home), Is.True);
             Assert.That(planets.TryGetPlanet("AccessTestEnemy", out var enemy), Is.True);
             Assert.That(planets.TryGetPlanet("AccessTestRemote", out var remote), Is.True);

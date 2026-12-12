@@ -8,7 +8,7 @@ public sealed partial class SWGlobalWarShipOwnershipComponent : Component
 {
     /// <summary>Starting owner supplied by the ship prototype/map or its authoritative construction producer.</summary>
     [DataField]
-    public SWGlobalWarFaction Owner;
+    public new SWGlobalWarFaction Owner;
 
     public Guid Generation;
     public long Revision;

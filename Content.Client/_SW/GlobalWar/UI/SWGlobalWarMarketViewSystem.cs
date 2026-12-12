@@ -5,9 +5,9 @@ using Robust.Shared.Player;
 namespace Content.Client._SW.GlobalWar.UI;
 
 /// <summary>Invalidates addressed economic views when the player leaves the body or the round ends.</summary>
-public sealed class SWGlobalWarMarketViewSystem : EntitySystem
+public sealed partial class SWGlobalWarMarketViewSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private IPlayerManager _players = default!;
     public event Action? Invalidated;
     private readonly Dictionary<NetEntity, SWGlobalWarFlowDraft> _drafts = new();
 

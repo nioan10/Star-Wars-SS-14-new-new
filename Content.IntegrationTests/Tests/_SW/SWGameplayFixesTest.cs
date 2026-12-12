@@ -58,7 +58,7 @@ public sealed class SWGameplayFixesTest
 
         var server = pair.Server;
         server.CfgMan.SetCVar(CCVars.GameMap, Map);
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var task = new SWTaskPipelineInfo { TaskId = "KillCriminalTaskEmpire" };
 
         await server.WaitPost(() =>

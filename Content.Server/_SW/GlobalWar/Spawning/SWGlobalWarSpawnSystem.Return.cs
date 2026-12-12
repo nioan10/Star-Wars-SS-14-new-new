@@ -10,7 +10,7 @@ namespace Content.Server._SW.GlobalWar.Spawning;
 
 public sealed partial class SWGlobalWarSpawnSystem
 {
-    [Dependency] private readonly SWGlobalWarReceptionSystem _reception = default!;
+    [Dependency] private SWGlobalWarReceptionSystem _reception = default!;
     private readonly Dictionary<Guid, SWGlobalWarReturnPlan> _returnReservations = new();
 
     /// <summary>

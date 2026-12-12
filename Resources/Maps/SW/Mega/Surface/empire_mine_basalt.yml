@@ -22,12 +22,12 @@ tilemap:
   6: CMPlanetMarsSand
   7: FloorAsteroidSandRed
   8: FloorBasalt
-  9: FloorDarkMono
-  10: FloorGrayConcrete
+  9: SWLegacyFloorDarkMono
+  10: SWLegacyFloorGrayConcrete
   11: FloorMetalDiamond
-  12: FloorOldConcrete
-  13: FloorSteelDirty
-  14: FloorWhiteMono
+  12: SWLegacyFloorOldConcrete
+  13: SWLegacyFloorSteelDirty
+  14: SWLegacyFloorWhiteMono
   15: FloorWoodDark
   16: Plating
 entities:

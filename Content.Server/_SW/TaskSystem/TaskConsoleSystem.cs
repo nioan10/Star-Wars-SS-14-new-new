@@ -7,7 +7,7 @@ using Content.Shared._SW.Economy.Prototypes;
 using Content.Shared._SW.TaskSystem;
 using Content.Shared.Administration;
 using Content.Shared.Communications;
-using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -21,13 +21,13 @@ using System.Threading.Tasks;
 namespace Content.Server._SW.TaskSystem;
 public sealed partial class TaskConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminManager _admins = default!;
-    [Dependency] private readonly SWSharedTaskConsoleystem _sharedConsole = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SWTasksGameRuleSystem _sWTasks = default!;
-    [Dependency] private readonly SWEliminateCultTaskSystem _cultTask = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IAdminManager _admins = default!;
+    [Dependency] private SWSharedTaskConsoleystem _sharedConsole = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private SWTasksGameRuleSystem _sWTasks = default!;
+    [Dependency] private SWEliminateCultTaskSystem _cultTask = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     /// <summary>
     /// Task progress has no change event: most tasks compute it on request, so open consoles poll it.
@@ -85,7 +85,7 @@ public sealed partial class TaskConsoleSystem : EntitySystem
 
     private bool CanAdminGhostView(EntityUid user)
     {
-        return Prototype(user)?.ID == GameTicker.AdminObserverPrototypeName.Id
+        return Prototype(user)?.ID == ServerGameTicker.AdminObserverPrototypeName.Id
             && TryComp<GhostComponent>(user, out var ghost) && ghost.CanGhostInteract
             && TryComp<ActorComponent>(user, out var actor) && actor.PlayerSession.AttachedEntity == user
             && _admins.HasAdminFlag(actor.PlayerSession, AdminFlags.Admin);

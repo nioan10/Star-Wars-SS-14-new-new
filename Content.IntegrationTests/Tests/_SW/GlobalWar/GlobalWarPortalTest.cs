@@ -23,6 +23,8 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
 public sealed class GlobalWarPortalTest : MovementTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoWorldTestRule => "WorldTestRule";
+
     protected override int Tiles => 6;
 
     [TestCase("PortalRed", false, false)]
@@ -40,8 +42,8 @@ public sealed class GlobalWarPortalTest : MovementTest
         await Server.WaitAssertion(() =>
         {
             var planets = Server.System<SWGlobalWarPlanetSystem>();
-            Server.System<GameTicker>().StartGameRule("WorldTestRule", out var rule);
-            var generation = SEntMan.GetComponent<SWGlobalWarGameruleComponent>(rule).Generation;
+            Server.System<ServerGameTicker>().StartGameRule(TestProtoWorldTestRule, out var rule);
+            var generation = SEntMan.GetComponent<SWGlobalWarGameruleComponent>(rule!.Value.Owner).Generation;
             Assert.That(planets.TryGetPlanet("WorldTestHome", out var world), Is.True);
             Assert.That(planets.TryEnsureLocation(world!.Value, SWGlobalWarPlanetLocation.Surface, out var sm, out _), Is.True);
             Assert.That(planets.TryEnsureLocation(world.Value, SWGlobalWarPlanetLocation.Orbit, out var om, out _), Is.True);
@@ -53,7 +55,7 @@ public sealed class GlobalWarPortalTest : MovementTest
             PlayerCoords = SEntMan.GetNetCoordinates(new EntityCoordinates(MapData.Grid, .5f, .5f));
             TargetCoords = SEntMan.GetNetCoordinates(new EntityCoordinates(MapData.Grid, 1.5f, .5f));
             Transform.SetCoordinates(SPlayer, SEntMan.GetCoordinates(PlayerCoords));
-            var targetGrid = MapMan.CreateGridEntity(Server.Transform(orbit).MapID);
+            var targetGrid = Server.System<SharedMapSystem>().CreateGridEntity(Server.Transform(orbit).MapID);
             MapSystem.SetTiles(targetGrid.Owner, targetGrid.Comp,
                 new List<(Vector2i, Tile)> { (Vector2i.Zero, new Tile(1)), (new Vector2i(-1, 0), new Tile(1)) });
             portal = SEntMan.SpawnEntity(prototype, new EntityCoordinates(MapData.Grid, -1.5f, .5f));

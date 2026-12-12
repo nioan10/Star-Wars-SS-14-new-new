@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
@@ -36,7 +36,7 @@ public sealed class DecalPainter
         var stopwatch = new Stopwatch();
         stopwatch.Start();
 
-        decals.Sort(Comparer<DecalData>.Create((x, y) => x.Decal.ZIndex.CompareTo(y.Decal.ZIndex)));
+        decals.Sort(Comparer<DecalData>.Create(CompareDecals));
 
         if (_decalTextures.Count == 0)
         {
@@ -102,4 +102,7 @@ public sealed class DecalPainter
         // Woohoo!
         canvas.Mutate(o => o.DrawImage(image, new Point(pointX, pointY), alpha));
     }
+
+    private static int CompareDecals(DecalData x, DecalData y)
+        => DecalIndex.CompareDrawOrder(x.Index, x.Decal, y.Index, y.Decal);
 }

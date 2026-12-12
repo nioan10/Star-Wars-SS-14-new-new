@@ -14,6 +14,7 @@ public sealed partial class GlobalWarMarketFlowTest
     private static SWGlobalWarTradeDecision Allow(SWGlobalWarTradeRequest request) =>
         new(true, string.Empty, 0, 0, 0, 0, 0);
 
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     private static SWGlobalWarEconomyFlowPrototype Flow(string id, string source, string destination,
         string commodity, decimal rate, SWGlobalWarFlowRateMode mode = SWGlobalWarFlowRateMode.Fixed,
         SWGlobalWarFlowPriority priority = SWGlobalWarFlowPriority.DomesticCivilian)
@@ -28,6 +29,7 @@ public sealed partial class GlobalWarMarketFlowTest
         return definition;
     }
 
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     private static SWGlobalWarEconomyProfilePrototype Industry(bool neutral = false) => new()
     {
         HubCapacity = 50, HalfProductionBeforeThirtyMinutes = neutral,
@@ -76,6 +78,7 @@ public sealed partial class GlobalWarMarketFlowTest
 
     [TestCase(600)]
     [TestCase(40)]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void FinishedSurplusDoesNotOrderUnusedInputs(int stock)
     {
         var model = new SWGlobalWarMarketSimulation([new("S", 1), new("Fe", 1), new("C", 1)],
@@ -105,6 +108,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void ActualNeutralShipmentsReplaceLocalOutputWithoutErasingImportDemand()
     {
         SWGlobalWarMarketSimulation Run(bool blocked)
@@ -144,6 +148,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void LocalReplacementCannotEraseExportProductionDependingOnPlanetNames()
     {
         foreach (var source in new[] { "ANeutral", "ZNeutral" })
@@ -193,6 +198,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void CoveredPipelineKeepsRecipeAndMineOrdersInTheSamePlan()
     {
         var model = new SWGlobalWarMarketSimulation([new("E", 1), new("Au", 1)],
@@ -228,6 +234,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void MissingInputKeepsItsOrderWithoutSpendingOtherInputs()
     {
         var model = new SWGlobalWarMarketSimulation([new("S", 1), new("Fe", 1), new("C", 1)],
@@ -271,6 +278,7 @@ public sealed partial class GlobalWarMarketFlowTest
 
     [TestCase(false)]
     [TestCase(true)]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void ScarceHubUsesBufferThenRotatesTiesIndependentOfFlowNames(bool reversed)
     {
         var model = new SWGlobalWarMarketSimulation([new("F", 1)],
@@ -304,6 +312,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void ReturnMovesSpaceOnceAndUsesRealTimeAndSplitHubCapacity()
     {
         var model = new SWGlobalWarMarketSimulation([new("F", 1)],
@@ -378,6 +387,7 @@ public sealed partial class GlobalWarMarketFlowTest
     }
 
     [Test]
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     public void CapturedReturnRemainderGetsANewOrderWithoutRewritingThePartAlreadyInFlight()
     {
         var generation = Guid.NewGuid();

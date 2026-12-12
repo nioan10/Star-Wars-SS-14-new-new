@@ -1,3 +1,6 @@
+using Content.Shared.Shuttles.Systems;
+using Content.Shared.Spawners.EntitySystems;
+using Content.Shared.Ghost.Components;
 using System.Linq;
 using System.Numerics;
 using Content.Server._SW.GlobalWar.Identity;
@@ -18,6 +21,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Content.Shared.Station.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
@@ -30,19 +34,19 @@ namespace Content.Server._SW.GlobalWar.Spawning;
 /// <summary>Prepares campaign destinations while retaining the normal GameTicker character creation pipeline.</summary>
 public sealed partial class SWGlobalWarSpawnSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _rules = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarMapAnchorSystem _anchors = default!;
-    [Dependency] private readonly SWGlobalWarIdentitySystem _identity = default!;
-    [Dependency] private readonly StationSystem _stations = default!;
-    [Dependency] private readonly StationJobsSystem _jobs = default!;
-    [Dependency] private readonly StationSpawningSystem _spawning = default!;
-    [Dependency] private readonly SharedMindSystem _minds = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _rules = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarMapAnchorSystem _anchors = default!;
+    [Dependency] private SWGlobalWarIdentitySystem _identity = default!;
+    [Dependency] private ServerStationSystem _stations = default!;
+    [Dependency] private ServerStationJobsSystem _jobs = default!;
+    [Dependency] private StationSpawningSystem _spawning = default!;
+    [Dependency] private SharedMindSystem _minds = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Dictionary<SWGlobalWarFaction, EntityUid> _roleStations = new();
     private readonly Dictionary<Guid, SWGlobalWarSpawnPlan> _reservations = new();
@@ -63,7 +67,7 @@ public sealed partial class SWGlobalWarSpawnSystem : EntitySystem
         InitializeAdmission();
         InitializeRespawn();
         SubscribeLocalEvent<PlayerSpawningEvent>(OnSpawning,
-            before: [typeof(ContainerSpawnPointSystem), typeof(ArrivalsSystem), typeof(SpawnPointSystem)]);
+            before: [typeof(ContainerSpawnPointSystem), typeof(ServerArrivalsSystem), typeof(SpawnPointSystem)]);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<SWGlobalWarPlanetStoppedEvent>(OnStopped);

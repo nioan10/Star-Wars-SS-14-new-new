@@ -14,8 +14,9 @@
         map: [ "light" ]
   - type: InteractionOutline
   - type: Repairable
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: PointLight
     radius: 6
@@ -72,8 +73,9 @@
   - type: Transform
     anchored: true
   - type: InteractionOutline
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: PointLight
     radius: 10
@@ -108,8 +110,9 @@
   name: разбитый прожектор
   description: В наклеенной записке говорится Чтобы починить, открутите панель, выньте ломом поврежденный узел, заварите его, добавьте 2 кабеля, затем закройте панель.
   components:
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
     thresholds:

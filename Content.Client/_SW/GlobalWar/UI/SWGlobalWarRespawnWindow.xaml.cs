@@ -11,7 +11,7 @@ namespace Content.Client._SW.GlobalWar.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWGlobalWarRespawnWindow : SWGlobalWarWindow
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private SWGlobalWarRespawnStateEvent? _state;
     private int _shownSeconds = -1;

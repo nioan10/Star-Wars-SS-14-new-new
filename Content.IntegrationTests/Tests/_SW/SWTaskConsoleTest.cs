@@ -11,6 +11,8 @@ namespace Content.IntegrationTests.Tests._SW;
 [TestFixture]
 public sealed class SWTaskConsoleTest
 {
+    private static readonly global::Robust.Shared.Prototypes.EntProtoId TestProtoFactionsOnlyGamerule = "FactionsOnlyGamerule";
+
     private const string Republic = "RepublicFaction";
     private const string Mandalorian = "MandalorianFaction";
 
@@ -84,7 +86,7 @@ public sealed class SWTaskConsoleTest
         var server = pair.Server;
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var ui = server.System<UserInterfaceSystem>();
         var tasks = server.System<SWTasksGameRuleSystem>();
         var console = EntityUid.Invalid;
@@ -93,7 +95,7 @@ public sealed class SWTaskConsoleTest
 
         await server.WaitAssertion(() =>
         {
-            ticker.StartGameRule("FactionsOnlyGamerule");
+            ticker.StartGameRule(TestProtoFactionsOnlyGamerule);
             tasks.AddTask(Republic, "SWTaskBase");
 
             console = entMan.SpawnEntity("SWTaskConsoleRepublic", map.GridCoords);

@@ -3,6 +3,18 @@
   id: SWEmpireComputerComms
   name: Имперская Консоль связи
   components:
+  - type: ComputerVisuals
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    stateScreen: null
+    statePanel: null
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
   - type: CommunicationsConsole
     title: sw-comms-console-title-empire-garnison
     color: "#f0f0f0"
@@ -11,7 +23,7 @@
     sound:
       path: /Audio/_SW/Alerts/Notification.ogg
       params:
-        volume: -4 
+        volume: -4
   - type: AccessReader
     access: [[ "SWEmpireCommander" ]]
   - type: Godmode
@@ -24,10 +36,10 @@
       state: computer
     - map: ["computerLayerScreen"]
       state: reinforsments_monitor
-  
+
 
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyComputer
   id: SWArtilleryConsole
   name: Консоль артилерии
   components:

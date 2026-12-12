@@ -3,6 +3,9 @@ using System.Numerics;
 using Content.Client._SW.Loadouts;
 using Content.Client._SW.UserInterface;
 using Content.Client.Info;
+using Content.Shared.Body;
+using Content.Shared.Station.Systems;
+using Robust.Shared.Map;
 using Content.Client.Lobby;
 using Content.Client.Players.PlayTimeTracking;
 using Content.Client.UserInterface.Screens;
@@ -36,18 +39,18 @@ namespace Content.Client._SW.BattlePass;
 /// <summary>
 /// The client side of the battle pass: the lobby button, the button after F1, the window, and wearing items.
 /// </summary>
-public sealed class SWBattlePassUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
+public sealed partial class SWBattlePassUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
 {
     private static readonly Color Ice = Color.FromHex("#9BE7FF");
     private static readonly ProtoId<StartingGearPrototype> PreviewGear = "CitizenGear";
     private static readonly TimeSpan SaveDelay = TimeSpan.FromSeconds(1.5);
 
-    [Dependency] private readonly IClientPreferencesManager _prefs = default!;
-    [Dependency] private readonly JobRequirementsManager _playTime = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IStateManager _state = default!;
+    [Dependency] private IClientPreferencesManager _prefs = default!;
+    [Dependency] private JobRequirementsManager _playTime = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IStateManager _state = default!;
 
     private SWBattlePassWindow? _window;
     private Button? _lobbyButton;
@@ -321,9 +324,10 @@ public sealed class SWBattlePassUIController : UIController, IOnStateEntered<Lob
         if (SelectedProfile is not { } profile)
             return null;
 
-        var lobby = UIManager.GetUIController<LobbyUIController>();
-        var dummy = lobby.LoadProfileEntity(profile, null, false);
-        var spawning = EntityManager.System<Content.Client.Station.StationSpawningSystem>();
+        var doll = _proto.Index(profile.Species).DollPrototype;
+        var dummy = EntityManager.SpawnEntity(doll, MapCoordinates.Nullspace);
+        EntityManager.System<SharedVisualBodySystem>().ApplyProfileTo(dummy, profile);
+        var spawning = EntityManager.System<StationSpawningSystem>();
         foreach (var item in items)
         {
             if (_proto.TryIndex(item, out var loadout))

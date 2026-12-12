@@ -16,8 +16,8 @@ namespace Content.Client._SW.Lathe.SWLathe.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWLatheMenu : DefaultWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public event Action<string?, bool>? OnRecipeSelected;
 

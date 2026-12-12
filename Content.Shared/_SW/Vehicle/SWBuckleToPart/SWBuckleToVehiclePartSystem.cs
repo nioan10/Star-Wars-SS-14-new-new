@@ -10,8 +10,8 @@ using System.Threading.Tasks;
 namespace Content.Shared._SW.Vehicle.SWBuckleToPart;
 public sealed partial class SWBuckleToVehiclePartSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBuckleSystem _sharedBuckleSystem = default!;
-    [Dependency] private readonly SWVehicleSystem _vehicleSystem = default!;
+    [Dependency] private SharedBuckleSystem _sharedBuckleSystem = default!;
+    [Dependency] private SWVehicleSystem _vehicleSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

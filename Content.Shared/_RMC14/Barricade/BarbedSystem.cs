@@ -15,16 +15,16 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._RMC14.Barricade;
 
-public sealed class BarbedSystem : EntitySystem
+public sealed partial class BarbedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
-    [Dependency] private readonly SharedToolSystem _toolSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedStackSystem _stacks = default!;
+    [Dependency] private SharedToolSystem _toolSystem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private INetManager _netManager = default!;
 
     public override void Initialize()
     {
@@ -113,7 +113,7 @@ public sealed class BarbedSystem : EntitySystem
             return;
 
         var coordinates = _transform.GetMoverCoordinates(barbed);
-        EntityManager.SpawnEntity(barbed.Comp.Spawn, coordinates);
+        Spawn(barbed.Comp.Spawn, coordinates);
 
         barbed.Comp.IsBarbed = false;
         Dirty(barbed);

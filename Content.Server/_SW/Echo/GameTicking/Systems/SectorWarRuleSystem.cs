@@ -15,6 +15,7 @@ using Content.Shared._SW.TaskSystem;
 using Content.Shared.Echo.GameTicking.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
 using Content.Shared.Maps;
 using Content.Shared.Station.Components;
 using Robust.Server.Audio;
@@ -29,25 +30,22 @@ using static System.Collections.Specialized.BitVector32;
 
 namespace Content.Server.Echo.GameTicking.Systems;
 
-public sealed class SectorWarRuleSystem : GameRuleSystem<SectorWarRuleComponent>
+public sealed partial class SectorWarRuleSystem : GameRuleSystem<SectorWarRuleComponent>
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedGameTicker _sharedGameTicker = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _sWFaction = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private ServerGameTicker _sharedGameTicker = default!;
+    [Dependency] private SWFactionGameruleSystem _sWFaction = default!;
 
     public SectorWarRuleComponent? GameRuleSingleton;
 
-    protected override void AppendRoundEndText(EntityUid uid,
-        SectorWarRuleComponent component,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<SectorWarRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
-        base.AppendRoundEndText(uid, component, gameRule, ref args);
+        if (!HasComp<GameRuleComponent>(rule))
+            return;
+
+        var component = rule.Comp;
+        base.AppendRoundEndText(rule, ref args);
         if (GameRuleSingleton == null)
             return;
 
@@ -67,7 +65,7 @@ public sealed class SectorWarRuleSystem : GameRuleSystem<SectorWarRuleComponent>
     protected override void ActiveTick(EntityUid uid, SectorWarRuleComponent comp, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, comp, gameRule, frameTime);
-        
+
         if (_gameTiming.CurTime >= _sharedGameTicker.RoundStartTimeSpan
                                     + TimeSpan.FromSeconds(comp.StatesEndTimes[comp.CurState])
                                     && comp.CurState != SWSpaceWarGameState.AttackingFull) {
@@ -135,11 +133,12 @@ public sealed class SectorWarRuleSystem : GameRuleSystem<SectorWarRuleComponent>
                     colorOverride: comp.EmpireAnnouncementColor);
     }
 
-    protected override void Added(EntityUid uid,
-        SectorWarRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleAddedEvent args)
+    protected override void Added(Entity<SectorWarRuleComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
         GameRuleSingleton = component;
         var maps = new List<GameMapPrototype>();
 
@@ -180,9 +179,13 @@ public sealed class SectorWarRuleSystem : GameRuleSystem<SectorWarRuleComponent>
         //}
     }
 
-    protected override void Started(EntityUid uid, SectorWarRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<SectorWarRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Started(rule, ref args);
         var factions = _sWFaction.GetFactions();
         foreach (var (id, faction) in factions)
         {

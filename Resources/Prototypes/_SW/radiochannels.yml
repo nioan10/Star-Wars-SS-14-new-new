@@ -101,3 +101,11 @@
   frequency: 2046
   color: "#ff4500"
   longRange: true
+
+- type: radioChannel
+  id: SWRebel
+  name: sw-radio-channel-rebel
+  keycode: 'в'
+  frequency: 2047
+  color: "#7a9c6b"
+  longRange: true

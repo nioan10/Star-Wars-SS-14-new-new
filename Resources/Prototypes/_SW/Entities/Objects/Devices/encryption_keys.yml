@@ -189,3 +189,36 @@
     layers:
     - state: crypt_gray
     - state: mandalorian
+
+- type: entity
+  parent: SWEncryptionKeyBase
+  id: SWEncryptionKeyRebel
+  name: rebel encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - SWRebel
+    defaultChannel: SWRebel
+  - type: Sprite
+    sprite: _SW/Objects/Devices/rebel_encryption_keys.rsi
+    layers:
+    - state: crypt_forest
+    - state: rebel
+
+- type: entity
+  parent: SWEncryptionKeyBase
+  id: SWEncryptionKeyEmpireMaster
+  name: empire master encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - SWEmpireGarnison
+    - SWEmpireRegular
+    - SWEmpireIntelligence
+    - SWEmpireCommander
+    - SWEmpirePilots
+    defaultChannel: SWEmpireRegular
+  - type: Sprite
+    layers:
+    - state: crypt_red
+    - state: commander_empire

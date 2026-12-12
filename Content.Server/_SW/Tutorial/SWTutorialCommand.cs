@@ -9,9 +9,9 @@ namespace Content.Server._SW.Tutorial;
 /// Fallback way into and out of the tutorial, for when the lobby button is not reachable.
 /// </summary>
 [AnyCommand]
-public sealed class SWTutorialCommand : LocalizedEntityCommands
+public sealed partial class SWTutorialCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SWTutorialSystem _tutorial = default!;
+    [Dependency] private SWTutorialSystem _tutorial = default!;
 
     public override string Command => "swtutorial";
 

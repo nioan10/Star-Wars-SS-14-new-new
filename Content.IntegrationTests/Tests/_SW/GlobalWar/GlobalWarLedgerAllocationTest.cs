@@ -9,16 +9,18 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 [TestFixture]
 public sealed class GlobalWarLedgerAllocationTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoSWCampaignClockTestRule => "SWCampaignClockTestRule";
+
     [Test]
     public async Task WorkClaimsShareParentReservationAndRemainAtomicAcrossCompetingSpends()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
         var ledger = server.System<SWGlobalWarLedgerSystem>();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         await server.WaitAssertion(() =>
         {
-            Assert.That(ticker.StartGameRule("SWCampaignClockTestRule"), Is.True);
+            Assert.That(ticker.StartGameRule(TestProtoSWCampaignClockTestRule), Is.True);
             Assert.That(server.System<SWGlobalWarCampaignSystem>().TryGetCampaign(out var campaign), Is.True);
             var generation = campaign.Comp.Generation;
             var faction = SWGlobalWarFaction.Republic;
@@ -95,7 +97,7 @@ public sealed class GlobalWarLedgerAllocationTest
             Assert.That(endingLedger.Comp.Reservations, Is.Empty);
             Assert.That(endingLedger.Comp.Allocations[endingClaim].Status, Is.EqualTo(SWGlobalWarMoneyAllocationStatus.Released));
             Assert.That(endingLedger.Comp.Balances[(faction, account)], Is.EqualTo(148600));
-            Assert.That(ticker.StartGameRule("SWCampaignClockTestRule"), Is.True);
+            Assert.That(ticker.StartGameRule(TestProtoSWCampaignClockTestRule), Is.True);
             Assert.That(ledger.TryGetLedger(out var freshLedger), Is.True);
             Assert.That(freshLedger.Comp.Generation, Is.Not.EqualTo(generation));
             Assert.That(freshLedger.Comp.Allocations, Is.Empty);

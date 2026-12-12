@@ -15,12 +15,12 @@ namespace Content.Server._SW.Cosmetics;
 /// <summary>
 /// Ownership of cosmetics. It never handles money: prices and payment data are not stored anywhere.
 /// </summary>
-public sealed class SWCosmeticSystem : EntitySystem
+public sealed partial class SWCosmeticSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playTime = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private PlayTimeTrackingManager _playTime = default!;
 
     /// <summary>
     /// Grants or revokes a cosmetic, for players online or offline, and writes it to the admin log.

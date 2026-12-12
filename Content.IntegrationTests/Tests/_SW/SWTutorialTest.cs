@@ -31,7 +31,7 @@ public sealed class SWTutorialTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, InLobby = true, Dirty = true });
         var server = pair.Server;
         var entMan = server.EntMan;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var tutorial = server.System<SWTutorialSystem>();
         var maps = server.System<SharedMapSystem>();
         var mapsBefore = 0;
@@ -104,7 +104,7 @@ public sealed class SWTutorialTest
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, InLobby = true, Dirty = true });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var tutorial = server.System<SWTutorialSystem>();
 
         await pair.RunTicksSync(5);

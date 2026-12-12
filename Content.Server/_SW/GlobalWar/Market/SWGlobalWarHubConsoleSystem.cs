@@ -9,11 +9,11 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Market;
 
 /// <summary>Addressed work snapshots use a fresh subscription for each opening; window closure never cancels work.</summary>
-public sealed class SWGlobalWarHubConsoleSystem : EntitySystem
+public sealed partial class SWGlobalWarHubConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarMarketSystem _markets = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarMarketSystem _markets = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private readonly Dictionary<(EntityUid Hub, EntityUid Actor), Guid> _subscriptions = new();
     private TimeSpan _nextUpdate;
     private long _sequence;

@@ -18,15 +18,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._SW.Droids;
 
-public sealed class SWDroidModuleSystem : EntitySystem
+public sealed partial class SWDroidModuleSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedAccessSystem _access = default!;
-    [Dependency] private readonly HTNSystem _htn = default!;
-    [Dependency] private readonly NPCSteeringSystem _steering = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SWTargetingConfigTargetsSystem _targeting = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedAccessSystem _access = default!;
+    [Dependency] private HTNSystem _htn = default!;
+    [Dependency] private NPCSteeringSystem _steering = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SWTargetingConfigTargetsSystem _targeting = default!;
 
     public override void Initialize()
     {

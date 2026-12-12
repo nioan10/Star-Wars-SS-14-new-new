@@ -23,16 +23,16 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Combat;
 
 /// <summary>Rechecks campaign politics when firing and when attributed damage actually lands.</summary>
-public sealed class SWGlobalWarHostilitySystem : EntitySystem
+public sealed partial class SWGlobalWarHostilitySystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SWGlobalWarIdentitySystem _identity = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IAdminManager _admins = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SWGlobalWarIdentitySystem _identity = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IAdminManager _admins = default!;
 
     /// <summary>A blocked trigger is pulled many times a second; say why once in a while.</summary>
     private static readonly TimeSpan PeaceNoticeInterval = TimeSpan.FromSeconds(3);

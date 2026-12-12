@@ -43,7 +43,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
         var server = pair.Server;
         var client = pair.Client;
         var session = server.PlayerMan.Sessions.Single();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var oldPreset = ticker.Preset;
         var markets = server.System<SWGlobalWarMarketSystem>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
@@ -89,7 +89,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                 var planets = server.System<SWGlobalWarPlanetSystem>();
                 Assert.That(planets.TryGetPlanet("SWSpawnTestSupplySource", out var planet), Is.True);
                 Assert.That(planets.TryEnsureLocation(planet!.Value, SWGlobalWarPlanetLocation.Surface, out var map, out _), Is.True);
-                var mapGrid = server.ResolveDependency<IMapManager>().CreateGridEntity(server.EntMan.GetComponent<MapComponent>(map!.Value).MapId);
+                var mapGrid = server.System<SharedMapSystem>().CreateGridEntity(server.EntMan.GetComponent<MapComponent>(map!.Value).MapId);
                 grid = mapGrid.Owner;
                 var maps = server.System<SharedMapSystem>();
                 for (var x = -2; x <= 9; x++)

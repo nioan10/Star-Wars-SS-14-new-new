@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._SW.Droids;
 
-public sealed class SWDroidLoyaltySystem : EntitySystem
+public sealed partial class SWDroidLoyaltySystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public bool IsTargetProtected(EntityUid droid, EntityUid target)
     {

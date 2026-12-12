@@ -13,14 +13,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._SW.Lathe.MagnetPickup;
 
-public sealed class SWMagnetPickupSystem : EntitySystem
+public sealed partial class SWMagnetPickupSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly PowerChargeSystem _chargeSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
     private static readonly TimeSpan ScanDelay = TimeSpan.FromSeconds(1);
 
@@ -36,7 +34,7 @@ public sealed class SWMagnetPickupSystem : EntitySystem
 
     private void OnCollide(Entity<SWMagnetPickupComponent> ent, ref StartCollideEvent args)
     {
-        if (!_chargeSystem.IsPowered(ent, EntityManager))
+        if (!this.IsPowered(ent, EntityManager))
             return;
 
         if (args.OurFixtureId != ent.Comp.InputFixtureId)

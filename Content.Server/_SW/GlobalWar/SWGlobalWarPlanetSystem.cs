@@ -1,3 +1,4 @@
+using Content.Shared.Ghost.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -32,16 +33,16 @@ namespace Content.Server._SW.GlobalWar;
 /// <summary>
 /// Manages planets belonging to Global War.
 /// </summary>
-public sealed class SWGlobalWarPlanetSystem : EntitySystem
+public sealed partial class SWGlobalWarPlanetSystem : EntitySystem
 {
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly SWGlobalWarGameruleSystem _globalWarGamerule = default!;
-    [Dependency] private readonly MapSystem _maps = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly StationSystem _stations = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _globalWarGamerule = default!;
+    [Dependency] private MapSystem _maps = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private ServerStationSystem _stations = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static readonly TimeSpan ActivityCheckInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _nextActivityCheck;
@@ -373,7 +374,7 @@ public sealed class SWGlobalWarPlanetSystem : EntitySystem
     {
         planet = default;
         location = default;
-        if (!TryComp<TransformComponent>(uid, out var transform) ||
+        if (!TryComp(uid, out TransformComponent? transform) ||
             !TryComp<SWGlobalWarPlanetMapComponent>(transform.MapUid, out var map) ||
             !TryComp<SWGlobalWarPlanetComponent>(map.Planet, out var data) ||
             !_globalWarGamerule.TryGetGlobalWarGamerule(out var rule) || data.GlobalWarGamerule != rule.Owner)

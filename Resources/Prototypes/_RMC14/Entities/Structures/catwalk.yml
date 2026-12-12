@@ -27,8 +27,9 @@
   - type: Tag
     tags:
       - Catwalk
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
     thresholds:

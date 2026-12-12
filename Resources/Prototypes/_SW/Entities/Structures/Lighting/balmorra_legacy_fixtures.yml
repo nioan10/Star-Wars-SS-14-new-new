@@ -1,0 +1,194 @@
+# Legacy visuals for fixtures placed using the original Balmorra mapping convention.
+
+- type: entity
+  parent: AlwaysPoweredlightBlack
+  id: SWBalmorraLegacyAlwaysPoweredlightBlack
+  localizationId: ent-AlwaysPoweredlightBlack
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: AlwaysPoweredlightGreen
+  id: SWBalmorraLegacyAlwaysPoweredlightGreen
+  localizationId: ent-AlwaysPoweredlightGreen
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: AlwaysPoweredlightOrange
+  id: SWBalmorraLegacyAlwaysPoweredlightOrange
+  localizationId: ent-AlwaysPoweredlightOrange
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: AlwaysPoweredlightPink
+  id: SWBalmorraLegacyAlwaysPoweredlightPink
+  localizationId: ent-AlwaysPoweredlightPink
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: AlwaysPoweredlightRed
+  id: SWBalmorraLegacyAlwaysPoweredlightRed
+  localizationId: ent-AlwaysPoweredlightRed
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: AlwaysPoweredlightYellow
+  id: SWBalmorraLegacyAlwaysPoweredlightYellow
+  localizationId: ent-AlwaysPoweredlightYellow
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: SWBalmorraLegacyAlwaysPoweredWallLight
+  localizationId: ent-AlwaysPoweredWallLight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: Poweredlight
+  id: SWBalmorraLegacyPoweredlight
+  localizationId: ent-Poweredlight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightEmpty
+  id: SWBalmorraLegacyPoweredlightEmpty
+  localizationId: ent-PoweredlightEmpty
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightBlue
+  id: SWBalmorraLegacyPoweredlightBlue
+  localizationId: ent-PoweredlightBlue
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightCyan
+  id: SWBalmorraLegacyPoweredlightCyan
+  localizationId: ent-PoweredlightCyan
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightOrange
+  id: SWBalmorraLegacyPoweredlightOrange
+  localizationId: ent-PoweredlightOrange
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightPink
+  id: SWBalmorraLegacyPoweredlightPink
+  localizationId: ent-PoweredlightPink
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightRed
+  id: SWBalmorraLegacyPoweredlightRed
+  localizationId: ent-PoweredlightRed
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredlightSodium
+  id: SWBalmorraLegacyPoweredlightSodium
+  localizationId: ent-PoweredlightSodium
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_tube.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredDimSmallLight
+  id: SWBalmorraLegacyPoweredDimSmallLight
+  localizationId: ent-PoweredDimSmallLight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_small.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredLEDSmallLight
+  id: SWBalmorraLegacyPoweredLEDSmallLight
+  localizationId: ent-PoweredLEDSmallLight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_small.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredSmallLight
+  id: SWBalmorraLegacyPoweredSmallLight
+  localizationId: ent-PoweredSmallLight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_small.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: PoweredWarmSmallLight
+  id: SWBalmorraLegacyPoweredWarmSmallLight
+  localizationId: ent-PoweredWarmSmallLight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_small.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: SmallLight
+  id: SWBalmorraLegacySmallLight
+  localizationId: ent-SmallLight
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/light_small.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: SurveillanceCameraSecurity
+  id: SWBalmorraLegacySurveillanceCameraSecurity
+  localizationId: ent-SurveillanceCameraSecurity
+  components:
+  - type: Sprite
+    sprite: _SW/LegacyBalmorra/camera.rsi
+    offset: 0, 0
+    layers:
+    - map: [ "enum.SurveillanceCameraVisualsKey.Layer" ]
+      state: camera
+      cycle: true

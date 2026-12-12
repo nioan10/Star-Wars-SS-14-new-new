@@ -20,15 +20,15 @@ tilemap:
   4: CMFloorSteelShiva
   5: CMPlanetDesert5
   6: CMPlanetMarsSand6
-  7: FloorDarkMarble
-  8: FloorDarkMono
-  9: FloorGrayConcrete
+  7: SWLegacyFloorDarkMarble
+  8: SWLegacyFloorDarkMono
+  9: SWLegacyFloorGrayConcrete
   10: FloorMetalDiamond
-  11: FloorOldConcrete
-  12: FloorSteelDirty
+  11: SWLegacyFloorOldConcrete
+  12: SWLegacyFloorSteelDirty
   13: FloorTechMaint
-  14: FloorWhiteMono
-  15: FloorWood
+  14: SWLegacyFloorWhiteMono
+  15: SWLegacyFloorWood
   16: FloorWoodDark
   17: Plating
 entities:

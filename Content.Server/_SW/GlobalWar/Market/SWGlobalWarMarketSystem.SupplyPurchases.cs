@@ -9,8 +9,8 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly SharedTransformSystem _supplyTransforms = default!;
-    [Dependency] private readonly SharedStorageSystem _supplyStorage = default!;
+    [Dependency] private SharedTransformSystem _supplyTransforms = default!;
+    [Dependency] private SharedStorageSystem _supplyStorage = default!;
     private readonly Dictionary<Guid, SWGlobalWarSupplyPurchase> _supplyPurchases = new();
     private readonly Dictionary<Guid, SWGlobalWarSupplyAcceptance> _supplyAcceptances = new();
 

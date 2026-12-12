@@ -1,22 +1,30 @@
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWPrepareGun
   name: Прицелиться
   description: Прицелиться для ведения огня
   components:
   - type: Action
-    icon: Interface/VerbIcons/refresh.svg.192dpi.png
     useDelay: 3
-  - type: InstantAction    
+  - type: Sprite
+    layers:
+    - texture: Interface/VerbIcons/refresh.svg.192dpi.png
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
     event: !type:SWRequestPreparationEvent
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWRespawnAction
   name: Вернуться в лобби
   description: "[color=red]СТРОГО ЗАПРЕЩАЕТСЯ[/color] заходить за персонажей, которые уже были в раунде. Нарушители понесут наказание."
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: Interface/eject.png
     checkCanInteract: false
+  - type: Sprite
+    layers:
+    - texture: Interface/eject.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWRequestRespawnActionEvent

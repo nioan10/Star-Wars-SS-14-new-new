@@ -13,14 +13,13 @@
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: TemperatureProtection
-    heatingCoefficient: 0.01
-    coolingCoefficient: 0.01
+    coefficient: 0.01
   - type: Armor
     modifiers:
       coefficients:
         Slash: 0.5
         Heat: 0.5
-        Cold: 0.5 
+        Cold: 0.5
         Piercing: 0.5
   - type: GroupExamine
 

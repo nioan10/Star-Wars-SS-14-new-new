@@ -18,12 +18,12 @@ namespace Content.Server._SW.Loadouts;
 /// <summary>
 /// What a job's loadout means at spawn, beyond the items themselves.
 /// </summary>
-public sealed class SWLoadoutSpawnSystem : EntitySystem
+public sealed partial class SWLoadoutSpawnSystem : EntitySystem
 {
-    [Dependency] private readonly IDependencyCollection _dependencies = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly PricingSystem _pricing = default!;
+    [Dependency] private IDependencyCollection _dependencies = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private PricingSystem _pricing = default!;
 
     public override void Initialize()
     {
@@ -34,7 +34,7 @@ public sealed class SWLoadoutSpawnSystem : EntitySystem
 
         // Last, because these add to the price and would put back what this takes away.
         SubscribeLocalEvent<SWNoResaleComponent, PriceCalculationEvent>(OnPrice,
-            after: [typeof(ArmorSystem), typeof(BatterySystem), typeof(PredictedBatterySystem), typeof(GunSystem)]);
+            after: [typeof(ArmorSystem), typeof(BatterySystem), typeof(GunSystem)]);
     }
 
     /// <summary>

@@ -17,7 +17,7 @@ namespace Content.Client._SW.GlobalWar.UI;
 /// A small card with the liaison officer and their line, just above where the campaign's hint plate stands, in the same
 /// style. It stays clear of the chat, the status icons and an open inventory, and of the character in the middle.
 /// </summary>
-public sealed class SWGlobalWarAideUIController : UIController
+public sealed partial class SWGlobalWarAideUIController : UIController
 {
     /// <summary>
     /// Over the left edge of the hands, like the hint plate.
@@ -36,7 +36,7 @@ public sealed class SWGlobalWarAideUIController : UIController
     private static readonly Color Republic = Color.FromHex("#4FA3E8");
     private static readonly Color Empire = Color.FromHex("#D0303A");
 
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Queue<SWGlobalWarAideEvent> _waiting = new();
     private Control? _card;

@@ -1,24 +1,17 @@
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ AppearanceZabrak, BaseSpeciesMobOrganic ]
   id: BaseMobZabrak
   name: Urist McZabrak
   abstract: true
   components:
-  - type: Hunger
   - type: Icon # It will not have an icon in the adminspawn menu without this. Body parts seem fine for whatever reason.
     sprite: _SW/Mobs/Species/Chiss/parts.rsi
     state: full
-  - type: Thirst
   - type: Butcherable
     butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Zabrak
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

@@ -49,34 +49,34 @@ tilemap:
   33: CMPlanetShuttleRed
   34: CMPlanetStrata
   35: FloorAsteroidTile
-  36: FloorConcreteMono
-  37: FloorDark
-  38: FloorDarkDiagonalMini
-  39: FloorDarkHerringbone
-  40: FloorDarkMono
+  36: SWLegacyFloorConcreteMono
+  37: SWLegacyFloorDark
+  38: SWLegacyFloorDarkDiagonalMini
+  39: SWLegacyFloorDarkHerringbone
+  40: SWLegacyFloorDarkMono
   41: FloorDarkOffset
   42: FloorDarkPlastic
   43: FloorDirt
   44: FloorGrassDark
-  45: FloorGrayConcrete
-  46: FloorGrayConcreteMono
+  45: SWLegacyFloorGrayConcrete
+  46: SWLegacyFloorGrayConcreteMono
   47: FloorKitchen
   48: FloorMetalDiamond
-  49: FloorOldConcrete
+  49: SWLegacyFloorOldConcrete
   50: FloorPlanetDirt
-  51: FloorShuttleBlack
-  52: FloorSteelCheckerDark
-  53: FloorSteelCheckerLight
-  54: FloorSteelMini
-  55: FloorSteelMono
-  56: FloorWhite
-  57: FloorWhiteMarble
-  58: FloorWhiteMini
-  59: FloorWood
+  51: SWLegacyFloorShuttleBlack
+  52: SWLegacyFloorSteelCheckerDark
+  53: SWLegacyFloorSteelCheckerLight
+  54: SWLegacyFloorSteelMini
+  55: SWLegacyFloorSteelMono
+  56: SWLegacyFloorWhite
+  57: SWLegacyFloorWhiteMarble
+  58: SWLegacyFloorWhiteMini
+  59: SWLegacyFloorWood
   60: FloorWoodChessDark
   61: FloorWoodChessLight
   62: FloorWoodDark
-  63: FloorWoodLarge
+  63: SWLegacyFloorWoodLarge
   64: FloorWoodLargeDark
   65: FloorWoodLight
   66: FloorWoodParquet

@@ -108,7 +108,7 @@
   table: !type:AllSelector
     children:
     - id: SWParasitesRule
-    
+
 - type: entity
   parent: BaseGameRule
   id: SWMineCollapseGamerule
@@ -116,7 +116,7 @@
   - type: GameRule
     minPlayers: 0
   - type: SWRespawnEntitiesGamerule
-  
+
 - type: entity
   parent: BaseGameRule
   id: SWParasitesRule
@@ -138,14 +138,19 @@
   id: SWWantedSelectRule
   components:
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ SWWantedCriminal ]
-      briefing:
-        text: sw-wanted-briefing
-        color: "#cf0e0e"
-        sound: "/Audio/Misc/thief_greeting.ogg"
-      startingGear: SWWantedStartingGear
-      components:
-      - type: SWWanted
-      whitelist:
-        components: [ SWPossibleCriminal ]
+    antags:
+    - !type:FixedAntagCount
+      proto: SWWantedCriminalSpecifier
+
+- type: antagSpecifier
+  id: SWWantedCriminalSpecifier
+  prefRoles: [ SWWantedCriminal ]
+  briefing:
+    text: sw-wanted-briefing
+    color: "#cf0e0e"
+    sound: "/Audio/Misc/thief_greeting.ogg"
+  startingGear: SWWantedStartingGear
+  components:
+  - type: SWWanted
+  whitelist:
+    components: [ SWPossibleCriminal ]

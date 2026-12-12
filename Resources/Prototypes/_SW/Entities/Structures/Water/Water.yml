@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: SWFloorWaterEntity
   name: вода
   description: Как глубоко...
@@ -20,13 +20,13 @@
     layers:
       - state: shoreline_water
         shader: unshaded
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
-        reagents:
-        - ReagentId: Water
-          Quantity: 9999999
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
+      reagents:
+      - ReagentId: Water
+        Quantity: 9999999
   - type: DrainableSolution
     solution: pool
   - type: SpeedModifierContacts
@@ -58,5 +58,3 @@
     blacklist:
       tags:
         - Catwalk
-
-

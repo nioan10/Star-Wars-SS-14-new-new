@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/vgstation-coders/vgstation13/blob/e71d6c4fba5a51f99b81c295dcaec4fc2f58fb19/icons/mob/screen1.dmi | cburn and cluwne made by brainfood1183 (github). brigmed made by PuroSlavKing (Github)",
+  "copyright": "Taken from https://github.com/vgstation-coders/vgstation13/blob/e71d6c4fba5a51f99b81c295dcaec4fc2f58fb19/icons/mob/screen1.dmi | cburn and cluwne made by brainfood1183 (github). brigmed made by PuroSlavKing (Github). tramdriver by Ketufaispikinut",
   "size": {
     "x": 32,
     "y": 32
@@ -72,6 +72,12 @@
     },
     {
       "name": "doctor"
+    },
+    {
+      "name": "ertchaplain"
+    },
+    {
+      "name": "ertchaplaineva"
     },
     {
       "name": "ertengineer"
@@ -170,7 +176,7 @@
       "name": "scientist"
     },
     {
-      "name": "security_cadet" 
+      "name": "security_cadet"
     },
     {
       "name": "security_officer"
@@ -194,16 +200,19 @@
       "name": "technicalassistant"
     },
     {
+      "name": "tramdriver"
+    },
+    {
       "name": "virologist"
     },
     {
       "name": "warden"
     },
     {
-        "name": "zookeeper"
+      "name": "zookeeper"
     },
     {
-        "name": "SW_stormtrooper"
+      "name": "SW_stormtrooper"
     }
   ]
 }

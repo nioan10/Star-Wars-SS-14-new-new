@@ -13,12 +13,12 @@ namespace Content.Client._SW.Economy;
 /// Faction suffix/color come from the faction prototype (SWFactionComponent),
 /// not from code dictionaries (lead review).
 /// </summary>
-public sealed class SWFactionSpireVisualSystem : EntitySystem
+public sealed partial class SWFactionSpireVisualSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
 
     private const string NeutralSuffix = "none";
 

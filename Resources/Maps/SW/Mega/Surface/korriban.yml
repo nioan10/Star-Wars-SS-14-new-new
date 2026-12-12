@@ -20,16 +20,16 @@ tilemap:
   4: CMFloorWhiteSterile
   5: CMPlanetMarsCave
   6: FloorAsteroidSandRed
-  7: FloorDarkHerringbone
-  8: FloorDarkMono
-  9: FloorDarkPavement
-  10: FloorGrayConcreteSmooth
+  7: SWLegacyFloorDarkHerringbone
+  8: SWLegacyFloorDarkMono
+  9: SWLegacyFloorDarkPavement
+  10: SWLegacyFloorGrayConcreteSmooth
   11: FloorKitchen
   12: FloorMetalDiamond
-  13: FloorSteelDirty
-  14: FloorSteelMono
-  15: FloorWhiteMono
-  16: FloorWood
+  13: SWLegacyFloorSteelDirty
+  14: SWLegacyFloorSteelMono
+  15: SWLegacyFloorWhiteMono
+  16: SWLegacyFloorWood
   17: FloorWoodDark
   18: FloorWoodParquetDark
   19: Plating

@@ -22,18 +22,18 @@ tilemap:
   6: CMPlanetGrass1
   7: CMPlanetRunedSandstone
   8: FloorAsteroidTile
-  9: FloorDarkMono
-  10: FloorGrayConcrete
-  11: FloorGrayConcreteMono
+  9: SWLegacyFloorDarkMono
+  10: SWLegacyFloorGrayConcrete
+  11: SWLegacyFloorGrayConcreteMono
   12: FloorKitchen
   13: FloorMetalDiamond
-  14: FloorMowedAstroGrass
-  15: FloorOldConcrete
-  16: FloorSteelDirty
-  17: FloorWhiteMarble
-  18: FloorWhiteMini
-  19: FloorWood
-  20: FloorWoodLarge
+  14: SWLegacyFloorMowedAstroGrass
+  15: SWLegacyFloorOldConcrete
+  16: SWLegacyFloorSteelDirty
+  17: SWLegacyFloorWhiteMarble
+  18: SWLegacyFloorWhiteMini
+  19: SWLegacyFloorWood
+  20: SWLegacyFloorWoodLarge
   21: FloorWoodLight
   22: FloorWoodParquet
   23: FloorWoodParquetLight

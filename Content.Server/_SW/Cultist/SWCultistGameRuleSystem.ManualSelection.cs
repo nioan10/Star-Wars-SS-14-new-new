@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.Server._SW.ModularSaber;
 using Content.Server.Antag;
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
@@ -10,7 +12,6 @@ using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Body.Events;
 using Content.Shared.GameTicking;
-using static Content.Shared.GameTicking.SharedGameTicker;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Hands.Components;
@@ -39,6 +40,8 @@ namespace Content.Server._SW.Cultist;
 
 public sealed partial class SWCultistGameRuleSystem
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<Content.Shared.Antag.AntagSpecifierPrototype> CultSpecifierManual = "SWCultistSpecifier";
+
     public bool TryStartManual(IReadOnlyList<ICommonSession> players, EntityUid target, bool itemObjective, out string error)
     {
         if (!TryPrepareManual(players, target, itemObjective, out var ruleUid, out var rule, out var chosen,
@@ -49,16 +52,15 @@ public sealed partial class SWCultistGameRuleSystem
         try
         {
             if (!TryComp<AntagSelectionComponent>(template, out var selection) ||
-                !_antags.TryGetNextAvailableDefinition((template, selection), out var definition,
-                _players.Sessions.Count(session => TryPlayer(session, out _, out _, out _))))
+                !ProtoMan.TryIndex<AntagSpecifierPrototype>(CultSpecifierManual, out var definition))
             {
                 error = Loc.GetString("sw-cultist-test-selection-unavailable");
                 return false;
             }
             foreach (var candidate in chosen)
             {
-                if (!_antags.IsSessionValid((template, selection), candidate.Session, definition.Value) ||
-                    !_antags.IsEntityValid(candidate.Body, definition.Value))
+                if (!_antags.IsSessionValid(candidate.Session, (template, selection), definition) ||
+                    !_antags.IsEntityValid(candidate.Body, definition))
                 {
                     error = Loc.GetString("sw-cultist-test-not-allowed", ("player", candidate.Session.Name));
                     return false;
@@ -74,7 +76,7 @@ public sealed partial class SWCultistGameRuleSystem
             _objectiveTargets.RegisterSeed(plan.Seed!);
             rule.ManualPlan = plan;
             rule.SelectionDone = true;
-            var assignedAll = AssignManualCandidates(rule, plan, chosen, template, selection, definition.Value, previousSelectionDone, out var refused);
+            var assignedAll = AssignManualCandidates(rule, plan, chosen, template, selection, definition, previousSelectionDone, out var refused);
             return FinishManualAssignment(ruleUid, rule, plan, previousSelectionDone, assignedAll, refused, out error);
         }
         finally
@@ -105,7 +107,7 @@ public sealed partial class SWCultistGameRuleSystem
 
     private bool AssignManualCandidates(SWCultistGameRuleComponent rule, SWCultistManualPlan plan,
         List<(ICommonSession Session, EntityUid Body, EntityUid Mind)> chosen, EntityUid template,
-        AntagSelectionComponent selection, AntagSelectionDefinition definition, bool previousSelectionDone, out bool refused)
+        AntagSelectionComponent selection, AntagSpecifierPrototype definition, bool previousSelectionDone, out bool refused)
     {
         refused = false;
         foreach (var candidate in chosen)
@@ -140,14 +142,14 @@ public sealed partial class SWCultistGameRuleSystem
                     continue;
                 }
                 // MakeAntag can return early without an entity even when TryMakeAntag returns true.
-                refused = !_antags.IsSessionAssigned((template, selection), candidate.Session);
+                refused = !_antags.IsAssignedAntag((template, selection), definition.ID, candidate.Session);
                 return false;
             }
             finally
             {
                 // The selection marker is set before any antagonist mutations. Without it,
                 // no assignment needs recovery, including when the call throws before selection.
-                if (!_antags.IsSessionAssigned((template, selection), candidate.Session) && plan.Unresolved.Remove(pending))
+                if (!_antags.IsAssignedAntag((template, selection), definition.ID, candidate.Session) && plan.Unresolved.Remove(pending))
                 {
                     plan.Uncertain = plan.Unresolved.Count != 0;
                     if (rule.Members.Count == 0 && !plan.Uncertain)
@@ -179,7 +181,7 @@ public sealed partial class SWCultistGameRuleSystem
         }
 
         var query = QueryActiveRules();
-        if (!query.MoveNext(out ruleUid, out _, out var activeRule, out _) ||
+        if (!query.MoveNext(out ruleUid, out var activeRule, out _, out _) ||
             query.MoveNext(out _, out _, out _, out _))
         {
             error = Loc.GetString("sw-cultist-test-rule-unavailable");
@@ -258,7 +260,7 @@ public sealed partial class SWCultistGameRuleSystem
             return null;
         foreach (var role in mind.MindRoleContainer.ContainedEntities)
         {
-            if (!TerminatingOrDeleted(role) && TryComp<MetaDataComponent>(role, out var meta) &&
+            if (!TerminatingOrDeleted(role) && TryComp(role, out MetaDataComponent? meta) &&
                 meta.EntityPrototype?.ID == rule.MindRole.Id)
                 return true;
         }

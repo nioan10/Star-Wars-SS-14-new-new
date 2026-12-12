@@ -3,13 +3,12 @@
   id: SWBarrelRadioactiveWaste
   suffix: SW
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 100000
-        reagents:
-        - ReagentId: SWRadioactiveWaste
-          Quantity: 100000
+  - type: Solution
+    solution:
+      maxVol: 100000
+      reagents:
+      - ReagentId: SWRadioactiveWaste
+        Quantity: 100000
   - type: RadiationSource
     intensity: 5.0
     slope: 0.5
@@ -23,10 +22,8 @@
     totalIntensity: 120 # about a ~4 tile radius
     canCreateVacuum: false
   - type: Temperature
-    currentTemperature: 200 #start with temperature below threshold
-    atmosTemperatureTransferEfficiency: 0.1
-    damageCap: 0 #disable damage
-    coldDamageThreshold: 0
+    temperature: 200 # start below the trigger threshold
+    thermalConductivity: 100 # approximates the old 0.1 air transfer at standard pressure
   - type: ApcPowerReceiver
     needsPower: false
   - type: GasThermoMachine
@@ -55,4 +52,3 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-

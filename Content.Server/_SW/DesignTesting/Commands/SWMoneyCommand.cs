@@ -14,11 +14,11 @@ namespace Content.Server._SW.DesignTesting.Commands;
 /// A negative amount takes money away.
 /// </summary>
 [AdminCommand(AdminFlags.Round)]
-public sealed class SWMoneyCommand : LocalizedEntityCommands
+public sealed partial class SWMoneyCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SWFactionGameruleSystem _factions = default!;
-    [Dependency] private readonly SWBankSystem _bank = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SWFactionGameruleSystem _factions = default!;
+    [Dependency] private SWBankSystem _bank = default!;
 
     public override string Command => "swmoney";
 

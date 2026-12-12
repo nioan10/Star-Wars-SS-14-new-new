@@ -32,19 +32,19 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Combat;
 
 /// <summary>Leased battery control. Aiming never bypasses the existing ammunition and physical damage pipeline.</summary>
-public sealed class SWGlobalWarGunnerySystem : EntitySystem
+public sealed partial class SWGlobalWarGunnerySystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarCampaignSystem _campaign = default!;
-    [Dependency] private readonly SWGlobalWarAssignmentsSystem _assignments = default!;
-    [Dependency] private readonly SWGlobalWarShipOwnershipSystem _ownership = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarPoliticsSystem _politics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly GunSystem _guns = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarCampaignSystem _campaign = default!;
+    [Dependency] private SWGlobalWarAssignmentsSystem _assignments = default!;
+    [Dependency] private SWGlobalWarShipOwnershipSystem _ownership = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarPoliticsSystem _politics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private GunSystem _guns = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private readonly Dictionary<(EntityUid Console, EntityUid Actor), Guid> _subscriptions = new();
     private TimeSpan _nextView;
     private TimeSpan _nextMountScan;
@@ -292,7 +292,7 @@ public sealed class SWGlobalWarGunnerySystem : EntitySystem
                 _remoteShooter = mount.Operator;
                 try
                 {
-                    _guns.AttemptShoot(mount.Operator!.Value, gun, weapon,
+                    _guns.AttemptShoot(mount.Operator!.Value, (gun, weapon),
                         new EntityCoordinates(mount.AimMap!.Value, mount.Aim));
                 }
                 finally

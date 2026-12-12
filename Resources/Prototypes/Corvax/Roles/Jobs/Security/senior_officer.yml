@@ -16,11 +16,9 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 60h
-  weight: 9
   startingGear: SeniorOfficerGear
   icon: "JobIconSeniorOfficer"
   supervisors: job-supervisors-hos
-  canBeAntag: false
   access:
   - Security
   - Brig

@@ -1,11 +1,10 @@
-﻿using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._SW.Reinforcements.Components;
 
 [RegisterComponent]
 public sealed partial class ReinforcementsComponent : Component
 {
-    [DataField("roles", customTypeSerializer: typeof(PrototypeIdHashSetSerializer<EntityPrototype>))]
-    public HashSet<string> Channels;
+    [DataField("roles")]
+    public HashSet<EntProtoId> Channels = new();
 }

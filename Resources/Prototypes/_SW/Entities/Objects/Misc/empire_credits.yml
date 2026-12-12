@@ -137,3 +137,14 @@
     state: cash_1000
   - type: Stack
     count: 2500
+
+- type: entity
+  parent: SWEmpireCredits
+  id: SWEmpireCredits10000
+  suffix: 10000
+  components:
+  - type: Icon
+    sprite: _SW/Economy/empire_cash.rsi
+    state: cash_1000
+  - type: Stack
+    count: 10000

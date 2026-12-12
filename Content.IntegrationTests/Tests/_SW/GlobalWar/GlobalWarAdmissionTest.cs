@@ -1,4 +1,5 @@
 #nullable enable
+using Content.Shared.Station.Components;
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server._SW.GlobalWar;
@@ -21,7 +22,8 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 
-[TestFixture]
+[TestFixture]
+
 // Client windows render text, and the client font cache is not safe for two clients at once.
 [NonParallelizable]
 public sealed class GlobalWarAdmissionTest
@@ -38,7 +40,6 @@ public sealed class GlobalWarAdmissionTest
   name: job-name-passenger
   playTimeTracker: SWAdmission{id}Tracker
   setPreference: true
-  weight: {(id == "WeightedR" ? 20 : 0)}
   startingGear: CaptainGear
   icon: JobIconCaptain
 {(id.StartsWith("Restricted", System.StringComparison.Ordinal) ? "  requirements:\n  - !type:OverallPlaytimeRequirement\n    time: 999h" : "")}
@@ -129,7 +130,7 @@ public sealed class GlobalWarAdmissionTest
         });
         var server = pair.Server;
         var player = server.PlayerMan.Sessions.Single();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var probe = server.System<SWGlobalWarSpawnFixtureSystem>();
         var prefs = server.ResolveDependency<IServerPreferencesManager>();
@@ -167,10 +168,20 @@ public sealed class GlobalWarAdmissionTest
             scenario is "stay" or "civilian" ? PreferenceUnavailableMode.StayInLobby : PreferenceUnavailableMode.SpawnAsOverflow);
         await server.WaitPost(() => prefs.SetProfile(player.UserId, 0, profile).Wait());
         var oldTimers = server.CfgMan.GetCVar(CCVars.GameRoleTimers);
+        var weights = server.ProtoMan.Index(JobWeightPrototype.Default).Weights;
+        var weightedJob = new ProtoId<JobPrototype>("SWAdmissionWeightedR");
+        var hadWeight = weights.TryGetValue(weightedJob, out var oldWeight);
         try
         {
             await server.WaitAssertion(() =>
             {
+                if (scenario == "weight")
+                {
+                    weights[weightedJob] = 20;
+                    Assert.That(server.System<ServerStationJobsSystem>().TryGetJobWeight(
+                        server.ProtoMan.Index(weightedJob), null, out var weight), Is.True);
+                    Assert.That(weight, Is.EqualTo(20));
+                }
                 Assert.That(((HumanoidCharacterProfile)prefs.GetPreferences(player.UserId).SelectedCharacter).JobPriorities,
                     Is.EquivalentTo(priorities));
                 probe.DeleteSpawnAnchors = scenario == "no-point";
@@ -181,7 +192,7 @@ public sealed class GlobalWarAdmissionTest
                         Assert.That(server.System<SWGlobalWarGameruleSystem>().TryGetGlobalWarGamerule(out var rule), Is.True);
                         var minds = server.System<SharedMindSystem>();
                         var mind = minds.CreateMind(player.UserId);
-                        Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind,
+                        Assert.That(server.System<SWGlobalWarIdentitySystem>().TryEnroll(mind.AsNullable(),
                             SWGlobalWarFaction.Republic, rule.Comp.Generation), Is.True);
                         minds.SetUserId(mind, null);
                         server.EntMan.DeleteEntity(mind.Owner);
@@ -218,6 +229,13 @@ public sealed class GlobalWarAdmissionTest
             {
                 probe.BeforeRound = null;
                 probe.DeleteSpawnAnchors = false;
+                if (scenario == "weight")
+                {
+                    if (hadWeight)
+                        weights[weightedJob] = oldWeight;
+                    else
+                        weights.Remove(weightedJob);
+                }
                 server.CfgMan.SetCVar(CCVars.GameRoleTimers, oldTimers);
                 ticker.RestartRound();
                 prefs.SetProfile(player.UserId, 0, originalProfile).Wait();
@@ -235,7 +253,7 @@ public sealed class GlobalWarAdmissionTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var prefs = server.ResolveDependency<IServerPreferencesManager>();
         await server.AddDummySessions(2);
@@ -273,7 +291,7 @@ public sealed class GlobalWarAdmissionTest
                 Assert.That(sessions.Count(p => p.AttachedEntity != null), Is.EqualTo(expected));
                 Assert.That(server.System<SWGlobalWarSpawnSystem>().TryGetRoleStation(SWGlobalWarFaction.Republic,
                     out var station), Is.True);
-                var jobs = server.System<StationJobsSystem>();
+                var jobs = server.System<ServerStationJobsSystem>();
                 var actualJob = force ? "SWSpawnTestForceRole" : "SWAdmissionCivilR";
                 Assert.That(jobs.TryGetJobSlot(station, actualJob, out var slots), Is.True);
                 Assert.That(slots, Is.Zero);
@@ -323,7 +341,7 @@ public sealed class GlobalWarAdmissionTest
         });
         var server = pair.Server;
         var player = server.PlayerMan.Sessions.Single();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var prefs = server.ResolveDependency<IServerPreferencesManager>();
         var probe = server.System<SWGlobalWarSpawnFixtureSystem>();
@@ -348,7 +366,7 @@ public sealed class GlobalWarAdmissionTest
                 ticker.StartRound();
                 Assert.That(server.System<SWGlobalWarSpawnSystem>().TryGetRoleStation(SWGlobalWarFaction.Republic,
                     out station), Is.True);
-                Assert.That(server.System<StationJobsSystem>().TryGetJobSlot(station, civilian, out var slots), Is.True);
+                Assert.That(server.System<ServerStationJobsSystem>().TryGetJobSlot(station, civilian, out var slots), Is.True);
                 originalSlots = slots!.Value;
                 if (scenario == "owner-flip")
                 {
@@ -373,7 +391,7 @@ public sealed class GlobalWarAdmissionTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(ticker.PlayersJoinedRoundNormally, Is.EqualTo(succeeds ? 1 : 0));
-                Assert.That(server.System<StationJobsSystem>().TryGetJobSlot(station, civilian, out var slots), Is.True);
+                Assert.That(server.System<ServerStationJobsSystem>().TryGetJobSlot(station, civilian, out var slots), Is.True);
                 Assert.That(slots, Is.EqualTo(originalSlots - (succeeds ? 1 : 0)));
                 if (scenario == "owner-flip")
                     Assert.That(mutated, Is.True);
@@ -385,13 +403,13 @@ public sealed class GlobalWarAdmissionTest
                 }
                 else
                 {
-                    Assert.That(server.System<StationJobsSystem>().TryGetPlayerJobs(station, player.UserId, out var assigned), Is.True);
+                    Assert.That(server.System<ServerStationJobsSystem>().TryGetPlayerJobs(station, player.UserId, out var assigned), Is.True);
                     Assert.That(assigned!.Select(j => j.Id), Is.EquivalentTo(new[] { civilian }));
                     Assert.That(server.System<SWGlobalWarIdentitySystem>().TryGetActor(player, player.AttachedEntity!.Value,
                         out _, out var faction), Is.True);
                     Assert.That(faction, Is.EqualTo(SWGlobalWarFaction.Republic));
                     foreach (var other in server.EntMan.EntityQuery<StationJobsComponent>().Where(s => s.Owner != station))
-                        Assert.That(server.System<StationJobsSystem>().TryGetPlayerJobs(other.Owner, player.UserId, out _), Is.False);
+                        Assert.That(server.System<ServerStationJobsSystem>().TryGetPlayerJobs(other.Owner, player.UserId, out _), Is.False);
                 }
             });
         }

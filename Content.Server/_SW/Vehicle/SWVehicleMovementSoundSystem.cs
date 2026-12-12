@@ -6,9 +6,9 @@ using Robust.Shared.Physics.Components;
 
 namespace Content.Server._SW.Vehicle;
 
-public sealed class SWVehicleMovementSoundSystem : EntitySystem
+public sealed partial class SWVehicleMovementSoundSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

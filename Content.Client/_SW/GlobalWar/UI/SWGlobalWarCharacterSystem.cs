@@ -18,12 +18,12 @@ using Robust.Shared.Timing;
 namespace Content.Client._SW.GlobalWar.UI;
 
 /// <summary>Attachment-scoped state survives character control recreation, but never a detach or new campaign.</summary>
-public sealed class SWGlobalWarCharacterSystem : EntitySystem
+public sealed partial class SWGlobalWarCharacterSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly CharacterInfoSystem _character = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private CharacterInfoSystem _character = default!;
     private Guid _cookie;
     private EntityUid? _body;
     private long _sequence;

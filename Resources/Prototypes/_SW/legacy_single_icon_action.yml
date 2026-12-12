@@ -1,0 +1,16 @@
+# Actions with one icon retain their icon and pressed-state highlight when toggled.
+- type: entity
+  abstract: true
+  id: SWLegacySingleIconAction
+  components:
+  - type: Action
+  - type: Sprite
+    layers:
+    - map: ["enum.ActionVisuals.Icon"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.LimitedChargesState.HasCharges:
+        enum.ActionVisuals.Icon:
+          True: { color: White }
+          False: { color: DimGray }

@@ -5,10 +5,10 @@ using Content.Shared.GameTicking;
 
 namespace Content.Server._SW.Cultist;
 
-public sealed class SWCultistRoundEndSystem : EntitySystem
+public sealed partial class SWCultistRoundEndSystem : EntitySystem
 {
-    [Dependency] private readonly SWCultistGameRuleSystem _cultists = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
+    [Dependency] private SWCultistGameRuleSystem _cultists = default!;
+    [Dependency] private GameTicker _ticker = default!;
 
     public override void Initialize()
     {
@@ -16,7 +16,7 @@ public sealed class SWCultistRoundEndSystem : EntitySystem
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText, before: [typeof(SWTasksGameRuleSystem)]);
     }
 
-    private void OnRoundEndText(RoundEndTextAppendEvent args)
+    private void OnRoundEndText(ref RoundEndTextAppendEvent args)
     {
         if (_ticker.RunLevel != GameRunLevel.PostRound)
             return;
@@ -24,7 +24,7 @@ public sealed class SWCultistRoundEndSystem : EntitySystem
         while (rules.MoveNext(out var uid, out var rule))
         {
             if (HasComp<GameRuleComponent>(uid))
-                _cultists.AppendCultistRoundEndText(uid, rule, args);
+                _cultists.AppendCultistRoundEndText(uid, rule, ref args);
         }
     }
 }

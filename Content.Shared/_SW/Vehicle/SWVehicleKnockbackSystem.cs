@@ -11,11 +11,11 @@ namespace Content.Shared._SW.Vehicle;
 /// (same guards and knockdown as SWVehicleMobCollision) and additionally flings
 /// them away from the vehicle along the collision axis.
 /// </summary>
-public sealed class SWVehicleKnockbackSystem : EntitySystem
+public sealed partial class SWVehicleKnockbackSystem : EntitySystem
 {
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
 
     public override void Initialize()
     {

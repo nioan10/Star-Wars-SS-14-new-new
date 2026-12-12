@@ -15,7 +15,6 @@ namespace Content.Client._SW.Artillery.UI
         private ArtilleryConsoleBoundUserInterface Owner { get; set; }
         private readonly CancellationTokenSource _timerCancelTokenSource = new();
 
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
 
         public ArtilleryConsoleMenu(ArtilleryConsoleBoundUserInterface owner)
         {

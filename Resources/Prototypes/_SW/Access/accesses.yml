@@ -56,7 +56,7 @@
   id: SWRepublicMedic
   name:  Республиканский медик
 
-#Нейтралы 
+#Нейтралы
 - type: accessLevel
   id: SWMandalorian
   name:  Мандалорцы
@@ -72,6 +72,7 @@
 - type: accessGroup
   id: SWAllAccess
   tags:
+  - SWFactory
   - SWEmpireMoff
   - SWEmpireCommander
   - SWEmpireBase
@@ -89,3 +90,7 @@
   - SWMandalorian
   - SWBlackSun
   - SWExchange
+
+- type: accessLevel
+  id: SWFactory
+  name: access-level-sw-factory

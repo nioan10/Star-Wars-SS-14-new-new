@@ -14,7 +14,7 @@ namespace Content.Client._SW.Economy.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWCurrencyControl : Control
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     public SWCurrencyControl(ProtoId<SWCurrencyPrototype> currency, float amount, bool useShortName)
     {
         RobustXamlLoader.Load(this);

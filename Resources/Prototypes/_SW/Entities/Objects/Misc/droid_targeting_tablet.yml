@@ -25,8 +25,9 @@
     interfaces:
       enum.SWTurretConsoleUiKey.Key:
         type: SWDroidControlDatapadBoundUserInterface
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
   - type: Destructible
     thresholds:
     - trigger:

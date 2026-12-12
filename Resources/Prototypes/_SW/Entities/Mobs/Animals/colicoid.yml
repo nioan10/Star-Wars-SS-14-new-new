@@ -3,8 +3,17 @@
   parent: SWMobParasitAggressiveAi
   id: SWMobColicoidAggressive
   components:
-  - type: Body
-    prototype: SWColicoidBody
+  - type: EntityTableContainerFill
+    containers:
+      body_organs: !type:AllSelector
+        children:
+        - id: OrganHumanBrain
+        - id: SWOrganColicoidEyes
+        - id: OrganHumanLungs
+        - id: SWOrganColicoidHeart
+        - id: SWOrganColicoidStomach
+        - id: SWOrganColicoidLiver
+        - id: OrganHumanKidneys
   - type: DamageStateVisuals
     states:
       Alive:
@@ -16,21 +25,20 @@
   - type: NpcFactionMember
     factions:
     - SWCollicoidWildNPCFaction
-  - type: Hunger
-    thresholds:
-      Overfed: 50
-      Okay: 35
-      Peckish: 20
-      Starving: 15
-      Dead: 0
-    baseDecayRate: 0.01666666666
-    starvingSlowdownModifier: 0.8
-    hungerThresholdDecayModifiers:
-      Overfed: 1.2
-      Okay: 1.0
-      Peckish: 0.8
-      Starving: 0.6
-      Dead: 0.6
+  - type: Satiation
+    satiations:
+      Hunger:
+        prototype: SWSatiationWildColicoidHunger
+      Thirst:
+        prototype: SWSatiationParasitThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.8
+      Thirst:
+        thresholds:
+          Parched: 1.0
   - type: Sprite
     drawdepth: SmallMobs
     sprite: _SW/Mobs/Animals/colicoid.rsi

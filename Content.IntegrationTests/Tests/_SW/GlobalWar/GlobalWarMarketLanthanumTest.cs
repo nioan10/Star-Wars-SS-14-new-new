@@ -16,6 +16,7 @@ public sealed class GlobalWarMarketLanthanumTest
     private const SWGlobalWarFaction Empire = SWGlobalWarFaction.Empire;
     private static int Q(decimal value) => SWGlobalWarMarketUnits.FromUnits(value);
 
+    [global::System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "RA0039", Justification = "Synthetic, never registered; exercising calculation with scenario-specific data.")]
     private static SWGlobalWarMarketSimulation Model(decimal industryStock = 0)
     {
         SWGlobalWarMarketDefinition World(string id, SWGlobalWarSectorKind kind, decimal electronics = 0,

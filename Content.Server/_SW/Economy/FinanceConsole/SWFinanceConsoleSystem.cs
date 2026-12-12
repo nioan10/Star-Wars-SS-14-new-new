@@ -18,11 +18,11 @@ using System.Text;
 using System.Threading.Tasks;
 namespace Content.Server._SW.Economy.FinanceConsole;
 
-public sealed class SWFinanceConsoleSystem : EntitySystem
+public sealed partial class SWFinanceConsoleSystem : EntitySystem
 {
-    [Dependency] SWFactionGameruleSystem _faction = default!;    
+    [Dependency] SWFactionGameruleSystem _faction = default!;
     [Dependency] SWSharedBankSystem _bankSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] SWBasePayableConsoleSystem _swPayable = default!;
 
     public override void Initialize()

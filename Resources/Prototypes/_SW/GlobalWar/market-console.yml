@@ -1,9 +1,11 @@
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyKeyboardComputer
   id: SWGlobalWarMarketConsole
   name: planetary market console
   description: A HoloNet atlas of planetary inventories, demand and automatic freight.
   components:
+  - type: ComputerVisuals
+    statePanel: generic_panel_open
   - type: SWGlobalWarMarketConsole
   - type: ActivatableUI
     key: enum.SWGlobalWarMarketConsoleUiKey.Key

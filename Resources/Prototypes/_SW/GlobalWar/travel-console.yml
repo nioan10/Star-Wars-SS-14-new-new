@@ -1,9 +1,11 @@
 - type: entity
-  parent: BaseComputer
+  parent: SWBaseLegacyKeyboardComputer
   id: SWGlobalWarTravelConsole
   name: interplanetary navigation console
   description: Plots hyperspace routes between Global War orbital stations.
   components:
+  - type: ComputerVisuals
+    statePanel: generic_panel_open
   - type: SWGlobalWarTravelConsole
   - type: ActivatableUI
     key: enum.SWGlobalWarTravelConsoleUiKey.Key

@@ -18,17 +18,17 @@ tilemap:
   2: CMFloorSteelPlanet
   3: CMPlanetMarsSand
   4: FloorAsteroidIronsand
-  5: FloorAsteroidIronsandBorderless
-  6: FloorCaveDrought
-  7: FloorDark
-  8: FloorDarkHerringbone
-  9: FloorDarkMono
+  5: SWLegacyFloorAsteroidIronsandBorderless
+  6: SWLegacyFloorCaveDrought
+  7: SWLegacyFloorDark
+  8: SWLegacyFloorDarkHerringbone
+  9: SWLegacyFloorDarkMono
   10: FloorKitchen
   11: FloorMetalDiamond
-  12: FloorOldConcrete
-  13: FloorSteelDirty
-  14: FloorWhiteMini
-  15: FloorWoodLarge
+  12: SWLegacyFloorOldConcrete
+  13: SWLegacyFloorSteelDirty
+  14: SWLegacyFloorWhiteMini
+  15: SWLegacyFloorWoodLarge
   16: FloorWoodParquetDark
   17: Plating
 entities:

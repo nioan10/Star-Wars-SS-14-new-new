@@ -242,7 +242,7 @@
   - type: Sprite
     layers:
     - state: green
- 
+
 - type: entity
   id: SWSpawnPointRepublicPilot
   parent: SpawnPointJobBase
@@ -290,7 +290,7 @@
   - type: Sprite
     layers:
     - state: green
-  
+
 - type: entity
   id: SWSpawnPointSithLJ
   parent: SpawnPointJobBase
@@ -446,6 +446,18 @@
   components:
   - type: SpawnPoint
     job_id: SWNeutralBartender
+    spawn_type: LateJoinByJob
+  - type: Sprite
+    layers:
+    - state: green
+
+- type: entity
+  id: SWSpawnPointFactoryWorkerLJ
+  parent: SpawnPointJobBase
+  name: factory worker spawn point
+  components:
+  - type: SpawnPoint
+    job_id: SWFactoryWorker
     spawn_type: LateJoinByJob
   - type: Sprite
     layers:

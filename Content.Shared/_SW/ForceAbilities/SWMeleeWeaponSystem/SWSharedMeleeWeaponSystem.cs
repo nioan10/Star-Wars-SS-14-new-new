@@ -14,7 +14,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._SW.ForceAbilities.SWMeleeWeaponSystem;
 
-public abstract class SWSharedMeleeWeaponSystem : EntitySystem
+public abstract partial class SWSharedMeleeWeaponSystem : EntitySystem
 {
     private const string HitBlockedPopup = "sw-weapon-block-hit-blocked";
     private const string LowerBlockPopup = "sw-weapon-block-lower";
@@ -23,11 +23,11 @@ public abstract class SWSharedMeleeWeaponSystem : EntitySystem
     private const string RaiseBlockPopup = "sw-weapon-block-raise";
     private static readonly ProtoId<TagPrototype> LightsaberTag = "SWEnergySwordTag";
 
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] protected readonly SharedPopupSystem PopupSystem = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] protected SharedPopupSystem PopupSystem = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private TagSystem _tag = default!;
 
     public override void Initialize()
     {

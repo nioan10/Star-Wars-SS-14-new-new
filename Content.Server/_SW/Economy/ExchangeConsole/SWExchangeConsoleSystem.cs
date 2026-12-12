@@ -12,11 +12,11 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Content.Server._SW.Economy.ExchangeConsole;
-public sealed class SWExchangeConsoleSystem : EntitySystem
+public sealed partial class SWExchangeConsoleSystem : EntitySystem
 {
     [Dependency] SWBasePayableConsoleSystem _swPayable = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SWSharedBankSystem _bankSystem = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private SWSharedBankSystem _bankSystem = default!;
 
     public override void Initialize()
     {

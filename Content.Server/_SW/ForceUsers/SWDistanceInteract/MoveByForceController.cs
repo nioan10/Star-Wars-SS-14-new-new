@@ -34,11 +34,11 @@ namespace Content.Server._SW.Force;
 
 public sealed partial class MoveByForceController : VirtualController
 {
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly ExamineSystem _examineSystem = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private SharedPhysicsSystem _physicsSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private ExamineSystem _examineSystem = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -213,9 +213,10 @@ public sealed partial class MoveByForceController : VirtualController
         }
 
         //Check if entity is mob. Alive mobs cant be moved by force.
-        if (TryComp<MobThresholdsComponent>(obj, out var tComp))
+        if (HasComp<MobThresholdsComponent>(obj))
         {
-            if (tComp.CurrentThresholdState == MobState.Alive || tComp.CurrentThresholdState == MobState.Invalid)
+            if (!TryComp<MobStateComponent>(obj, out var mobState) ||
+                mobState.CurrentState == MobState.Alive || mobState.CurrentState == MobState.Invalid)
             {
                 return false;
             }

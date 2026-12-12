@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: SWStorageBoxBase
   name: ящик
   description: Нужен для хранения предметов
@@ -48,8 +48,9 @@
     layers:
     - state: box1
       map: ["random"]
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: Wood
   - type: Destructible
     thresholds:
@@ -84,8 +85,9 @@
   - type: Storage
     grid:
     - 0,0,7,7
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
     thresholds:
@@ -160,8 +162,9 @@
     layers:
     - state: box1
       map: ["random"]
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
     thresholds:
@@ -220,4 +223,3 @@
       - random:
           box1: ""
           box2: ""
-

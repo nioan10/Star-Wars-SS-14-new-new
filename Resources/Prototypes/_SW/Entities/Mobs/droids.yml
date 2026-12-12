@@ -32,8 +32,9 @@
     trackAllDamage: true
     damageOverlay:
       sprite: _SW/Mobs/Droids/droid.rsi
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Repairable
     doAfterDelay: 8
@@ -244,8 +245,9 @@
     sprite: _SW/Mobs/Droids/droid.rsi
     layers:
     - state: broken
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
     thresholds:
@@ -279,91 +281,103 @@
 
 - type: entity
   id: ActionSWDroidTakeCommand
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Take command
   description: Assume command of a nearby allied droid.
   components:
   - type: Action
     useDelay: 1
-    icon:
-      sprite: _SW/Mobs/Droids/droid.rsi
-      state: base
+  - type: Sprite
+    sprite: _SW/Mobs/Droids/droid.rsi
+    layers:
+    - state: base
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWDroidTakeCommandActionEvent
 
 - type: entity
   id: ActionSWDroidRelinquishCommand
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Relinquish command
   description: Release command of a nearby controlled droid.
   components:
   - type: Action
     useDelay: 1
-    icon:
-      sprite: _SW/Interface/Actions/droid_commands.rsi
-      state: dismiss
+  - type: Sprite
+    sprite: _SW/Interface/Actions/droid_commands.rsi
+    layers:
+    - state: dismiss
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWDroidRelinquishCommandActionEvent
 
 - type: entity
   id: ActionSWDroidCommandMenu
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Droid commands
   description: Open the command wheel for controlled droids.
   components:
   - type: Action
     useDelay: 0.5
     clientExclusive: true
-    icon:
-      sprite: _SW/Mobs/Droids/droid.rsi
-      state: base
+  - type: Sprite
+    sprite: _SW/Mobs/Droids/droid.rsi
+    layers:
+    - state: base
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWDroidOpenCommandMenuActionEvent
 
 - type: entity
   id: ActionSWDroidOrderFollow
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Follow
   description: Ordered droids follow you.
   components:
   - type: Action
     useDelay: 0.5
     autoPopulate: false
-    icon:
-      sprite: _SW/Interface/Actions/droid_commands.rsi
-      state: follow
+  - type: Sprite
+    sprite: _SW/Interface/Actions/droid_commands.rsi
+    layers:
+    - state: follow
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWDroidOrderActionEvent
       type: Follow
 
 - type: entity
   id: ActionSWDroidOrderStay
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Stay
   description: Ordered droids hold position.
   components:
   - type: Action
     useDelay: 0.5
     autoPopulate: false
-    icon:
-      sprite: _SW/Interface/Actions/droid_commands.rsi
-      state: stay
+  - type: Sprite
+    sprite: _SW/Interface/Actions/droid_commands.rsi
+    layers:
+    - state: stay
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWDroidOrderActionEvent
       type: Stay
 
 - type: entity
   id: ActionSWDroidOrderGoTo
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Go!
   description: Ordered droids move to the selected point and hold there.
   components:
   - type: Action
     useDelay: 0.5
     autoPopulate: false
-    icon:
-      sprite: _SW/Interface/Actions/droid_commands.rsi
-      state: go-to
+  - type: Sprite
+    sprite: _SW/Interface/Actions/droid_commands.rsi
+    layers:
+    - state: go-to
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 30
@@ -372,16 +386,18 @@
 
 - type: entity
   id: ActionSWDroidOrderAttack
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Fire!
   description: Ordered droids fire at the selected target.
   components:
   - type: Action
     useDelay: 0.5
     autoPopulate: false
-    icon:
-      sprite: _SW/Interface/Actions/droid_commands.rsi
-      state: attack
+  - type: Sprite
+    sprite: _SW/Interface/Actions/droid_commands.rsi
+    layers:
+    - state: attack
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 100
@@ -391,16 +407,18 @@
 
 - type: entity
   id: ActionSWDroidOrderDismiss
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   name: Dismiss!
   description: Ordered droids stop executing their current order.
   components:
   - type: Action
     useDelay: 0.5
     autoPopulate: false
-    icon:
-      sprite: _SW/Interface/Actions/droid_commands.rsi
-      state: dismiss
+  - type: Sprite
+    sprite: _SW/Interface/Actions/droid_commands.rsi
+    layers:
+    - state: dismiss
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWDroidOrderActionEvent
       type: Dismiss

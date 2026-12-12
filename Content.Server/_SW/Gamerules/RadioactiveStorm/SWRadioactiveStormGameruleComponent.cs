@@ -20,7 +20,7 @@ public sealed partial class SWRadioactiveStormGameruleComponent : Component
     public LocId EndAnnouncementId = "sw-radioactive-storm-end";
 
     [DataField]
-    public ProtoId<WeatherPrototype> WeatherId = "Fallout";
+    public EntProtoId WeatherId = "WeatherFallout";
 
     [DataField]
     public DamageSpecifier Damage = default!;

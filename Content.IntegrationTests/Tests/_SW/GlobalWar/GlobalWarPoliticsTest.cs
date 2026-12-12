@@ -1,3 +1,5 @@
+#nullable enable annotations
+using Content.Shared.Station.Systems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,6 +46,10 @@ namespace Content.IntegrationTests.Tests._SW.GlobalWar;
 [NonParallelizable]
 public sealed class GlobalWarPoliticsTest
 {
+    private static global::Robust.Shared.Prototypes.EntProtoId TestProtoSWPoliticsTestRule => "SWPoliticsTestRule";
+    private static global::Robust.Shared.Prototypes.ProtoId<JobPrototype> TestProtoSWPoliticsTestLogistics => "SWPoliticsTestLogistics";
+    private static global::Robust.Shared.Prototypes.ProtoId<JobPrototype> TestProtoSWPoliticsTestIndustry => "SWPoliticsTestIndustry";
+
     [TestPrototypes]
     private const string Prototypes = """
 - type: job
@@ -199,7 +205,7 @@ public sealed class GlobalWarPoliticsTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var preset = ticker.Preset;
         var registry = server.System<SWGlobalWarAssignmentsSystem>();
         var ledger = server.System<SWGlobalWarLedgerSystem>();
@@ -241,7 +247,7 @@ public sealed class GlobalWarPoliticsTest
             Assert.That(current.Comp.Reservations, Is.Empty);
             probe.BeforeValidation = null;
             probe.ThrowDuringSpawn = false;
-            Assert.That(ticker.StartGameRule("SWPoliticsTestRule"), Is.True);
+            Assert.That(ticker.StartGameRule(TestProtoSWPoliticsTestRule), Is.True);
             Assert.That(registry.TryGetRegistry(out var next), Is.True);
             Assert.That(next.Comp.Generation, Is.Not.EqualTo(oldGeneration));
             Assert.That(registry.TryReserveEntry(next.Comp.Generation, new NetUserId(Guid.NewGuid()),
@@ -285,11 +291,11 @@ public sealed class GlobalWarPoliticsTest
             DummyTicker = false, Connected = true, InLobby = true, Dirty = true,
         });
         var server = pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var originalPreset = ticker.Preset;
         var registry = server.System<SWGlobalWarAssignmentsSystem>();
         var ledger = server.System<SWGlobalWarLedgerSystem>();
-        var jobs = server.System<StationJobsSystem>();
+        var jobs = server.System<ServerStationJobsSystem>();
         var spawn = server.System<SWGlobalWarSpawnSystem>();
         var entities = server.EntMan;
         var networkUser = server.PlayerMan.Sessions.Single().UserId;
@@ -907,21 +913,21 @@ public sealed class GlobalWarPoliticsTest
             void Access()
             {
                 var bans = server.ResolveDependency<IBanManager>();
-                var cache = (Dictionary<ICommonSession, List<ServerRoleBanDef>>) typeof(BanManager)
+                var cache = (Dictionary<ICommonSession, List<BanDef>>) typeof(BanManager)
                     .GetField("_cachedRoleBans", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(bans)!;
                 var originals = sessions.ToDictionary(s => s, s => cache[s].ToList());
                 var prefs = server.ResolveDependency<IServerPreferencesManager>();
                 var originalProfile = (HumanoidCharacterProfile)prefs.GetPreferences(sessions[1].UserId).SelectedCharacter;
-                var logistics = server.ProtoMan.Index<JobPrototype>("SWPoliticsTestLogistics");
-                var industry = server.ProtoMan.Index<JobPrototype>("SWPoliticsTestIndustry");
+                var logistics = server.ProtoMan.Index<JobPrototype>(TestProtoSWPoliticsTestLogistics);
+                var industry = server.ProtoMan.Index<JobPrototype>(TestProtoSWPoliticsTestIndustry);
                 var oldWhitelist = industry.Whitelisted;
                 var timers = server.CfgMan.GetCVar(CCVars.GameRoleTimers);
                 var whitelist = server.CfgMan.GetCVar(CCVars.GameRoleWhitelist);
                 void Ban(int index, string job)
                 {
-                    cache[sessions[index]].Add(new ServerRoleBanDef(null, sessions[index].UserId, null, null,
-                        DateTimeOffset.UtcNow, null, null, TimeSpan.Zero, "Campaign eligibility test", NoteSeverity.High,
-                        null, null, "Job:SWPoliticsTest" + job));
+                    cache[sessions[index]].Add(new BanDef(null, BanType.Role, [sessions[index].UserId], [], [],
+                        DateTimeOffset.UtcNow, null, [], TimeSpan.Zero, "Campaign eligibility test", NoteSeverity.High,
+                        null, null, roles: [new BanRoleDef(BanManager.DbTypeJob, "SWPoliticsTest" + job)]));
                 }
                 try
                 {
@@ -939,8 +945,12 @@ public sealed class GlobalWarPoliticsTest
 
                     server.CfgMan.SetCVar(CCVars.GameRoleTimers, true);
                     var body = sessions[1].AttachedEntity!.Value;
-                    var appearance = server.System<SharedHumanoidAppearanceSystem>();
-                    appearance.SetSpecies(body, "Human");
+                    var appearance = server.System<HumanoidProfileSystem>();
+                    var bodyProfile = server.EntMan.GetComponent<HumanoidProfileComponent>(body);
+                    var physicalProfile = originalProfile.WithAge(bodyProfile.Age).WithSex(bodyProfile.Sex)
+                        .WithGender(bodyProfile.Gender).WithVoice(bodyProfile.Voice);
+                    physicalProfile.TTSVoice = bodyProfile.TTSVoice.Id;
+                    appearance.ApplyProfileTo((body, bodyProfile), physicalProfile.WithSpecies("Human"));
                     prefs.SetProfile(sessions[1].UserId, 0, originalProfile.WithSpecies("Zeltron")).Wait();
                     Assert.That(registry.CanAssumeCampaignJob(sessions[1], body, "SWPoliticsTestLogistics"), Is.True);
                     Assert.That(registry.TryExecute(sessions[0], Command(0, SWGlobalWarAppointmentAction.Offer,
@@ -949,14 +959,14 @@ public sealed class GlobalWarPoliticsTest
                         offer: humanOffer), out _), Is.True);
                     Assert.That(registry.TryExecute(sessions[1], Command(1, SWGlobalWarAppointmentAction.Resign), out _), Is.True);
                     prefs.SetProfile(sessions[1].UserId, 0, originalProfile.WithSpecies("Human")).Wait();
-                    appearance.SetSpecies(body, "Zeltron");
+                    appearance.ApplyProfileTo((body, bodyProfile), physicalProfile.WithSpecies("Zeltron"));
                     Assert.That(registry.CanAssumeCampaignJob(sessions[1], body, "SWPoliticsTestLogistics"), Is.False);
                     Assert.That(registry.CanAssumeCampaignJob(sessions[1], body, "SWPoliticsTestIndustry"), Is.True,
                         "A job without a species gate must not inherit one from another role.");
                     server.CfgMan.SetCVar(CCVars.GameRoleWhitelist, true);
                     industry.Whitelisted = true;
                     Assert.That(registry.CanAssumeCampaignJob(sessions[1], body, "SWPoliticsTestIndustry"), Is.False);
-                    appearance.SetSpecies(body, "Human");
+                    appearance.ApplyProfileTo((body, bodyProfile), physicalProfile.WithSpecies("Human"));
 
                     Ban(4, "Head");
                     Ban(1, "Head");
@@ -1103,7 +1113,7 @@ public sealed class SWPoliticsNotificationProbeSystem : EntitySystem
         SubscribeLocalEvent<SWGlobalWarPoliticsChangedEvent>((ref SWGlobalWarPoliticsChangedEvent args) => PoliticsChanged?.Invoke());
         SubscribeLocalEvent<SWGlobalWarOwnershipChangedEvent>((ref SWGlobalWarOwnershipChangedEvent args) => OwnershipChanged?.Invoke(args));
         SubscribeLocalEvent<SWGlobalWarCampaignOutcomeEvent>((ref SWGlobalWarCampaignOutcomeEvent args) => Outcome?.Invoke(args));
-        SubscribeLocalEvent<RoundEndTextAppendEvent>(_ => RoundEnd?.Invoke());
+        SubscribeLocalEvent<RoundEndTextAppendEvent>((ref RoundEndTextAppendEvent _) => RoundEnd?.Invoke());
         SubscribeLocalEvent<SWWithdrawalFtlProbeComponent, Content.Server.Shuttles.Events.FTLCompletedEvent>((uid, _, _) => FtlCompleted?.Invoke(uid));
         SubscribeLocalEvent<SWWithdrawalDoorProbeComponent, Content.Shared.Doors.BeforeDoorOpenedEvent>((uid, _, _) => DoorChecked?.Invoke(uid));
         SubscribeLocalEvent<SWGlobalWarValidateSpawnEvent>((ref SWGlobalWarValidateSpawnEvent args) =>

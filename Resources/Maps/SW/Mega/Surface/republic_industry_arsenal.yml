@@ -23,18 +23,18 @@ tilemap:
   7: CMPlanetDesert3
   8: CMPlanetDesert4
   9: CMPlanetDesert5
-  10: FloorAsphalt
-  11: FloorConcrete
-  12: FloorConcreteSmooth
-  13: FloorDarkMono
+  10: SWLegacyFloorAsphalt
+  11: SWLegacyFloorConcrete
+  12: SWLegacyFloorConcreteSmooth
+  13: SWLegacyFloorDarkMono
   14: FloorLino
   15: FloorMetalDiamond
-  16: FloorSteel
-  17: FloorSteelDirty
-  18: FloorSteelMono
-  19: FloorWhiteMarble
-  20: FloorWood
-  21: FloorWoodLarge
+  16: SWLegacyFloorSteel
+  17: SWLegacyFloorSteelDirty
+  18: SWLegacyFloorSteelMono
+  19: SWLegacyFloorWhiteMarble
+  20: SWLegacyFloorWood
+  21: SWLegacyFloorWoodLarge
   22: FloorWoodParquet
   23: FloorWoodParquetLight
   24: Plating

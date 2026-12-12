@@ -4,7 +4,9 @@ using Content.Server.Nuke;
 using Content.Server.RoundEnd;
 using Content.Server.Station.Systems;
 using Content.Shared.Destructible;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
 using Robust.Shared.Timing;
 
 namespace Content.Server.GameTicking.Rules;
@@ -12,24 +14,29 @@ namespace Content.Server.GameTicking.Rules;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class StarWarsEmpireRuleSystem : GameRuleSystem<StarWarsEmpireRuleComponent>
+public sealed partial class StarWarsEmpireRuleSystem : GameRuleSystem<StarWarsEmpireRuleComponent>
 {
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     /// <inheritdoc/>
 
     public override void Initialize()
     {
+        base.Initialize();
         SubscribeLocalEvent<SWShieldGuardComponent, DestructionEventArgs>(OnDestructuion);
         SubscribeLocalEvent<NukeExplodedEvent>(OnExploded);
     }
 
-    protected override void Started(EntityUid uid, StarWarsEmpireRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<StarWarsEmpireRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        var uid = rule.Owner;
+        var component = rule.Comp1;
+        var gameRule = rule.Comp2;
+
+        base.Started(rule, ref args);
 
         Console.WriteLine("Started");
 
@@ -66,16 +73,18 @@ public sealed class StarWarsEmpireRuleSystem : GameRuleSystem<StarWarsEmpireRule
 
     private void OnDestructuion(EntityUid uid, SWShieldGuardComponent component, DestructionEventArgs args)
     {
-        if (EntityManager.HasComponent<SWShieldGuardComponent>(uid))
+        if (HasComp<SWShieldGuardComponent>(uid))
         {
             _roundEnd.EndRound();
         }
     }
 
-    protected override void AppendRoundEndText(EntityUid uid, StarWarsEmpireRuleComponent component, GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<StarWarsEmpireRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
-        base.AppendRoundEndText(uid, component, gameRule, ref args);
+        if (!HasComp<GameRuleComponent>(rule))
+            return;
+
+        base.AppendRoundEndText(rule, ref args);
 
         args.AddLine(Loc.GetString(" "));
     }

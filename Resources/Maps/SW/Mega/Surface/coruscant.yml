@@ -22,25 +22,25 @@ tilemap:
   6: CMFloorSteelShivaRedFull3
   7: CMPlanetRunedSandstone
   8: FloorAsteroidTile
-  9: FloorDarkMono
-  10: FloorDarkPavement
+  9: SWLegacyFloorDarkMono
+  10: SWLegacyFloorDarkPavement
   11: FloorGrassDark
-  12: FloorGrayConcrete
+  12: SWLegacyFloorGrayConcrete
   13: FloorLino
   14: FloorMetalDiamond
-  15: FloorOldConcrete
-  16: FloorSteelDirty
-  17: FloorSteelMono
-  18: FloorSteelPavement
-  19: FloorSteelPavementVertical
-  20: FloorWhite
-  21: FloorWhiteMini
-  22: FloorWood
-  23: FloorWoodLarge
+  15: SWLegacyFloorOldConcrete
+  16: SWLegacyFloorSteelDirty
+  17: SWLegacyFloorSteelMono
+  18: SWLegacyFloorSteelPavement
+  19: SWLegacyFloorSteelPavementVertical
+  20: SWLegacyFloorWhite
+  21: SWLegacyFloorWhiteMini
+  22: SWLegacyFloorWood
+  23: SWLegacyFloorWoodLarge
   24: FloorWoodParquet
   25: FloorWoodParquetDark
   26: FloorWoodParquetLight
-  27: FloorWoodTile
+  27: SWLegacyFloorWoodTile
   28: Plating
 entities:
 - proto: ""

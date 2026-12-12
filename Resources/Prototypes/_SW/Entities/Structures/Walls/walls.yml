@@ -11,8 +11,9 @@
   - type: Construction
     graph: Girder
     node: reinforcedWall
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: StructuralMetallicStrong
   - type: Destructible
     thresholds:
@@ -38,7 +39,10 @@
         acts: ["Destruction"]
   - type: IconSmooth
     key: walls
-    base: reinf_over
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls ]
+      base: reinf_over
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -97,7 +101,10 @@
         acts: ["Destruction"]
   - type: IconSmooth
     key: walls
-    base: solid
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls ]
+      base: solid
 
 - type: entity
   parent: BaseWall
@@ -168,7 +175,7 @@
   - type: ApcPowerReceiver
     powerLoad: 1000
   - type: ExtensionCableReceiver
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: DeviceLinkSink
     ports:
@@ -196,8 +203,9 @@
   - type: Sprite
     sprite: _SW/Structures/Walls/basaultrock.rsi
     state: basault
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: Rock
   - type: Destructible
     thresholds:
@@ -227,8 +235,9 @@
   - type: Sprite
     sprite: _SW/Structures/Walls/basaultrocksnow.rsi
     state: basaultsnow
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: Rock
   - type: Destructible
     thresholds:

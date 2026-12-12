@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   abstract: true
   id: CMFilingCabinetBase
   description: Большой шкаф с выдвижными ящиками.
@@ -9,7 +9,7 @@
     noRot: true
 
 - type: entity
-  parent: [ CMFilingCabinetBase, filingCabinet ]
+  parent: [ CMFilingCabinetBase, FilingCabinet ]
   id: CMFilingCabinet
   name: картотечный шкаф
   components:
@@ -21,7 +21,7 @@
       map: ["openLayer"]
 
 - type: entity
-  parent: [ CMFilingCabinetBase, filingCabinetTall ]
+  parent: [ CMFilingCabinetBase, FilingCabinetTall ]
   id: CMFilingCabinetTall
   name: высокий картотечный шкаф
   components:
@@ -45,7 +45,7 @@
       map: ["openLayer"]
 
 - type: entity
-  parent: [ CMFilingCabinetBase, filingCabinetDrawer ]
+  parent: [ CMFilingCabinetBase, FilingCabinetDrawer ]
   id: CMFilingCabinetChest
   name: ящик комода
   components:

@@ -1,117 +1,53 @@
-- type: body
-  id: SWColicoidBody
-  name: "colicoid"
-  root: torso
-  slots:
-    head:
-      part: HeadHuman
-      connections:
-      - torso
-      organs:
-        brain: OrganHumanBrain
-        eyes: OrganHumanEyes
-    torso:
-      part: TorsoHuman
-      connections:
-      - right_arm
-      - left_arm
-      - right_leg
-      - left_leg
-      organs:
-        heart: SWOrganColicoidHeart
-        lungs: OrganHumanLungs
-        stomach: SWOrganColicoidStomach
-        liver: SWOrganColicoidLiver
-        kidneys: OrganHumanKidneys
-    right_arm:
-      part: RightArmHuman
-      connections:
-      - right_hand
-    left_arm:
-      part: LeftArmHuman
-      connections:
-      - left_hand
-    right_hand:
-      part: RightHandHuman
-    left_hand:
-      part: LeftHandHuman
-    right_leg:
-      part: RightLegHuman
-      connections:
-      - right_foot
-    left_leg:
-      part: LeftLegHuman
-      connections:
-      - left_foot
-    right_foot:
-      part: RightFootHuman
-    left_foot:
-      part: LeftFootHuman
-
 - type: entity
+  parent: OrganHumanLiver
   id: SWOrganColicoidLiver
-  parent: BaseHumanOrgan
-  name: liver
-  description: "Pairing suggestion: chianti and fava beans."
   components:
-  - type: Sprite
-    state: liver
-  - type: Item
-    size: Small
-    heldPrefix: liver
   - type: Metabolizer
-    maxReagents: 1
-    metabolizerTypes: [Human, Vox]
-    groups:
-    - id: Alcohol
+    metabolizerTypes: [ Human, Vox ]
 
 - type: entity
+  parent: OrganHumanStomach
   id: SWOrganColicoidStomach
-  parent: BaseHumanOrgan
-  name: stomach
-  description: "Gross. This is hard to stomach."
   components:
-  - type: Sprite
-    state: stomach
-  - type: Item
-    size: Small
-    heldPrefix: stomach
-  - type: SolutionContainerManager
-    solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
-  - type: Stomach
-  # The stomach metabolizes stuff like foods and drinks.
-  # TODO: Have it work off of the ent's solution container, and move this
-  # to intestines instead.
   - type: Metabolizer
-    # mm yummy
-    maxReagents: 3
-    metabolizerTypes: [Human, Vox]
-    groups:
-    - id: Food
-    - id: Drink
+    metabolizerTypes: [ Human, Vox ]
+  - type: SolutionManager
+    solutions: [ SolutionSWColicoidStomach ]
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
 
 - type: entity
-  id: SWOrganColicoidHeart
-  parent: BaseHumanOrgan
-  name: heart
-  description: "I feel bad for the heartless bastard who lost this."
+  parent: SolutionStomach
+  id: SolutionSWColicoidStomach
+  categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    state: heart-on
+  - type: Solution
+    solution:
+      maxVol: 50
+
+- type: entity
+  parent: OrganHumanHeart
+  id: SWOrganColicoidHeart
+  components:
   - type: Metabolizer
-    maxReagents: 2
-    metabolizerTypes: [Human, Vox]
-    groups:
-    - id: Medicine
-    - id: Poison
-    - id: Narcotic
-  - type: Item
-    size: Small
-    heldPrefix: heart
+    metabolizerTypes: [ Human, Vox ]
+
+- type: entity
+  parent: [ OrganBaseChildInternal, OrganHumanInternal ]
+  id: SWOrganColicoidEyes
+  name: eyes
+  components:
+  - type: GibbableOrgan
+  - type: Organ
+    category: Eyes
+  - type: Sprite
+    layers:
+    - state: eyeball-l
+    - state: eyeball-r
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance

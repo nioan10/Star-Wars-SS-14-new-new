@@ -1,0 +1,752 @@
+# Legacy tile atlases used by pre-Corvax SW maps.
+
+- type: tile
+  id: SWLegacyFloorCaveDrought
+  parent: FloorCave
+  sprite: /Textures/_SW/LegacyTiles/Tiles/cavedrought.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkMono
+  parent: FloorDarkMono
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorGrayConcrete
+  parent: FloorConcrete
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/grayconcrete.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelDirty
+  parent: FloorSteel
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel_dirty.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkPavement
+  parent: FloorDarkPavement
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_pavement.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkPavementVertical
+  parent: FloorDarkPavementVertical
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_pavement_vertical.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorOldConcrete
+  parent: FloorConcrete
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/oldconcrete.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelMono
+  parent: FloorSteel
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWoodLarge
+  parent: FloorWoodLarge
+  sprite: /Textures/_SW/LegacyTiles/Tiles/wood_large.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorChromite
+  parent: FloorChromite
+  sprite: /Textures/_SW/LegacyTiles/Tiles/chromite.png
+  variants: 7
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkHerringbone
+  parent: FloorDarkHerringbone
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_herringbone.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWood
+  parent: FloorWood
+  sprite: /Textures/_SW/LegacyTiles/Tiles/wood.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorConcrete
+  parent: FloorConcrete
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/concrete.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWhiteMono
+  parent: FloorWhiteMono
+  sprite: /Textures/_SW/LegacyTiles/Tiles/white_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorGrayConcreteMono
+  parent: FloorConcreteMono
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/grayconcrete_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelPavement
+  parent: FloorSteelPavement
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel_pavement.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteel
+  parent: FloorSteel
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorAsphalt
+  parent: FloorConcrete
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/asphalt.png
+  variants: 10
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDark
+  parent: FloorDark
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorOldConcreteSmooth
+  parent: FloorConcreteSmooth
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/oldconcrete_smooth.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWoodTile
+  parent: FloorWoodTile
+  sprite: /Textures/_SW/LegacyTiles/Tiles/wood_tile.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorGrayConcreteSmooth
+  parent: FloorConcreteSmooth
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/grayconcrete_smooth.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorCave
+  parent: FloorCave
+  sprite: /Textures/_SW/LegacyTiles/Tiles/cave.png
+  variants: 7
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorConcreteSmooth
+  parent: FloorConcreteSmooth
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/concrete_smooth.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorOldConcreteMono
+  parent: FloorConcreteMono
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/oldconcrete_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSnow
+  parent: FloorSnow
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Snow/snow.png
+  variants: 13
+  placementVariants:
+  - 0.8
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0116
+  - 0.0116
+  edgeSprites:
+    South: /Textures/_SW/LegacyTiles/Tiles/Planet/Snow/snow_double_edge_south.png
+    East: /Textures/_SW/LegacyTiles/Tiles/Planet/Snow/snow_double_edge_east.png
+    North: /Textures/_SW/LegacyTiles/Tiles/Planet/Snow/snow_double_edge_north.png
+    West: /Textures/_SW/LegacyTiles/Tiles/Planet/Snow/snow_double_edge_west.png
+  edgeSpritePriority: 2
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWhiteMini
+  parent: FloorWhiteMini
+  sprite: /Textures/_SW/LegacyTiles/Tiles/white_mini.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorAsteroidIronsandBorderless
+  parent: FloorAsteroidIronsandBorderless
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Asteroid/ironsand.png
+  variants: 15
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWhiteMarble
+  parent: FloorWhiteMarble
+  sprite: /Textures/_SW/LegacyTiles/Tiles/white_marble.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkMarble
+  parent: FloorDarkMarble
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_marble.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelCheckerDark
+  parent: FloorSteelCheckerDark
+  sprite: /Textures/_SW/LegacyTiles/Tiles/checker_dark.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorWhite
+  parent: FloorWhite
+  sprite: /Textures/_SW/LegacyTiles/Tiles/white.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorConcreteMono
+  parent: FloorConcreteMono
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Concrete/concrete_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelPavementVertical
+  parent: FloorSteelPavementVertical
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel_pavement_vertical.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorMowedAstroGrass
+  parent: FloorMowedAstroGrass
+  sprite: /Textures/_SW/LegacyTiles/Corvax/Tiles/mowed_grass.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorAstroGrass
+  parent: FloorAstroGrass
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/grass.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites:
+    SouthEast: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/single_edge.png
+    NorthEast: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/single_edge.png
+    NorthWest: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/single_edge.png
+    SouthWest: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/single_edge.png
+    South: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/double_edge.png
+    East: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/double_edge.png
+    North: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/double_edge.png
+    West: /Textures/_SW/LegacyTiles/Tiles/Planet/Grass/double_edge.png
+  edgeSpritePriority: 1
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkDiagonalMini
+  parent: FloorDark
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_diagonal_mini.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorLowDesert
+  parent: FloorDesert
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/Desert/low_desert.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorDarkPlastic
+  parent: FloorDarkPlastic
+  sprite: /Textures/_SW/LegacyTiles/Tiles/dark_plastic.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelMini
+  parent: FloorSteelMini
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel_mini.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorShuttleBlack
+  parent: FloorShuttleBlack
+  sprite: /Textures/_SW/LegacyTiles/Tiles/shuttleblack.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelDamaged
+  parent: FloorSteelDamaged
+  sprite: /Textures/_SW/LegacyTiles/Tiles/steel_damaged.png
+  variants: 5
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorSteelCheckerLight
+  parent: FloorSteelCheckerLight
+  sprite: /Textures/_SW/LegacyTiles/Tiles/cafeteria.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorAsteroidSand
+  parent: FloorAsteroidSand
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid.png
+  variants: 13
+  placementVariants:
+  - 0.8
+  - 0.0166 #Should be roughly 20%.... I think??? I don't know dude, I'm just a YAML monkey.
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0116
+  - 0.0116
+  edgeSprites:
+    SouthEast: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_single_edge.png
+    NorthEast: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_single_edge.png
+    NorthWest: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_single_edge.png
+    SouthWest: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_single_edge.png
+    South: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_double_edge.png
+    East: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_double_edge.png
+    North: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_double_edge.png
+    West: /Textures/_SW/LegacyTiles/Tiles/Asteroid/asteroid_double_edge.png
+  edgeSpritePriority: 1
+  allowRotationMirror: false
+  editorHidden: true
+
+- type: tile
+  id: SWLegacyFloorPlanetDirt
+  parent: FloorPlanetDirt
+  sprite: /Textures/_SW/LegacyTiles/Tiles/Planet/legacy_dirt.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSprites: {}
+  edgeSpritePriority: 0
+  allowRotationMirror: false
+  editorHidden: true

@@ -17,15 +17,15 @@ using System.Threading.Tasks;
 namespace Content.Shared._SW.Economy.BankSystem;
 
 [Virtual]
-public class SWSharedBankSystem : EntitySystem
+public partial class SWSharedBankSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     ISawmill _s = default!;
     public override void Initialize()
     {
         base.Initialize();
         _s = Logger.GetSawmill("SWBank");
-    }    
+    }
     public bool TryTransferCurrency(float amount, SWCurrencyPrototype from, SWCurrencyPrototype to, out float result)
     {
         result = amount;
@@ -313,7 +313,7 @@ public class SWSharedBankSystem : EntitySystem
         {
             //we use contains because there can be entities like
             //credits, credits10, credits100 e.t.c.
-            if (proto.ID.Contains(currency.CashEntity)) 
+            if (proto.ID.Contains(currency.CashEntity))
             {
                 return currency;
             }

@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 namespace Content.Shared._SW.Vehicle;
 
 [Prototype("swVehicleRole")]
-public sealed class SWVehicleRolePrototype : IPrototype
+public sealed partial class SWVehicleRolePrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     [DataField]
     public LocId LocalizedName = "sw-base-role-name";
 
     [DataField("components")]
-    public ComponentRegistry ComponentsAddToUser { get; } = new();
+    public ComponentRegistry ComponentsAddToUser { get; private set; } = new();
 }

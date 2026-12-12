@@ -1,0 +1,20 @@
+- type: job
+  id: SWFactoryWorker
+  name: job-name-sw-factory-worker
+  description: job-description-sw-factory-worker
+  playTimeTracker: Job_SWFactoryWorker
+  startingGear: SWFactoryWorkerGear
+  icon: JobIconCivilian
+  supervisors: job-supervisors-sw-factory
+  access:
+  - SWFactory
+
+- type: startingGear
+  id: SWFactoryWorkerGear
+  equipment:
+    id: SWIDCardFactoryWorker
+    jumpsuit: SWClothingUniformCivilianDockworker
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesColorYellow
+    head: ClothingHeadHatHardhatYellow
+    eyes: ClothingEyesGlassesMeson

@@ -22,7 +22,7 @@ namespace Content.Client._SW.GlobalWar.UI;
 /// Shows the campaign's next-thing line in the style of the tutorial. A line that stayed up for twenty minutes would cover
 /// the world and press a player who is waiting on purpose, so it comes and goes.
 /// </summary>
-public sealed class SWGlobalWarCoachUIController : UIController
+public sealed partial class SWGlobalWarCoachUIController : UIController
 {
     /// <summary>
     /// Over the left edge of the hands, which stay centred. An open inventory takes the corner of the screen.
@@ -37,10 +37,10 @@ public sealed class SWGlobalWarCoachUIController : UIController
 
     private static readonly SoundSpecifier RewardSound = new SoundPathSpecifier("/Audio/Effects/double_beep.ogg");
 
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IOverlayManager _overlays = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IOverlayManager _overlays = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private SWTutorialPrompt? _prompt;
     private SWTutorialFocusOverlay? _overlay;

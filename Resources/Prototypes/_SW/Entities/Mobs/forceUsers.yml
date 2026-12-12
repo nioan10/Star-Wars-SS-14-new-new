@@ -83,11 +83,18 @@
     modifyBloodLevel: 30
     delay: 1
     damage:
-      groups:
-        Burn: -15
-        Toxin: -15
-        Airloss: -15
-        Brute: -15
+      types:
+        Heat: -3.75
+        Shock: -3.75
+        Cold: -3.75
+        Caustic: -3.75
+        Poison: -7.5
+        Radiation: -7.5
+        Asphyxiation: -7.5
+        Bloodloss: -7.5
+        Blunt: -5
+        Slash: -5
+        Piercing: -5
     healingBeginSound:
       path: "/Audio/Items/Medical/ointment_begin.ogg"
     healingEndSound:

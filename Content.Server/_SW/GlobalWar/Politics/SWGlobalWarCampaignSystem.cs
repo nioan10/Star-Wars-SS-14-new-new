@@ -7,10 +7,10 @@ using Robust.Shared.Timing;
 namespace Content.Server._SW.GlobalWar.Politics;
 
 /// <summary>Uses the real simulation clock; map sleeping never stops political time.</summary>
-public sealed class SWGlobalWarCampaignSystem : EntitySystem
+public sealed partial class SWGlobalWarCampaignSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _rules = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _rules = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

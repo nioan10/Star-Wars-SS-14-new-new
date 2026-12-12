@@ -10,7 +10,7 @@ namespace Content.Client.Mech.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class MechMenu : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _ent = default!;
+    [Dependency] private IEntityManager _ent = default!;
 
     private EntityUid _mech;
 
@@ -75,4 +75,3 @@ public sealed partial class MechMenu : FancyWindow
         }
     }
 }
-

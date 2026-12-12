@@ -12,6 +12,12 @@ namespace Content.Client._SW.Names;
 /// <summary>Names generated explicitly in the character editor. Other naming paths remain unchanged.</summary>
 public static class SWProfileNames
 {
+    private static readonly ProtoId<LocalizedDatasetPrototype> SWNameChissStart = "SWNameChissStart";
+    private static readonly ProtoId<LocalizedDatasetPrototype> SWNameChissCoreStart = "SWNameChissCoreStart";
+    private static readonly ProtoId<LocalizedDatasetPrototype> SWNameChissMiddle = "SWNameChissMiddle";
+    private static readonly ProtoId<LocalizedDatasetPrototype> SWNameChissEnd = "SWNameChissEnd";
+    private static readonly ProtoId<LocalizedDatasetPrototype> SWNameChissCoreEnd = "SWNameChissCoreEnd";
+    private static readonly ProtoId<LocalizedDatasetPrototype> SWNameColicoidStart = "SWNameColicoidStart";
     private static readonly Regex NameCase = new(@"^(?<word>\w)|\b(?<word>\w)(?=\w*$)");
     private static readonly Regex Invalid = new("[^А-Яа-яёЁ0-9' -]");
 
@@ -20,11 +26,11 @@ public static class SWProfileNames
         var random = IoCManager.Resolve<IRobustRandom>();
         string? name = null;
         if (species == "Chiss"
-            && prototypes.TryIndex<LocalizedDatasetPrototype>("SWNameChissStart", out var families)
-            && prototypes.TryIndex<LocalizedDatasetPrototype>("SWNameChissCoreStart", out var familyCores)
-            && prototypes.TryIndex<LocalizedDatasetPrototype>("SWNameChissMiddle", out var given)
-            && prototypes.TryIndex<LocalizedDatasetPrototype>("SWNameChissEnd", out var endings)
-            && prototypes.TryIndex<LocalizedDatasetPrototype>("SWNameChissCoreEnd", out var endingCores)
+            && prototypes.TryIndex(SWNameChissStart, out var families)
+            && prototypes.TryIndex(SWNameChissCoreStart, out var familyCores)
+            && prototypes.TryIndex(SWNameChissMiddle, out var given)
+            && prototypes.TryIndex(SWNameChissEnd, out var endings)
+            && prototypes.TryIndex(SWNameChissCoreEnd, out var endingCores)
             && families.Values.Count > 0 && families.Values.Count == familyCores.Values.Count
             && endings.Values.Count > 0 && endings.Values.Count == endingCores.Values.Count && given.Values.Count > 0)
         {
@@ -39,7 +45,7 @@ public static class SWProfileNames
                 name = string.Concat(char.ToUpperInvariant(name[0]).ToString(), name.Substring(1));
         }
         else if (species == "Colicoid"
-                 && prototypes.TryIndex<LocalizedDatasetPrototype>("SWNameColicoidStart", out var colicoid)
+                 && prototypes.TryIndex(SWNameColicoidStart, out var colicoid)
                  && colicoid.Values.Count > 0)
         {
             name = random.Pick(colicoid);

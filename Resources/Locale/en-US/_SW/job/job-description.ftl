@@ -35,3 +35,7 @@ job-description-sw-exchange-captain = The head of an Exchange cell. Take contrac
 job-description-sw-exchange-operative = An Exchange operative. Carry out the captain's contracts and protect the cell's business. You may be declared wanted.
 job-description-sw-civilian = A resident of Balmorra caught between two armies. You have no faction, radio or weapon: find work, trade and try to survive.
 job-description-sw-bartender = The owner of the bar. Serve food and drinks to anyone who comes in. You take no side; the pistol in your pocket is just in case.
+
+job-name-sw-factory-worker = Factory Worker
+job-description-sw-factory-worker = Process raw materials on factory machines and manufacture products for orders.
+job-supervisors-sw-factory = the shift supervisor

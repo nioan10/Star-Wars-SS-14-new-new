@@ -1,48 +1,60 @@
 - type: vendingMachineInventory
   id: SWEmpireInventoryBase
-  startingInventory:
-    OxygenTankFilled: 100
-    CombatKnife: 100
-    ClothingBeltAssault: 100
-    SWImperialBackpackCamo: 50
-    SWImperialBackpack: 50
-    Handcuffs: 50
-    ClothingMaskBreath: 100
-    ClothingBeltMilitaryWebbing: 100
-    ClothingBeltMilitaryWebbingMed: 20
-    SWKoltoMedipen: 200
-    SWBactaMedipen: 20
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: Crowbar }
+    startingInventory:
+      OxygenTankFilled: 100
+      CombatKnife: 100
+      ClothingBeltAssault: 100
+      SWImperialBackpackCamo: 50
+      SWImperialBackpack: 50
+      Handcuffs: 50
+      ClothingMaskBreath: 100
+      ClothingBeltMilitaryWebbing: 100
+      ClothingBeltMilitaryWebbingMed: 20
+      SWKoltoMedipen: 200
+      SWBactaMedipen: 20
 
 - type: vendingMachineInventory
   id: SWEmpireInventoryWeapon
-  startingInventory:
-    SWE1BlasterRifle: 100
-    SWGrantekF11D2: 10
-    SWK406Ripper: 10
-    SWK406RipperMagazine: 20
-    SWF11DCannonMagazine: 35
-    SWE1Magazine: 300
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: Crowbar }
+    startingInventory:
+      SWE1BlasterRifle: 100
+      SWGrantekF11D2: 10
+      SWK406Ripper: 10
+      SWK406RipperMagazine: 20
+      SWF11DCannonMagazine: 35
+      SWE1Magazine: 300
 
 - type: vendingMachineInventory
   id: SWRepublicInventoryBase
-  startingInventory:
-    OxygenTankFilled: 100
-    CombatKnife: 100
-    ClothingBeltAssault: 100
-    ClothingBackpackMilitarySatchel: 100
-    Handcuffs: 50
-    ClothingMaskBreath: 100
-    ClothingBeltMilitaryWebbing: 100
-    ClothingBeltMilitaryWebbingMed: 20
-    SWKoltoMedipen: 200
-    SWBactaMedipen: 20
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: Crowbar }
+    startingInventory:
+      OxygenTankFilled: 100
+      CombatKnife: 100
+      ClothingBeltAssault: 100
+      ClothingBackpackMilitarySatchel: 100
+      Handcuffs: 50
+      ClothingMaskBreath: 100
+      ClothingBeltMilitaryWebbing: 100
+      ClothingBeltMilitaryWebbingMed: 20
+      SWKoltoMedipen: 200
+      SWBactaMedipen: 20
 
 - type: vendingMachineInventory
   id: SWRepublicInventoryWeapon
-  startingInventory:
-    SWH206Renegade: 100
-    SWEL34: 10
-    SWBeryaramk3: 10
-    SWBeryarMK3Magazine: 20
-    SWEL34Magazine: 35
-    SWH206Magazine: 300
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: Crowbar }
+    startingInventory:
+      SWH206Renegade: 100
+      SWEL34: 10
+      SWBeryaramk3: 10
+      SWBeryarMK3Magazine: 20
+      SWEL34Magazine: 35
+      SWH206Magazine: 300

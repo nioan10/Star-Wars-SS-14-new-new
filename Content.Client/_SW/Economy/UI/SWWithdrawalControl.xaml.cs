@@ -14,7 +14,7 @@ namespace Content.Client._SW.Economy.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SWWithdrawalControl : Control
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     public ProtoId<SWCurrencyPrototype> Currency;
     public SWWithdrawalControl(ProtoId<SWCurrencyPrototype> currency)
     {

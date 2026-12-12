@@ -1,3 +1,4 @@
+using Content.Shared.Ghost.Components;
 using System.Linq;
 using Content.Shared._SW.GlobalWar;
 using Content.Shared._SW.GlobalWar.Politics;

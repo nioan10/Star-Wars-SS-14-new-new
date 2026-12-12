@@ -4,11 +4,11 @@ using Content.Shared.Movement.Pulling.Components;
 namespace Content.Server._SW.GlobalWar.Access;
 
 /// <summary>Applies the common policy to real portal transfers, including gateway-created portals.</summary>
-public sealed class SWGlobalWarPortalAccessSystem : EntitySystem
+public sealed partial class SWGlobalWarPortalAccessSystem : EntitySystem
 {
-    [Dependency] private readonly SWGlobalWarGameruleSystem _rules = default!;
-    [Dependency] private readonly SWGlobalWarPlanetSystem _planets = default!;
-    [Dependency] private readonly SWGlobalWarAccessPolicySystem _policy = default!;
+    [Dependency] private SWGlobalWarGameruleSystem _rules = default!;
+    [Dependency] private SWGlobalWarPlanetSystem _planets = default!;
+    [Dependency] private SWGlobalWarAccessPolicySystem _policy = default!;
 
     public override void Initialize()
     {
@@ -19,8 +19,8 @@ public sealed class SWGlobalWarPortalAccessSystem : EntitySystem
     private void OnAttempt(ref SWGlobalWarPortalAttemptEvent args)
     {
         if (args.Cancelled || !_rules.TryGetGlobalWarGamerule(out var rule) ||
-            !TryComp<TransformComponent>(args.Subject, out var source) ||
-            !TryComp<TransformComponent>(args.Target.EntityId, out var target) || source.MapUid == target.MapUid)
+            !TryComp(args.Subject, out TransformComponent? source) ||
+            !TryComp(args.Target.EntityId, out TransformComponent? target) || source.MapUid == target.MapUid)
             return;
         if (!HasComp<SWGlobalWarPlanetMapComponent>(source.MapUid) && !HasComp<SWGlobalWarPlanetMapComponent>(target.MapUid))
             return;

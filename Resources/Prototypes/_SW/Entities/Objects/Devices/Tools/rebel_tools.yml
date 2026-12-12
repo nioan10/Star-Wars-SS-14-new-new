@@ -1,0 +1,157 @@
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: SWClothingBackpackSatchelRebelCamo
+  name: rebel satchel
+  description: A flat satchel in forest camouflage. Keeps its shape even under floor tiles.
+  components:
+  - type: Sprite
+    sprite: _SW/Clothing/Back/Satchels/rebel_satchel_camo.rsi
+    state: icon
+  - type: Clothing
+    sprite: _SW/Clothing/Back/Satchels/rebel_satchel_camo.rsi
+
+- type: entity
+  parent: SatchelThief
+  id: SWRebelSatchelUndetermined
+  name: rebel supply satchel
+  description: Folded rebel supplies. Unfold to pick what the cell needs.
+  components:
+  - type: Sprite
+    sprite: _SW/Clothing/Back/Satchels/rebel_satchel_camo.rsi
+    state: folded
+  - type: ThiefUndeterminedBackpack
+    possibleSets:
+    - SWRebelSetChameleon
+    - SWRebelSetSis
+    - SWRebelSetNegotiator
+    - SWRebelSetMilitantSniper
+    - SWRebelSetMilitantAssault
+    - ChemistrySet
+    - ToolsSet
+    - SleeperSet
+    - SmugglerSet
+    maxSelectedSets: 2
+    toolName: sw-rebel-tools-window-title
+    toolDesc: sw-rebel-tools-window-description
+    spawnedStoragePrototype: SWClothingBackpackSatchelRebelCamo
+
+# Field NVG clone of CMGlassesM42ScoutSight without the medical HUD overlay:
+# the HUD comes only from the ShowMedicalIcons parent, so we drop that parent.
+- type: entity
+  parent: ClothingEyesBase
+  id: SWClothingEyesScoutSightField
+  name: field scout sight
+  description: A compact night vision sighting system without the medical overlay. Allows highlighted imaging of surroundings.
+  components:
+  - type: Item
+    storedRotation: 0
+  - type: Sprite
+    sprite: _RMC14/Objects/Clothing/Eyes/Glasses/m42_scoutsight.rsi
+    layers:
+    - state: icon
+      map: [ "icon" ]
+  - type: Clothing
+    sprite: _RMC14/Objects/Clothing/Eyes/Glasses/m42_scoutsight.rsi
+  - type: NightVisionItem
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NightVisionItemVisuals.Active:
+        icon:
+          True: { state: icon_on }
+          False: { state: icon }
+
+# Chameleon fill clone without the passenger PDA: the whole table is redeclared,
+# so the inherited AllSelector list is fully replaced.
+- type: entity
+  parent: ClothingBackpackChameleonFill
+  id: SWChameleonBackpackFill
+  suffix: No PDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingUniformJumpsuitChameleon
+        - id: ClothingOuterChameleon
+        - id: ClothingNeckChameleon
+        - id: ClothingMaskGasChameleon
+        - id: ClothingHeadHatChameleon
+        - id: ClothingHandsChameleon
+        - id: ClothingEyesChameleon
+        - id: ClothingHeadsetChameleon
+        - id: ClothingShoesChameleon
+        - id: ChameleonControllerImplanter
+
+- type: thiefBackpackSet
+  id: SWRebelSetChameleon
+  name: sw-rebel-set-chameleon-name
+  description: sw-rebel-set-chameleon-description
+  sprite:
+    sprite: Objects/Devices/chameleon_projector.rsi
+    state: icon
+  content:
+  - SWChameleonBackpackFill
+  - ChameleonProjector
+  - SWCivilianIdCardEditableCopy
+  - SWEncryptionKeyRebel
+
+- type: thiefBackpackSet
+  id: SWRebelSetSis
+  name: sw-rebel-set-sis-name
+  description: sw-rebel-set-sis-description
+  sprite:
+    sprite: _RMC14/Objects/Clothing/Eyes/Glasses/m42_scoutsight.rsi
+    state: icon
+  content:
+  - RadioJammer
+  - AccessBreaker
+  - AccessBreaker
+  - SWClothingEyesScoutSightField
+  - Lighter
+  - SWEncryptionKeyRebel
+
+- type: thiefBackpackSet
+  id: SWRebelSetNegotiator
+  name: sw-rebel-set-negotiator-name
+  description: sw-rebel-set-negotiator-description
+  sprite:
+    sprite: Objects/Devices/communication.rsi
+    state: old-radio
+  content:
+  - SWClothingHeadsetEmpireMaster
+  - SWEncryptionKeyRebel
+  - SWEmpireCredits10000
+  - VoiceMaskImplanter
+
+- type: thiefBackpackSet
+  id: SWRebelSetMilitantSniper
+  name: sw-rebel-set-militant-sniper-name
+  description: sw-rebel-set-militant-sniper-description
+  sprite:
+    sprite: _SW/Clothing/Belt/invis_gen.rsi
+    state: icon
+  content:
+  - SWRebelHelmet
+  - SWClothingOuterVestRebel
+  - SWClothingUniformJumpsuitRebel
+  - SW_ClothingHandsGlovesRebel
+  - SWInvisGeneratorBelt
+  - SWGrantekF11D1
+  - SWEncryptionKeyRebel
+
+- type: thiefBackpackSet
+  id: SWRebelSetMilitantAssault
+  name: sw-rebel-set-militant-assault-name
+  description: sw-rebel-set-militant-assault-description
+  sprite:
+    sprite: _SW/Clothing/Belt/invis_gen.rsi
+    state: icon
+  content:
+  - SWRebelHelmet
+  - SWClothingOuterVestRebel
+  - SWClothingUniformJumpsuitRebel
+  - SW_ClothingHandsGlovesRebel
+  - SWInvisGeneratorBelt
+  - SWGrantekF11D2
+  - SWEncryptionKeyRebel

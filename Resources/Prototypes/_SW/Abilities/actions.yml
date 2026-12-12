@@ -1,76 +1,96 @@
 - type: entity
+  parent: SWLegacySingleIconAction
   id: ActionSithForceLightning
   categories: [ HideSpawnMenu ]
   name: Молния
   description: Используя тёмную силу вы испускаете разряд!
   components:
   - type: Action
-    icon: _SW/Interface/Actions/lighting.png
     useDelay: 12
+  - type: Sprite
+    layers:
+    - texture: _SW/Interface/Actions/lighting.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 7
-  - type: EntityTargetAction   
+  - type: EntityTargetAction
     event: !type:ForceLightningAbilityEvent
     canTargetSelf: false
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: ActionForcePush
   categories: [ HideSpawnMenu ]
   name: Толчок
   description: Уроните вашего врага на землю!
   components:
   - type: Action
-    icon: Interface/Actions/disarm.png
     useDelay: 6
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/disarm.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 7
-  - type: EntityTargetAction    
+  - type: EntityTargetAction
     event: !type:ForceTryPushAbilityEvent
     canTargetSelf: false
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: ActionForceAttract
   categories: [ HideSpawnMenu ]
   name: Притянуть предмет
   description: Притяните объект!
   components:
   - type: Action
-    icon: _SW/Interface/Actions/force_attract.png
     useDelay: 2
+  - type: Sprite
+    layers:
+    - texture: _SW/Interface/Actions/force_attract.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 20
-  - type: EntityTargetAction    
+  - type: EntityTargetAction
     event: !type:AttractByForceRequestedEvent
     canTargetSelf: false
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: ActionStrangulate
   categories: [ HideSpawnMenu ]
   name: Задушить
   description: Задушите кого-нибудь
   components:
   - type: Action
-    icon: _SW/Interface/Actions/strangulate.png
     useDelay: 2
+  - type: Sprite
+    layers:
+    - texture: _SW/Interface/Actions/strangulate.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 8
-  - type: EntityTargetAction    
+  - type: EntityTargetAction
     event: !type:SWRequestStrangulateEvent
     canTargetSelf: false
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWDashAction
   name: Быстрый бег
   description: Ускорьтесь на короткое время
   components:
   - type: Action
-    icon: _SW/Interface/Actions/dash.png
     useDelay: 12
-  - type: InstantAction    
+  - type: Sprite
+    layers:
+    - texture: _SW/Interface/Actions/dash.png
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
     event: !type:DashRequestedEvent
 
 - type: entity
@@ -86,45 +106,55 @@
     event: !type:ToggleActionEvent
 
 - type: entity
-  parent: BaseAction
+  parent: SWLegacySingleIconAction
   id: ActionGravityJump1
   name: Jump1
   description: Activating the advanced propulsion system, you propel yourself a short distance in the direction of your gaze.
   components:
   - type: Action
     useDelay: 60
-    icon:
-      sprite: Interface/Actions/jump.rsi
-      state: icon
+  - type: Sprite
+    sprite: Interface/Actions/jump.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:GravityJumpEvent {}
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWHealAction
   name: Лечение
   description: Вылечите союзника. Возможно, мертвого.
   components:
   - type: Action
-    icon: _SW/Interface/Actions/heal.png
     useDelay: 5
+  - type: Sprite
+    layers:
+    - texture: _SW/Interface/Actions/heal.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 3
-  - type: EntityTargetAction    
+  - type: EntityTargetAction
     event: !type:SWHealRequestedEvent
     canTargetSelf: false
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWForceInfluenceAction
   name: Влияние силы
   description: Заставьте другого гуманоида подчиниться вашей воле через секунду после применения. Учтите, что если ему сообщат о влиянии, то он избавится от него.
   components:
   - type: Action
-    icon: _SW/Interface/Actions/force_attract.png
     useDelay: 20
+  - type: Sprite
+    layers:
+    - texture: _SW/Interface/Actions/force_attract.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 3
-  - type: EntityTargetAction    
+  - type: EntityTargetAction
     event: !type:SWRequestSendMessageEvent
     canTargetSelf: false

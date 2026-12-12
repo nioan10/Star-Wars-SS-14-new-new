@@ -6,6 +6,7 @@
   supportedMaps: SWSpaceWarMapPool
   description: sector-war-description
   showInVote: false
+  swDisallowedSpecies: [Colicoid]
   rules:
     - SectorWar
     - FactionsOnlyGamerule

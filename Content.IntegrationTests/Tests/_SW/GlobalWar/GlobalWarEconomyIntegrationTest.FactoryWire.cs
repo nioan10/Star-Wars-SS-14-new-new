@@ -41,7 +41,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
         var server = pair.Server;
         var client = pair.Client;
         var session = server.PlayerMan.Sessions.Single();
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
         var oldPreset = ticker.Preset;
         var markets = server.System<SWGlobalWarMarketSystem>();
         var clock = server.System<SWGlobalWarCampaignSystem>();
@@ -85,7 +85,7 @@ public sealed partial class GlobalWarEconomyIntegrationTest
                 Assert.That(planets.TryEnsureLocation(planet!.Value, SWGlobalWarPlanetLocation.Surface,
                     out var map, out _), Is.True);
                 var mapId = server.EntMan.GetComponent<MapComponent>(map!.Value).MapId;
-                var grid = server.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
+                var grid = server.System<SharedMapSystem>().CreateGridEntity(mapId);
                 var maps = server.System<SharedMapSystem>();
                 for (var x = -2; x <= 4; x++)
                 for (var y = -2; y <= 4; y++)

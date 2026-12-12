@@ -7,7 +7,7 @@
   components:
   - type: Clickable
   - type: InteractionOutline
-  
+
   - type: Sprite
     sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
     drawdepth: Mobs
@@ -24,8 +24,9 @@
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
 
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
   - type: Destructible
     thresholds:
       - trigger:
@@ -65,9 +66,9 @@
     brakeAcceleration: 100
     maxForwardSpeed: 0
     maxReverseSpeed: 0
-    turnAcceleration: 0         
-    maxAngularVelocity: 0       
-    angularDamping: 100         
+    turnAcceleration: 0
+    maxAngularVelocity: 0
+    angularDamping: 100
     rollingFriction: 100
     sidewaysFriction: 100
 

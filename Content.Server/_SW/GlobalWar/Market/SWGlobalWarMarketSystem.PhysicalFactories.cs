@@ -20,12 +20,12 @@ namespace Content.Server._SW.GlobalWar.Market;
 
 public sealed partial class SWGlobalWarMarketSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _factoryUi = default!;
-    [Dependency] private readonly IGameTiming _factoryTiming = default!;
-    [Dependency] private readonly SharedBatterySystem _factoryBatteries = default!;
+    [Dependency] private UserInterfaceSystem _factoryUi = default!;
+    [Dependency] private IGameTiming _factoryTiming = default!;
+    [Dependency] private SharedBatterySystem _factoryBatteries = default!;
     private readonly Dictionary<(EntityUid Store, EntityUid Actor), Guid> _factorySubscriptions = new();
     private readonly Dictionary<(EntityUid Store, EntityUid Actor), int> _factoryPages = new();
-    [Dependency] private readonly SharedIdCardSystem _factoryIds = default!;
+    [Dependency] private SharedIdCardSystem _factoryIds = default!;
     private readonly Dictionary<(Guid Assignment, SWGlobalWarSupplyKind Kind), HashSet<Guid>> _factoryIssued = new();
     private TimeSpan _factoryNextView;
     private const string FactoryRejectedOperator = "sw-global-war-factory-rejected-operator";
@@ -45,7 +45,7 @@ public sealed partial class SWGlobalWarMarketSystem
 
     private void ResetPhysicalFactories()
     {
-        var query = EntityManager.AllEntityQueryEnumerator<SWGlobalWarFactoryComponent>();
+        var query = AllEntityQuery<SWGlobalWarFactoryComponent>();
         while (query.MoveNext(out _, out var factory))
             ReleaseFactoryLease(factory);
         _factorySubscriptions.Clear();
@@ -207,7 +207,7 @@ public sealed partial class SWGlobalWarMarketSystem
         UpdateStartingArsenals();
         TrackPhysicalFlights();
         // A reserved batch must wake its location before the usual unpaused entity query can see it.
-        var query = EntityManager.AllEntityQueryEnumerator<SWGlobalWarFactoryComponent>();
+        var query = AllEntityQuery<SWGlobalWarFactoryComponent>();
         while (query.MoveNext(out var uid, out var factory))
         {
             var previous = factory.LastUpdate;

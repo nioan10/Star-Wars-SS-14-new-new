@@ -1,24 +1,30 @@
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWVehicleGetOffAction
   name: Выйти
   components:
   - type: Action
-    icon:
-      sprite: Interface/Actions/actions_mecha.rsi
-      state: mech_cycle_equip_off
     useDelay: 1
-  - type: InstantAction    
+  - type: Sprite
+    sprite: Interface/Actions/actions_mecha.rsi
+    layers:
+    - state: mech_cycle_equip_off
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
     event: !type:SWExitVehicleRequested
 
 - type: entity
+  parent: SWLegacySingleIconAction
   id: SWVehicleToggleHeadlightsAction
   name: Toggle headlights
   description: Toggle the vehicle headlights.
   components:
   - type: Action
-    icon:
-      sprite: Objects/Tools/flashlight.rsi
-      state: flashlight
     useDelay: 0.5
+  - type: Sprite
+    sprite: Objects/Tools/flashlight.rsi
+    layers:
+    - state: flashlight
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SWToggleVehicleHeadlightsEvent

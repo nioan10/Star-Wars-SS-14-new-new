@@ -4,7 +4,7 @@
   parent: BaseItem
   abstract: true
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 10000
     startingCharge: 10000
   - type: Item
@@ -33,7 +33,7 @@
   parent: BaseItem
   abstract: true
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 10000
     startingCharge: 10000
   - type: Item
@@ -77,7 +77,7 @@
   name: "P-301 Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 12500
     startingCharge: 12500
   - type: Tag
@@ -94,7 +94,7 @@
   name: "Z1 Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 8000
     startingCharge: 8000
   - type: Tag
@@ -111,7 +111,7 @@
   name: "H206 Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 11000
     startingCharge: 11000
   - type: Tag
@@ -128,7 +128,7 @@
   name: "J-111 Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 8000
     startingCharge: 8000
   - type: Tag
@@ -145,7 +145,7 @@
   name: Магазин для MK3
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 7000
     startingCharge: 7000
   - type: Tag
@@ -167,7 +167,7 @@
   name: "F-11D Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 44000
     startingCharge: 44000
   - type: Tag
@@ -184,7 +184,7 @@
   name: "droid F-11D Magazine blast"
   parent: SWF11DCannonMagazine
   components:
-  - type: PredictedBatterySelfRecharger
+  - type: BatterySelfRecharger
     autoRechargeRate: 200
 
 - type: entity
@@ -192,7 +192,7 @@
   name: "EL-34 Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 40000
     startingCharge: 40000
   - type: Tag
@@ -209,7 +209,7 @@
   name: GT-13 Magazine
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 30000
     startingCharge: 30000
   - type: Tag
@@ -227,7 +227,7 @@
   name: Gallantry Magazine
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 60000
     startingCharge: 60000
   - type: Tag
@@ -245,7 +245,7 @@
   name: MK-1 Magazine
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 30000
     startingCharge: 30000
   - type: Tag
@@ -265,7 +265,7 @@
   name: "Grantek F-11D Magazine blast"
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 3000
     startingCharge: 3000
   - type: Tag
@@ -282,7 +282,7 @@
   name: MK-3 Magazine blast
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 5000
     startingCharge: 5000
   - type: Tag
@@ -299,7 +299,7 @@
   name: K406 Ripper Magazine
   parent: SWBaseBlasterIndicatorMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 5000
     startingCharge: 5000
   - type: Tag
@@ -318,7 +318,7 @@
   name: Магазин для пистолета разведчика
   parent: SWBaseBlasterMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 7500
     startingCharge: 7500
   - type: Tag
@@ -340,7 +340,7 @@
   name: Магазин для пушки балморы
   parent: SWBaseBlasterMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 5000
     startingCharge: 5000
   - type: Tag
@@ -362,7 +362,7 @@
   name: Магазин для "Анархии"
   parent: SWBaseBlasterMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 7000
     startingCharge: 7000
   - type: Tag
@@ -384,7 +384,7 @@
   name: M44 magazine
   parent: SWBaseBlasterMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 3000
     startingCharge: 3000
   - type: Tag
@@ -406,7 +406,7 @@
   name: UIHBP magazine
   parent: SWBaseBlasterMagazine
   components:
-  - type: PredictedBattery
+  - type: Battery
     maxCharge: 6500
     startingCharge: 6500
   - type: Tag

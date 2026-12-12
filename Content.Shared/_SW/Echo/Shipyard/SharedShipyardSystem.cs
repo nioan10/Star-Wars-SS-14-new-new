@@ -23,7 +23,7 @@ public enum ShipyardConsoleUiKey : byte
     Custom
 }
 
-public abstract class SharedShipyardSystem : EntitySystem
+public abstract partial class SharedShipyardSystem : EntitySystem
 {
     /// <summary>
     ///   Maps entries of the <see cref="ShipyardConsoleUiKey"/> enum to how they're specified in shuttle prototype files
@@ -41,7 +41,7 @@ public abstract class SharedShipyardSystem : EntitySystem
         {ShipyardConsoleUiKey.Custom, "<DO NOT USE>"},
     };
 
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
 
     public override void Initialize()
     {

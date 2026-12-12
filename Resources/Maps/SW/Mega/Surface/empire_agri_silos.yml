@@ -23,15 +23,15 @@ tilemap:
   7: CMPlanetDesert3
   8: CMPlanetDesert5
   9: CMPlanetDesert6
-  10: FloorDarkMarble
-  11: FloorDarkMono
-  12: FloorGrayConcrete
-  13: FloorLowDesert
+  10: SWLegacyFloorDarkMarble
+  11: SWLegacyFloorDarkMono
+  12: SWLegacyFloorGrayConcrete
+  13: SWLegacyFloorLowDesert
   14: FloorMetalDiamond
-  15: FloorOldConcrete
-  16: FloorSteelDirty
-  17: FloorWhiteMono
-  18: FloorWood
+  15: SWLegacyFloorOldConcrete
+  16: SWLegacyFloorSteelDirty
+  17: SWLegacyFloorWhiteMono
+  18: SWLegacyFloorWood
   19: FloorWoodDark
   20: Plating
 entities:
