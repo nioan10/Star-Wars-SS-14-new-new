@@ -1,3 +1,6 @@
+//SW start: support legacy alert-level names in command completion.
+using System.Linq;
+//SW end
 using Content.Server.Administration;
 using Content.Shared.Administration;
 using Content.Shared.AlertLevel;
@@ -15,14 +18,29 @@ public sealed partial class SetAlertLevelCommand : LocalizedEntityCommands
     [Dependency] private StationSystem _stationSystem = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
+    //SW start: keep historical command names mapped to current alert-level IDs.
+    private static readonly Dictionary<string, string> LegacyLevels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["aurek"] = "Green",
+        ["besh"] = "Blue",
+        ["kresh"] = "Red",
+        ["onit"] = "Gamma",
+        ["dorn"] = "DeltaNuke",
+        ["esk"] = "Epsilon",
+    };
+    //SW end
+
     public override string Command => "setalertlevel";
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         return args.Length switch
         {
-            1 => CompletionResult.FromHintOptions(CompletionHelper.PrototypeIDs<AlertLevelPrototype>(),
-            Loc.GetString("cmd-setalertlevel-hint-1")),
+            //SW start: offer legacy names alongside current prototype IDs.
+            1 => CompletionResult.FromHintOptions(CompletionHelper.PrototypeIDs<AlertLevelPrototype>()
+                .Concat(LegacyLevels.Keys.Select(name => new CompletionOption(name))),
+                Loc.GetString("cmd-setalertlevel-hint-1")),
+            //SW end
             2 => CompletionResult.FromHintOptions(CompletionHelper.Booleans,
                 LocalizationManager.GetString("cmd-setalertlevel-hint-2")),
             _ => CompletionResult.Empty,
@@ -66,6 +84,10 @@ public sealed partial class SetAlertLevelCommand : LocalizedEntityCommands
         }
 
         var level = args[0];
+        //SW start: actual prototype IDs take precedence over historical aliases.
+        if (!_prototype.HasIndex<AlertLevelPrototype>(level) && LegacyLevels.TryGetValue(level, out var currentLevel))
+            level = currentLevel;
+        //SW end
         if (!_prototype.HasIndex<AlertLevelPrototype>(level))
         {
             shell.WriteLine(LocalizationManager.GetString("cmd-setalertlevel-invalid-level"));
