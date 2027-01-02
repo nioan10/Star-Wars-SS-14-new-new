@@ -1,5 +1,8 @@
 using System.Linq;
 using Content.Shared.Chat;
+// SW start: allow devices to display a dynamically assigned radio frequency.
+using Content.Shared._SW.Holocomm;
+// SW end
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
@@ -220,11 +223,16 @@ public sealed partial class EncryptionKeySystem : EntitySystem
                 ? SharedChatSystem.RadioCommonPrefix.ToString()
                 : $"{SharedChatSystem.RadioChannelPrefix}{proto.KeyCode}";
 
+            // SW start: display a device-provided frequency when one exists.
+            var frequencyLabel = new SWHolocommRadioLabelEvent(proto.ID, string.Empty);
+            RaiseLocalEvent(examineEvent.Examined, ref frequencyLabel);
+            var frequency = frequencyLabel.Label == string.Empty ? proto.Frequency.ToString() : frequencyLabel.Label;
+            // SW end
             examineEvent.PushMarkup(Loc.GetString(channelFTLPattern,
                 ("color", proto.Color),
                 ("key", key),
                 ("id", proto.LocalizedName),
-                ("freq", proto.Frequency)));
+                ("freq", frequency)));
         }
 
         if (defaultChannel != null && ProtoMan.TryIndex(defaultChannel, out proto))

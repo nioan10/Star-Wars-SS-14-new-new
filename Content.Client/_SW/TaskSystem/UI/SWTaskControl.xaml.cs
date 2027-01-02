@@ -14,9 +14,14 @@ public sealed partial class SWTaskControl : Control
         RobustXamlLoader.Load(this);
 
         var progress = task.Status?.Float() ?? 0f;
-        if (task.Status == null)
-            ProgressRow.Visible = false;
         var done = progress >= 1f;
+        if (task.Status == null || (task.HideProgress && !done))
+            ProgressRow.Visible = false;
+        if (task.HideProgress)
+        {
+            TaskProgress.Parent!.Visible = false;
+            TaskPercent.Visible = false;
+        }
 
         TaskName.Text = task.TaskName;
         TaskDescription.Text = task.TaskDesc + (task.Status == null ? "\n" + Loc.GetString("sw-task-console-final-only") : string.Empty);

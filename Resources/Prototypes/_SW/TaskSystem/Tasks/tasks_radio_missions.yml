@@ -20,7 +20,7 @@
     distance: 15
     duration: 300
     broadcastInterval: 30
-    broadcastChannel: Common
+    broadcastChannel: SWCity
     broadcasts:
     - sw-freedom-broadcast-1
     - sw-freedom-broadcast-2

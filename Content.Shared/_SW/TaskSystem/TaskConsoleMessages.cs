@@ -44,13 +44,15 @@ public sealed class TaskInfo
     public FixedPoint2? Status;
     public List<string> Rewards;
     public string Score;
-    public TaskInfo(string tn, string td, FixedPoint2? s, List<string> rewards, string score)
+    public bool HideProgress;
+    public TaskInfo(string tn, string td, FixedPoint2? s, List<string> rewards, string score, bool hideProgress = false)
     {
         TaskName = tn;
         TaskDesc = td;
         Status = s;
         Rewards = rewards;
         Score = score;
+        HideProgress = hideProgress;
     }
 
     public override bool Equals(object? obj)
@@ -60,7 +62,8 @@ public sealed class TaskInfo
             && TaskDesc == other.TaskDesc
             && Status == other.Status
             && Rewards.SequenceEqual(other.Rewards)
-            && Score == other.Score;
+            && Score == other.Score
+            && HideProgress == other.HideProgress;
     }
 
     public override int GetHashCode()

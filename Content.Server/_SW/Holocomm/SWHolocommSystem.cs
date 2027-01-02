@@ -67,6 +67,7 @@ public sealed partial class SWHolocommSystem : EntitySystem
         SubscribeLocalEvent<SWHolocommWearingComponent, GhostRoleSpawnerUsedEvent>(OnGhostRoleSpawned);
         SubscribeLocalEvent<SWHolocommGhostIdentityComponent, PlayerAttachedEvent>(OnGhostAttached);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRestart);
+        InitializeCity();
         InitializeCalls();
         InitializeHud();
     }
@@ -201,9 +202,10 @@ public sealed partial class SWHolocommSystem : EntitySystem
                 }
             }
             device.Selected = device.OriginalDefault != null && device.Presets.ContainsKey(device.OriginalDefault)
-                ? device.OriginalDefault : device.Presets.Keys.FirstOrDefault(x => x != "free") ?? "free";
+                ? device.OriginalDefault : device.Presets.Keys.FirstOrDefault(x => x != "free" && x != CityChannel) ?? "free";
             device.PresetsInitialized = true;
         }
+        device.Presets[CityChannel] = CityFrequency();
         ApplyChannels(uid, device);
         QueueHud(wearer);
     }
@@ -214,7 +216,9 @@ public sealed partial class SWHolocommSystem : EntitySystem
             !TryComp<SWHolocommComponent>(device, out var holocomm) || !ProtoMan.TryIndex(holocomm.Carrier, out var channel))
             return;
         // The fixed base intercom uses the ordinary channel; other presets use the carrier.
-        if (holocomm.Selected == "SWEmpireRegular" &&
+        if (holocomm.Selected == CityChannel && ProtoMan.TryIndex<RadioChannelPrototype>(CityChannel, out var cityChannel))
+            channel = cityChannel;
+        else if (holocomm.Selected == "SWEmpireRegular" &&
             holocomm.Presets.TryGetValue(holocomm.Selected, out var selected) &&
             _frequencies.TryGetValue(holocomm.Selected, out var current) && selected == current &&
             ProtoMan.TryIndex<RadioChannelPrototype>(holocomm.Selected, out var fixedChannel))
@@ -240,6 +244,7 @@ public sealed partial class SWHolocommSystem : EntitySystem
             return;
         keys.Channels.UnionWith(device.FactionChannels.Values.SelectMany(channels => channels));
         keys.Channels.Add(device.Carrier);
+        keys.Channels.Add(CityChannel);
         keys.DefaultChannel = device.Presets.ContainsKey("SWRepublic") ? "SWRepublic" : device.OriginalDefault;
         if (TryComp<HeadsetComponent>(uid, out var headset) && headset.Enabled && headset.IsEquipped)
             EnsureComp<ActiveRadioComponent>(uid).Channels.UnionWith(keys.Channels);
@@ -419,7 +424,8 @@ public sealed partial class SWHolocommSystem : EntitySystem
         switch (args.Op)
         {
             case SWHolocommOp.Tune:
-                if (ent.Comp.Presets.TryGetValue(args.Channel, out var previous) && args.Number >= ent.Comp.MinFrequency && args.Number <= ent.Comp.MaxFrequency)
+                if (args.Channel != CityChannel && args.Number != CityFrequency() &&
+                    ent.Comp.Presets.TryGetValue(args.Channel, out var previous) && args.Number >= ent.Comp.MinFrequency && args.Number <= ent.Comp.MaxFrequency)
                 {
                     ent.Comp.Presets[args.Channel] = args.Number;
                     confirmation = new SWHolocommConfirmation(SWHolocommOp.Tune, args.Channel, previous, args.Number);

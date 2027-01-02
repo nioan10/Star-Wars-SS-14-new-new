@@ -503,6 +503,7 @@ public sealed class SWHolocommWindow : BaseWindow
         private bool _setting;
         private bool _enabled;
         private bool _selected;
+        private bool _canTune;
         private int _current;
         private int _pendingTarget;
         private string _pendingInput = "";
@@ -557,6 +558,7 @@ public sealed class SWHolocommWindow : BaseWindow
                 _editing = false;
             }
             _enabled = enabled;
+            _canTune = preset.CanTune;
             _current = preset.Frequency;
             if (_selected && !preset.Selected && _editing) _expanded = true;
             _selected = preset.Selected;
@@ -582,10 +584,10 @@ public sealed class SWHolocommWindow : BaseWindow
         }
         private void Refresh()
         {
-            _editor.Visible = _selected || _expanded;
+            _editor.Visible = _canTune && (_selected || _expanded);
             _editToggle.Text = (_current is >= 10000 and <= 99999 ? SWHolocommFrequency.Format(_current) : "—") + (_expanded ? " ▴" : " ▾");
             _editToggle.Visible = !_selected;
-            _editToggle.Disabled = !_enabled;
+            _editToggle.Disabled = !_enabled || !_canTune;
             _tune.Disabled = !_enabled || !TryFrequency(out _);
             _select.Visible = !_selected;
             _select.Disabled = !_enabled || _selected;

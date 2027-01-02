@@ -37,7 +37,9 @@ public sealed partial class SWHolocommSystem
         if (_lastRadio != null || !IsLastRadioPresetCurrent(actor, device, preset, frequency)) return false;
         var component = Comp<SWHolocommComponent>(device);
         var route = component.Carrier.Id;
-        if (_frequencies.TryGetValue("SWEmpireRegular", out var current) && current == frequency)
+        if (preset == CityChannel)
+            route = CityChannel;
+        else if (_frequencies.TryGetValue("SWEmpireRegular", out var current) && current == frequency)
             route = "SWEmpireRegular";
         if (!ProtoMan.TryIndex<RadioChannelPrototype>(route, out var channel)) return false;
         _lastRadio = (actor, device, preset, frequency, route);

@@ -21,13 +21,14 @@ public sealed class SWHolocommRequest(SWHolocommOp op, string channel = "", int 
 }
 
 [Serializable, NetSerializable]
-public sealed class SWHolocommPreset(string id, string name, string key, int frequency, bool selected)
+public sealed class SWHolocommPreset(string id, string name, string key, int frequency, bool selected, bool canTune = true)
 {
     public readonly string Id = id;
     public readonly string Name = name;
     public readonly string Key = key;
     public readonly int Frequency = frequency;
     public readonly bool Selected = selected;
+    public readonly bool CanTune = canTune;
 }
 
 [Serializable, NetSerializable]

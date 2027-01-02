@@ -11,3 +11,4 @@ sw-radio-channel-empire-pilots = Пилоты Империи
 sw-radio-channel-exchange = Обмен
 sw-radio-channel-black-sun = Черное Солнце
 sw-radio-channel-order = Орден
+sw-radio-channel-city = Городская частота

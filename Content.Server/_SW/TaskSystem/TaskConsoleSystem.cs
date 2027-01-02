@@ -1,4 +1,5 @@
 using Content.Server._SW.TaskSystem.SWAddMoneyOnCompleted;
+using Content.Server._SW.TaskSystem.RadioMissions;
 using Content.Server.Communications;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
@@ -25,6 +26,7 @@ public sealed partial class TaskConsoleSystem : EntitySystem
     [Dependency] private SWSharedTaskConsoleystem _sharedConsole = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private SWTasksGameRuleSystem _sWTasks = default!;
+    [Dependency] private SWRadioMissionSystem _radioMissions = default!;
     [Dependency] private SWEliminateCultTaskSystem _cultTask = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
@@ -143,7 +145,11 @@ public sealed partial class TaskConsoleSystem : EntitySystem
             // A task aimed at a person is worth what the target's job is worth, not its base score.
             var score = _sWTasks.GetTaskScore(task);
             var scoreText = score > 0 ? Loc.GetString("sw-task-console-score", ("score", score)) : string.Empty;
-            listComp.Add(new TaskInfo(task.Comp.Name, task.Comp.Description, task.Comp.Completeness, GetRewards(task, score), scoreText));
+            var description = task.Comp.Description;
+            var broadcastStatus = _radioMissions.GetCounterpartBroadcastStatus(task.Owner);
+            if (broadcastStatus != null)
+                description += "\n" + broadcastStatus;
+            listComp.Add(new TaskInfo(task.Comp.Name, description, task.Comp.Completeness, GetRewards(task, score), scoreText, broadcastStatus != null));
         }
         if (_cultTask.GetPendingCard(comp.Faction) is { } card)
             listComp.Add(new TaskInfo(card.Name, card.Description, null, new List<string>(), string.Empty));

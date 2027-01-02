@@ -301,6 +301,30 @@ public sealed partial class SWRadioMissionSystem : EntitySystem
         }
     }
 
+    /// <summary>Returns public broadcast status only for an open radio mission's counterpart.</summary>
+    public string? GetCounterpartBroadcastStatus(EntityUid counterpart)
+    {
+        if (!TryComp<SWPairedObjectiveCounterpartComponent>(counterpart, out var link) ||
+            TerminatingOrDeleted(link.Source) ||
+            !TryComp<SWPairedObjectiveComponent>(link.Source, out var paired) ||
+            !TryComp<SWRadioMissionComponent>(link.Source, out var mission) ||
+            paired.Counterpart?.Owner != counterpart)
+            return null;
+
+        if (IsLive(link.Source, mission))
+            Advance(link.Source, mission);
+
+        if (paired.Resolved)
+            return Loc.GetString(paired.Won ? "sw-radio-mission-counterpart-lost" : "sw-radio-mission-counterpart-won");
+
+        if (!IsLive(link.Source, mission) || mission.Started is not { } started)
+            return Loc.GetString("sw-radio-mission-counterpart-waiting");
+
+        var seconds = (int) Math.Ceiling(Math.Max(0, (started + mission.Duration - _timing.CurTime).TotalSeconds));
+        var remaining = $"{seconds / 60:00}:{seconds % 60:00}";
+        return Loc.GetString("sw-radio-mission-counterpart-active", ("time", remaining));
+    }
+
     private void OnProgress(Entity<SWRadioMissionComponent> ent, ref SWGetProgressEvent args)
     {
         if (IsLive(ent.Owner, ent.Comp))

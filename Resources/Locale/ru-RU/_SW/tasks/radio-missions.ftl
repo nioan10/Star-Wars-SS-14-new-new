@@ -5,3 +5,8 @@ sw-freedom-broadcast-1 = Город слышит нас. Свобода ещё �
 sw-freedom-broadcast-2 = Не позволяйте страху заглушить ваш голос.
 sw-freedom-broadcast-3 = Мы помним тех, кто борется за свободный мир.
 sw-freedom-broadcast-4 = Подполье на связи. Держитесь вместе!
+
+sw-radio-mission-counterpart-waiting = Передатчик ещё не работает.
+sw-radio-mission-counterpart-active = Передатчик работает. До конца эфира { $time }.
+sw-radio-mission-counterpart-won = Задание выполнено. Эфир прерван или не состоялся.
+sw-radio-mission-counterpart-lost = Задание провалено. Передатчик завершил эфир.

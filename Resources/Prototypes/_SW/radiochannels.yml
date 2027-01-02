@@ -109,3 +109,11 @@
   frequency: 2047
   color: "#7a9c6b"
   longRange: true
+
+- type: radioChannel
+  id: SWCity
+  name: sw-radio-channel-city
+  keycode: 'я'
+  frequency: 2191
+  color: "#70fafa"
+  longRange: true

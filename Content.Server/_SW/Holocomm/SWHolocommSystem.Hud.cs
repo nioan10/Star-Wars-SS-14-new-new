@@ -76,7 +76,7 @@ public sealed partial class SWHolocommSystem
             var found = ProtoMan.TryIndex<RadioChannelPrototype>(id, out var channel);
             var name = id == "free" ? Loc.GetString("sw-holocomm-free") : found ? channel!.LocalizedName : id;
             var key = found && channel!.KeyCode != '\0' ? $":{channel.KeyCode}" : string.Empty;
-            presets.Add(new SWHolocommPreset(id, name, key, value, config.Selected == id));
+            presets.Add(new SWHolocommPreset(id, name, key, value, config.Selected == id, id != CityChannel));
         }
         return presets.ToArray();
     }
