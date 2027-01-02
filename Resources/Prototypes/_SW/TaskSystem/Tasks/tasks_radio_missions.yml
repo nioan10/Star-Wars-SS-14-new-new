@@ -51,7 +51,7 @@
   components:
   - type: SWTask
     name: Крот
-    description: Возьмите жучок у консоли заданий и используйте его в активной руке не далее трёх клеток от имперского компьютера связи. Защитите установленный жучок на протяжении пяти минут непрерывной прослушки. Уничтожение устройства или истечение срока срывает операцию.
+    description: Возьмите жучок у консоли заданий и используйте его в активной руке не далее пяти клеток от имперского компьютера связи. Защитите установленный жучок на протяжении пяти минут непрерывной прослушки. Уничтожение устройства или истечение срока срывает операцию.
     score: 15
     restrictions: PerFaction
     tasksCount: 1
@@ -60,7 +60,7 @@
     target: SWEmpireComputerComms
     portable: SWMoleBugPortable
     installed: SWMoleBugInstalled
-    distance: 3
+    distance: 5
     duration: 300
     hiddenCountertask:
       faction: EmpireFaction
