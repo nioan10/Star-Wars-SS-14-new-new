@@ -12,3 +12,7 @@ sw-airstrike-direction-s = на юг
 sw-airstrike-direction-sw = на юго-запад
 sw-airstrike-direction-w = на запад
 sw-airstrike-direction-nw = на северо-запад
+
+ent-SWAirstrikeInstantEffectSilent = { ent-SWAirstrikeInstantEffect }
+    .desc = Зажмите ЛКМ в центре полосы 60×20 тайлов, протяните в направлении полёта и отпустите. Через 6 секунд три бомбардировщика сбросят до 36 зарядов. Стены и деревья уцелеют.
+    .suffix = Без оповещений

@@ -181,3 +181,54 @@
     signalFlare: true
   - type: SWAirstrikeRuntime
     flybySound: /Audio/_SW/Effects/airstrike_flyby.ogg
+
+- type: entity
+  id: SWOrbitalBombardmentInstantEffectSilent
+  parent: SWOrbitalBombardmentInstantEffect
+  suffix: Area 10 s, no announcements
+  components:
+  - type: SWSilentAdminEffect
+
+- type: entity
+  id: SWOrbitalBombardment20InstantEffectSilent
+  parent: SWOrbitalBombardment20InstantEffect
+  suffix: Area 20 s, no announcements
+  components:
+  - type: SWSilentAdminEffect
+
+- type: entity
+  id: SWOrbitalBombardment30InstantEffectSilent
+  parent: SWOrbitalBombardment30InstantEffect
+  suffix: Area 30 s, no announcements
+  components:
+  - type: SWSilentAdminEffect
+
+- type: entity
+  id: SWOrbitalBombardment60InstantEffectSilent
+  parent: SWOrbitalBombardment60InstantEffect
+  suffix: Area 60 s, no announcements
+  components:
+  - type: SWSilentAdminEffect
+
+- type: entity
+  id: SWOrbitalPrecisionStrikeInstantEffectSilent
+  parent: SWOrbitalPrecisionStrikeInstantEffect
+  suffix: Precision, no announcements
+  components:
+  - type: SWSilentAdminEffect
+
+- type: entity
+  id: SWAirstrikeInstantEffectSilent
+  parent: SWAirstrikeInstantEffect
+  description: Hold the left mouse button at the center of the 60×20 tile strip, drag in the flight direction, and release. After six seconds, three bombers drop up to 36 charges. Walls and trees survive.
+  suffix: No announcements
+  components:
+  - type: SWSilentAdminEffect
+
+- type: entity
+  id: SWStarshipCrashInstantEffectSilent
+  parent: SWStarshipCrashInstantEffect
+  description: A falling starship strikes the selected location after 15 seconds.
+  suffix: No announcements
+  components:
+  - type: SWSilentAdminEffect

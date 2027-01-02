@@ -100,7 +100,7 @@ public sealed partial class SWAirstrikeSystem : EntitySystem
         _pvs.AddGlobalOverride(ent);
         if (ent.Comp.SignalFlare)
             PlayFlyby(x, state);
-        else
+        else if (!HasComp<SWSilentAdminEffectComponent>(ent))
             SendAirstrikeReport(ent.Owner, state, _transform.GetWorldRotation(x).ToWorldVec());
     }
 
@@ -140,7 +140,7 @@ public sealed partial class SWAirstrikeSystem : EntitySystem
             if (!state.WarningPlayed && elapsed >= state.FirstDrop - state.WarningLead)
             {
                 state.WarningPlayed = true;
-                if (elapsed < state.FirstDrop)
+                if (elapsed < state.FirstDrop && !HasComp<SWSilentAdminEffectComponent>(uid))
                     PlayAirstrikeWarning(state, strike.Course);
             }
             while (state.NextSound < strike.Impacts.Length && elapsed >= strike.ImpactTimes[state.NextSound] - 1.05f)

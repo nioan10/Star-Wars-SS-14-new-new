@@ -33,3 +33,7 @@ ent-SWStarshipCrashWing = Секция крыла звездолёта
     .desc = Разбитая секция крыла с оплавленными креплениями.
 ent-SWStarshipCrashCockpit = Обломок кабины звездолёта
     .desc = Разрушенная часть кабины с обрывками проводки и разбитыми приборами.
+
+ent-SWStarshipCrashInstantEffectSilent = { ent-SWStarshipCrashInstantEffect }
+    .desc = Звездолёт падает в указанную точку и наносит разрушительный удар через 15 секунд.
+    .suffix = Без оповещений

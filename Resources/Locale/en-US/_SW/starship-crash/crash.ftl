@@ -33,3 +33,7 @@ ent-SWStarshipCrashWing = Starship wing section
     .desc = A shattered wing section with melted fittings.
 ent-SWStarshipCrashCockpit = Starship cockpit wreckage
     .desc = Part of a ruined cockpit, with torn wiring and smashed instruments.
+
+ent-SWStarshipCrashInstantEffectSilent = { ent-SWStarshipCrashInstantEffect }
+    .desc = A starship falls at the selected location, with a destructive impact after 15 seconds.
+    .suffix = No announcements

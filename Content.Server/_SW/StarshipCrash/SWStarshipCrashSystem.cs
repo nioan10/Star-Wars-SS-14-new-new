@@ -1,3 +1,4 @@
+using Content.Server._SW.Artillery;
 using Content.Server._SW.Holocomm;
 using System.Numerics;
 using System.Linq;
@@ -122,6 +123,9 @@ public sealed partial class SWStarshipCrashSystem : EntitySystem
         ent.Comp.Active = true;
         Dirty(ent);
         _pvs.AddGlobalOverride(ent.Owner);
+
+        if (HasComp<SWSilentAdminEffectComponent>(ent))
+            return;
 
         var filter = CrashRadioRecipients(ent.Owner, state.Map);
         var ghosts = Filter.Empty().AddWhereAttachedEntity(uid =>

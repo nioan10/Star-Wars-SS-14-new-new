@@ -12,3 +12,7 @@ sw-airstrike-direction-s = south
 sw-airstrike-direction-sw = southwest
 sw-airstrike-direction-w = west
 sw-airstrike-direction-nw = northwest
+
+ent-SWAirstrikeInstantEffectSilent = { ent-SWAirstrikeInstantEffect }
+    .desc = Hold the left mouse button at the center of the 60×20 tile strip, drag in the flight direction, and release. After six seconds, three bombers drop up to 36 charges. Walls and trees survive.
+    .suffix = No announcements

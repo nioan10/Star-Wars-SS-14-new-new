@@ -14,3 +14,24 @@ ent-SWOrbitalBombardment30InstantEffect = { ent-SWOrbitalBombardmentInstantEffec
 ent-SWOrbitalBombardment60InstantEffect = { ent-SWOrbitalBombardmentInstantEffect }
     .desc = { ent-SWOrbitalBombardmentInstantEffect.desc }
     .suffix = Area 60 s
+
+
+ent-SWOrbitalBombardmentInstantEffectSilent = { ent-SWOrbitalBombardmentInstantEffect }
+    .desc = { ent-SWOrbitalBombardmentInstantEffect.desc }
+    .suffix = { ent-SWOrbitalBombardmentInstantEffect.suffix }, no announcements
+
+ent-SWOrbitalBombardment20InstantEffectSilent = { ent-SWOrbitalBombardment20InstantEffect }
+    .desc = { ent-SWOrbitalBombardment20InstantEffect.desc }
+    .suffix = { ent-SWOrbitalBombardment20InstantEffect.suffix }, no announcements
+
+ent-SWOrbitalBombardment30InstantEffectSilent = { ent-SWOrbitalBombardment30InstantEffect }
+    .desc = { ent-SWOrbitalBombardment30InstantEffect.desc }
+    .suffix = { ent-SWOrbitalBombardment30InstantEffect.suffix }, no announcements
+
+ent-SWOrbitalBombardment60InstantEffectSilent = { ent-SWOrbitalBombardment60InstantEffect }
+    .desc = { ent-SWOrbitalBombardment60InstantEffect.desc }
+    .suffix = { ent-SWOrbitalBombardment60InstantEffect.suffix }, no announcements
+
+ent-SWOrbitalPrecisionStrikeInstantEffectSilent = { ent-SWOrbitalPrecisionStrikeInstantEffect }
+    .desc = { ent-SWOrbitalPrecisionStrikeInstantEffect.desc }
+    .suffix = { ent-SWOrbitalPrecisionStrikeInstantEffect.suffix }, no announcements

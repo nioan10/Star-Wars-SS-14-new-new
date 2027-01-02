@@ -111,7 +111,7 @@ public sealed partial class SWOrbitalStrikeSystem : EntitySystem
         Dirty(ent);
         if (!ent.Comp.Precision)
             _pvs.AddGlobalOverride(ent.Owner);
-        if (warning == null)
+        if (warning == null || HasComp<SWSilentAdminEffectComponent>(ent))
             return;
 
         TryComp<SWStrikeWarningCooldownComponent>(mapEntity, out var cooldown);
