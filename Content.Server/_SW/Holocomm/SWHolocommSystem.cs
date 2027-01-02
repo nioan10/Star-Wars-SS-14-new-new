@@ -20,7 +20,9 @@ using Content.Shared.Radio.Components;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.UserInterface;
+using Robust.Server.Console;
 using Robust.Shared.Player;
+using Robust.Shared.Placement;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -30,6 +32,8 @@ namespace Content.Server._SW.Holocomm;
 public sealed partial class SWHolocommSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private ISharedPlayerManager _players = default!;
+    [Dependency] private IConGroupController _consoleGroups = default!;
     [Dependency] private SWGlobalWarIdentitySystem _campaignIdentity = default!;
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
@@ -63,6 +67,7 @@ public sealed partial class SWHolocommSystem : EntitySystem
         SubscribeLocalEvent<SWHolocommComponent, SWHolocommCrossMapAttemptEvent>(OnCrossMapAttempt);
         SubscribeLocalEvent<RadioSendAttemptEvent>(OnRadioSend);
         SubscribeLocalEvent<RadioReceiveAttemptEvent>(OnRadioReceive);
+        SubscribeLocalEvent<PlacementEntityEvent>(OnPlacement);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn, after: [typeof(SWGlobalWarSpawnSystem)]);
         SubscribeLocalEvent<SWHolocommWearingComponent, GhostRoleSpawnerUsedEvent>(OnGhostRoleSpawned);
         SubscribeLocalEvent<SWHolocommGhostIdentityComponent, PlayerAttachedEvent>(OnGhostAttached);
@@ -101,6 +106,41 @@ public sealed partial class SWHolocommSystem : EntitySystem
                 return value;
         }
         return 0;
+    }
+
+    private void OnPlacement(PlacementEntityEvent args)
+    {
+        if (args.PlacementEventAction != PlacementEventAction.Create ||
+            !_players.TryGetSessionById(args.PlacerNetUserId, out var placer) || !_consoleGroups.CanAdminPlace(placer) ||
+            !TryComp<SWHolocommComponent>(args.EditedEntity, out var device) || device.PresetsInitialized)
+            return;
+
+        device.Presets.TryAdd("free", 0);
+        InitializePresets(args.EditedEntity, device);
+        ApplyChannels(args.EditedEntity, device);
+    }
+
+    private void InitializePresets(EntityUid uid, SWHolocommComponent device)
+    {
+        // Only the immutable initial keys of this exact prototype grant preset frequencies.
+        if (MetaData(uid).EntityPrototype is { } prototype &&
+            prototype.TryComp<ContainerFillComponent>(out var fill, EntityManager.ComponentFactory) &&
+            fill.Containers.TryGetValue(EncryptionKeyHolderComponent.KeyContainerName, out var initialKeys))
+        {
+            foreach (var key in initialKeys)
+            {
+                if (!ProtoMan.TryIndex(key, out EntityPrototype? keyPrototype) ||
+                    !keyPrototype.TryComp<EncryptionKeyComponent>(out var keyData, EntityManager.ComponentFactory))
+                    continue;
+                device.OriginalDefault ??= keyData.DefaultChannel?.Id;
+                foreach (var channel in keyData.Channels)
+                    if (_frequencies.TryGetValue(channel.Id, out var value))
+                        device.Presets.TryAdd(channel.Id, value);
+            }
+        }
+        device.Selected = device.OriginalDefault != null && device.Presets.ContainsKey(device.OriginalDefault)
+            ? device.OriginalDefault : device.Presets.Keys.FirstOrDefault(x => x != "free") ?? "free";
+        device.PresetsInitialized = true;
     }
 
     private void OnGhostRoleSpawned(Entity<SWHolocommWearingComponent> ent, ref GhostRoleSpawnerUsedEvent args)
@@ -184,25 +224,7 @@ public sealed partial class SWHolocommSystem : EntitySystem
         device.Presets.TryAdd("free", 0);
         if (!device.PresetsInitialized && TryGetFaction(wearer, out var faction) && faction == device.Faction)
         {
-            // Only the immutable initial keys of this exact prototype grant preset frequencies.
-            if (MetaData(uid).EntityPrototype is { } prototype &&
-                prototype.TryComp<ContainerFillComponent>(out var fill, EntityManager.ComponentFactory) &&
-                fill.Containers.TryGetValue(EncryptionKeyHolderComponent.KeyContainerName, out var initialKeys))
-            {
-                foreach (var key in initialKeys)
-                {
-                    if (!ProtoMan.TryIndex(key, out EntityPrototype? keyPrototype) ||
-                        !keyPrototype.TryComp<EncryptionKeyComponent>(out var keyData, EntityManager.ComponentFactory))
-                        continue;
-                    device.OriginalDefault ??= keyData.DefaultChannel?.Id;
-                    foreach (var channel in keyData.Channels)
-                        if (_frequencies.TryGetValue(channel.Id, out var value))
-                            device.Presets.TryAdd(channel.Id, value);
-                }
-            }
-            device.Selected = device.OriginalDefault != null && device.Presets.ContainsKey(device.OriginalDefault)
-                ? device.OriginalDefault : device.Presets.Keys.FirstOrDefault(x => x != "free") ?? "free";
-            device.PresetsInitialized = true;
+            InitializePresets(uid, device);
         }
         ApplyChannels(uid, device);
         QueueHud(wearer);
