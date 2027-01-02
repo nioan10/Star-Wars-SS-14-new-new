@@ -8,7 +8,7 @@
     score: 15
     restrictions: PerFaction
     tasksCount: 1
-    timeLimit: 1800
+    timeLimit: 3600
   - type: SWPairedObjective
   - type: SWParallelTask
     task: SWFreedomVoiceEmpire
@@ -40,7 +40,7 @@
     score: 15
     restrictions: PerFaction
     tasksCount: 1
-    timeLimit: 1800
+    timeLimit: 3600
   - type: SWAddMoneyOnCompleted
     amount:
       SWSupplyScoresEmpire: 2000
@@ -55,7 +55,7 @@
     score: 15
     restrictions: PerFaction
     tasksCount: 1
-    timeLimit: 1800
+    timeLimit: 3600
   - type: SWRadioMission
     target: SWEmpireComputerComms
     portable: SWMoleBugPortable
