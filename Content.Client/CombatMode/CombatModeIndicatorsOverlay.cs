@@ -1,7 +1,4 @@
 using System.Numerics;
-//SW start: hide the ordinary sight while the sniper scope is visible.
-using Content.Client._SW.SniperScope;
-//SW end
 using Content.Client.Hands.Systems;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Client.GameObjects;
@@ -59,11 +56,6 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
     {
         if (!_combat.IsInCombatMode())
             return false;
-
-        //SW start: the scope supplies its own reticle.
-        if (_entMan.System<SWSniperScopeSystem>().IsScopeVisible(in args))
-            return false;
-        //SW end
 
         return base.BeforeDraw(in args);
     }

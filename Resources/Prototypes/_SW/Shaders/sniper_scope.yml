@@ -1,4 +1,0 @@
-- type: shader
-  id: SWSniperScope
-  kind: source
-  path: "/Textures/_SW/Shaders/sniper_scope.swsl"

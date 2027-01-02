@@ -1,7 +1,4 @@
 using System.Numerics;
-//SW start: hide the held rifle icon while the sniper scope is visible.
-using Content.Client._SW.SniperScope;
-//SW end
 using Content.Client.Hands.Systems;
 using Content.Shared.CCVar;
 using Robust.Client.GameObjects;
@@ -76,11 +73,6 @@ namespace Content.Client.Hands
                 screen.DrawTexture(IconOverride, mousePos.Position - IconOverride.Size / 2 + offsetVec, Color.White.WithAlpha(0.75f));
                 return;
             }
-
-            //SW start: preserve action overrides, but keep the rifle icon off the scope.
-            if (_entMan.System<SWSniperScopeSystem>().IsScopeVisible(in args))
-                return;
-            //SW end
 
             _hands ??= _entMan.System<HandsSystem>();
             var handEntity = _hands.GetActiveHandEntity();
